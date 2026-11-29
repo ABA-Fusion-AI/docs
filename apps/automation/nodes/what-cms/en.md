@@ -57,13 +57,10 @@ Content Management Systems power over 60% of websites worldwide. Knowing the pre
 
 ### How It Works
 
-```mermaid
-flowchart LR
-    A["Target URL / Domain<br/>(Static or Upstream)"] --> B["WhatCMS Lookup Node"]
-    B --> C["Validation & Sanitization<br/>(URL Format, Protocol, CRLF)"]
-    C --> D["WhatCMS API<br/>(/API/Tech)"]
-    D --> E["Normalized Payload<br/>(detected, cms, version, technologies)"]
-    E --> F["Downstream Workflows<br/>(Vulnerability Scanner, Log, Alerts)"]
+```text
+Target URL / domain → WhatCMS Lookup → Validate URL → WhatCMS API
+                                                          ↓
+                         CMS, version and technologies → Downstream workflow
 ```
 
 1. **Input Resolution:** The node checks the `url` parameter. If left blank, it automatically inspects the incoming data payload for fields named `url`, `domain`, `hostname`, `target`, `host`, or a raw string URL.

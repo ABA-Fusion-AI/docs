@@ -58,14 +58,10 @@ Suno is a state-of-the-art generative audio foundation model capable of producin
 
 ### How It Works
 
-```mermaid
-flowchart LR
-    A["User Prompt / Lyrics<br/>(Text, Style, Duration)"] --> B["Suno AI Node"]
-    B --> C["POST /api/v1/generate<br/>(Suno API)"]
-    C --> D{"waitAudio Enabled?"}
-    D -- "Yes (Default)" --> E["Poll /generate/record-info<br/>(Every 5s, Max 150s)"]
-    E --> F["Return Finished Tracks<br/>(MP3 URLs, Video, Artwork)"]
-    D -- "No (Async)" --> G["Return Task ID<br/>(Webhook via callBackUrl)"]
+```text
+Prompt / lyrics → Suno AI node → Generate task
+                                 ├─ waitAudio: true → Poll until complete → Return audio, video and artwork URLs
+                                 └─ waitAudio: false → Return task ID → Receive callback at callBackUrl
 ```
 
 <!-- /SECTION: overview -->

@@ -1,5 +1,4 @@
-[
-  {
+{
     "name": "suno-ai",
     "variables": {},
     "nodes": [
@@ -88,5 +87,4 @@
     ],
     "tracingEnabled": true,
     "secretNames": []
-  }
-]
+}
