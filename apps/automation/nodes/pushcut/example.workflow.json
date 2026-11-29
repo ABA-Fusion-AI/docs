@@ -1,8 +1,8 @@
 {
-  "name": "Use Pushcut",
+  "name": "List Pushcut devices and inspect the response",
   "nodes": [
     {
-      "id": "trigger",
+      "id": "0ab26252-e003-4a8b-9397-41795781fbd8",
       "type": "trigger",
       "position": {
         "x": 80,
@@ -23,7 +23,7 @@
       }
     },
     {
-      "id": "integration",
+      "id": "f960fa93-2010-46b4-839f-207f82171661",
       "type": "action",
       "position": {
         "x": 300,
@@ -44,11 +44,15 @@
           "error": {
             "label": "Error"
           }
+        },
+        "parameters": {
+          "apiKey": "",
+          "operation": "getDevices"
         }
       }
     },
     {
-      "id": "output",
+      "id": "3b9cf9a7-8934-4045-93f4-08fd2010bddb",
       "type": "display",
       "position": {
         "x": 520,
@@ -74,18 +78,19 @@
     {
       "id": "trigger-integration",
       "type": "directed",
-      "source": "trigger",
-      "target": "integration",
+      "source": "0ab26252-e003-4a8b-9397-41795781fbd8",
+      "target": "f960fa93-2010-46b4-839f-207f82171661",
       "sourceHandle": "success",
       "targetHandle": "input"
     },
     {
       "id": "integration-output",
       "type": "directed",
-      "source": "integration",
-      "target": "output",
+      "source": "f960fa93-2010-46b4-839f-207f82171661",
+      "target": "3b9cf9a7-8934-4045-93f4-08fd2010bddb",
       "sourceHandle": "success",
       "targetHandle": "input"
     }
-  ]
+  ],
+  "status": "stopped"
 }
