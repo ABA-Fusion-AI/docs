@@ -1,446 +1,378 @@
 ---
 node_id: "getresponse"
 title: "GetResponse"
-description: "Manage contacts, campaigns, newsletters, and account information in GetResponse"
-category: "ungrouped"
-subcategory: "marketing"
+description: "Manage contacts, marketing campaigns, newsletters, custom fields, and account information using the GetResponse API."
+category: "Communication & Messaging"
+subcategory: "Email"
 version: "1.0.1"
 language: "en"
-last_updated: "2026-08-05"
+last_updated: "2026-11-26"
 author: "Fusion Team"
 tags:
-  - integration
-  - getresponse
-  - email-marketing
-  - contacts
-  - campaigns
-  - newsletters
+  - "getresponse"
+  - "email-marketing"
+  - "contacts"
+  - "crm"
+  - "campaigns"
+  - "newsletters"
+  - "lead-generation"
 related_nodes:
-  - webhook
-  - function
-  - http-request
+  - "brevo-email-action"
+  - "activecampaign"
+  - "mailchimp-marketing"
+  - "function"
+  - "log"
 ---
 
 <!-- SECTION: header -->
+
 # GetResponse
 
-> **Category:** Integrations | **Type:** Action Node
+> **Category:** Communication & Messaging | **Subcategory:** Email | **Type:** Action Node
 
-Manage GetResponse contacts, campaigns, newsletters, and account information from a Fusion workflow.
+Connects workflows to the GetResponse email marketing and CRM platform to manage subscriber lists, automate contact onboarding, trigger campaigns, and track newsletters.
 
 <!-- /SECTION: header -->
 
 ---
 
 <!-- SECTION: overview -->
+
 ## Overview
 
-The **GetResponse** node connects Fusion workflows to the GetResponse API.
+The **GetResponse** node integrates Fusion workflows with [GetResponse](https://www.getresponse.com/), an enterprise email marketing, marketing automation, and CRM platform.
 
-### Supported Operations
+Through this node, you can synchronize contact lists between your database or CRM and GetResponse, automatically enroll leads into email drip sequences, retrieve campaign performance metrics, segment users with tags and custom fields, and track newsletter broadcasts.
 
-- `getContacts`
-- `createContact`
-- `deleteContact`
-- `getCampaigns`
-- `getNewsletters`
-- `getAccountInfo`
+### Key Capabilities
 
-### Common Use Cases
+- **Contact Lifecycle Management:** Create, retrieve, update, and delete subscribers with rich attributes (name, email, tags, custom fields, scoring, and autoresponder cycle day).
+- **Campaign & List Synchronization:** Fetch marketing campaigns (contact lists) to dynamically route subscribers into targeted communication funnels.
+- **Newsletter Monitoring:** Inspect existing newsletter campaigns and broadcasts.
+- **Custom Field Mapping:** Query custom field definitions and assign structured custom field values (`customFieldId` and array of string values) directly during contact creation or updates.
+- **Flexible Data Ingestion:** Supports static parameters configured in the node or dynamic parameters supplied by upstream nodes (e.g. from Webhooks, Forms, or Databases).
+- **Automated Pagination & Search:** Filter contacts by name or email, paginate results (`page`, `limit`), and order by custom sort criteria (`sortBy`, `sortOrder`).
 
-- Add a lead to a GetResponse campaign
-- Retrieve contacts from a campaign
-- Delete a contact
-- List available campaigns
-- Retrieve newsletters
-- Verify account and API-key information
+### How It Works
+
+```mermaid
+flowchart LR
+    A["Trigger / Webhook / Form<br/>(Lead Data)"] --> B["GetResponse Node"]
+    B --> C["API Authentication<br/>(X-Auth-Token: api-key)"]
+    C --> D{"Selected Operation"}
+    D -->|"createContact"| E["Add Contact to Campaign"]
+    D -->|"getContacts / getCampaigns"| F["Retrieve Subscriber Lists"]
+    D -->|"getNewsletters"| G["Fetch Newsletter Broadcasts"]
+    D -->|"deleteContact"| H["Remove Subscriber"]
+    E & F & G & H --> I["Downstream Nodes<br/>(Log, Notification, Database)"]
+```
 
 <!-- /SECTION: overview -->
 
 ---
 
 <!-- SECTION: configuration -->
+
 ## Configuration
+
+### Prerequisites
+
+To connect your workflow to GetResponse, you need an API key:
+1. Log in to your [GetResponse Account](https://app.getresponse.com/).
+2. In the top-left menu, navigate to **Tools** → **Integrations and API** → **API**.
+3. Click **Generate API Key**, provide a label (e.g., `Fusion Automation`), and copy the generated token.
+4. Paste the API key into the `apiKey` parameter or store it as a Fusion secret.
+
+---
 
 ### Parameters
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `apiKey` | `string` | ✅ Yes | GetResponse API key |
-| `operation` | `enum` | ✅ Yes | Operation to execute |
-| `campaignId` | `string` | Conditional | Campaign identifier |
-| `contactId` | `string` | Conditional | Contact identifier |
-| `name` | `string` | Conditional | Contact name |
-| `email` | `string` | Conditional | Contact email address |
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `apiKey` | `string` | ✅ Yes | — | Your GetResponse API key. Automatically sent as `X-Auth-Token: api-key <token>`. |
+| `operation` | `enum` | ✅ Yes | `getContacts` | Operation to execute (see operation reference below). |
+| `campaignId` | `string` | Conditional | — | Target campaign (list) identifier. Required for `createContact`. |
+| `contactId` | `string` | Conditional | — | Unique identifier of the contact. Required for `getContact`, `updateContact`, and `deleteContact`. |
+| `email` | `string` | Conditional | — | Subscriber email address. Required for `createContact`. |
+| `name` | `string` | ❌ No | — | Subscriber's full name. |
+| `dayOfCycle` | `string` \| `number` | ❌ No | — | Day of the autoresponder cycle on which to place the contact (e.g., `0` for immediate autoresponder). |
+| `scoring` | `number` | ❌ No | — | Lead score to assign to the contact. |
+| `ipAddress` | `string` | ❌ No | — | IP address from which the contact opted in. |
+| `customFieldValues` | `object` \| `array` | ❌ No | — | Custom field values. Can be passed as an array of `{ customFieldId, value: [...] }` or a key-value object. |
+| `tags` | `array` \| `string` | ❌ No | — | Tags to attach to the contact. Can be an array of tag IDs or a comma-separated string. |
+| `page` | `number` | ❌ No | `1` | Page number for paginated endpoints. |
+| `limit` | `number` | ❌ No | `100` | Number of items to return per page (maximum `100`). |
+| `queryEmail` | `string` | ❌ No | — | Filter contacts by email address. |
+| `queryName` | `string` | ❌ No | — | Filter contacts by name. |
+| `sortBy` | `string` | ❌ No | — | Field name to sort by (e.g. `createdOn`, `name`). |
+| `sortOrder` | `enum` | ❌ No | `DESC` | Sort direction: `ASC` (Ascending) or `DESC` (Descending). |
 
-### Operation Parameters
+---
 
-| Operation | Required Parameters | Optional Parameters |
-|-----------|---------------------|---------------------|
-| `getContacts` | `apiKey` | `campaignId` |
-| `createContact` | `apiKey`, `campaignId`, `email` | `name` |
-| `deleteContact` | `apiKey`, `contactId` | — |
-| `getCampaigns` | `apiKey` | — |
-| `getNewsletters` | `apiKey` | `campaignId` |
-| `getAccountInfo` | `apiKey` | — |
+### Operations Reference
 
-### Authentication
-
-Generate an API key in:
-
-```text
-GetResponse → Tools → Integrations and API → API
-```
-
-Paste only the API key value into `apiKey`.
-
-The node should internally send:
-
-```http
-X-Auth-Token: api-key YOUR_API_KEY
-```
-
-Do not expose the API key in logs or outputs.
+| Operation | Required Fields | Optional Fields | Description |
+|---|---|---|---|
+| `getAccountInfo` | `apiKey` | — | Retrieves account details, company info, and subscription status. |
+| `getCampaigns` | `apiKey` | `page`, `limit` | Lists all marketing campaigns (lists) created in your account. |
+| `getContacts` | `apiKey` | `campaignId`, `queryEmail`, `queryName`, `page`, `limit`, `sortBy`, `sortOrder` | Lists contacts with filtering and pagination. |
+| `getContact` | `apiKey`, `contactId` | — | Retrieves full profile details for a specific contact. |
+| `createContact` | `apiKey`, `campaignId`, `email` | `name`, `dayOfCycle`, `scoring`, `ipAddress`, `tags`, `customFieldValues` | Adds a new subscriber to a specific campaign. |
+| `updateContact` | `apiKey`, `contactId` | `name`, `campaignId`, `dayOfCycle`, `scoring`, `tags`, `customFieldValues` | Updates properties of an existing contact. |
+| `deleteContact` | `apiKey`, `contactId` | — | Permanently removes a subscriber from GetResponse. |
+| `getNewsletters` | `apiKey` | `page`, `limit` | Lists broadcast newsletters sent from your account. |
+| `getCustomFields` | `apiKey` | `page`, `limit` | Lists all custom field definitions in your account. |
 
 <!-- /SECTION: configuration -->
 
 ---
 
 <!-- SECTION: inputs-outputs -->
+
 ## Inputs & Outputs
 
 ### Inputs
 
 | Input | Type | Description |
-|-------|------|-------------|
-| `input` | `object` | Data from the previous node, usable in expressions |
+|---|---|---|
+| `input` | `any` | Incoming data from upstream triggers. Any parameter (`operation`, `email`, `name`, `campaignId`, `contactId`) can be mapped dynamically from input data. |
+
+---
 
 ### Outputs
 
 | Output | Type | Description |
-|--------|------|-------------|
-| `success` | `object \| object[]` | GetResponse API response |
-| `error` | `Error` | Authentication, validation, network, or API error |
-
-<!-- /SECTION: inputs-outputs -->
+|---|---|---|
+| `success` | `object` \| `array` | Emitted when the API call succeeds, returning the response payload from GetResponse. |
+| `error` | `object` | Emitted when validation fails, authentication is rejected, or the API returns an error. |
 
 ---
 
-<!-- SECTION: examples -->
-## Examples
+### Output Schemas
 
-### Get Account Information
-
+#### 1. `getAccountInfo` Output
 ```json
 {
-  "apiKey": "YOUR_API_KEY",
-  "operation": "getAccountInfo"
+  "accountId": "V8mK1",
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "admin@example.com",
+  "phone": "+1234567890",
+  "companyName": "Acme Corp",
+  "state": "active",
+  "timeZone": {
+    "name": "UTC",
+    "offset": "+00:00"
+  }
 }
 ```
 
----
-
-### Get Campaigns
-
-```json
-{
-  "apiKey": "YOUR_API_KEY",
-  "operation": "getCampaigns"
-}
-```
-
-Example output:
-
+#### 2. `getCampaigns` Output
 ```json
 [
   {
-    "campaignId": "p86zQ",
-    "name": "Fusion Test"
+    "campaignId": "7DCVz",
+    "name": "Welcome Series",
+    "description": "Onboarding emails for new signups",
+    "createdOn": "2026-01-15T10:00:00+0000",
+    "isDefault": "true"
+  }
+]
+```
+
+#### 3. `createContact` Output
+```json
+{
+  "success": true,
+  "statusCode": 202,
+  "contactId": "xY89zQ"
+}
+```
+
+#### 4. `getContacts` Output
+```json
+[
+  {
+    "contactId": "VmPvhZe",
+    "name": "Test Fusion User",
+    "email": "test.fusion@example.com",
+    "createdOn": "2026-11-26T21:40:00+0000",
+    "campaign": {
+      "campaignId": "7DCVz",
+      "name": "Welcome Series"
+    },
+    "scoring": null,
+    "dayOfCycle": null
+  }
+]
+```
+
+#### 5. `deleteContact` Output
+```json
+{
+  "success": true,
+  "deleted": true,
+  "contactId": "VmPvhZe",
+  "statusCode": 204
+}
+```
+
+#### 6. `getNewsletters` Output
+```json
+[
+  {
+    "newsletterId": "B83aK",
+    "name": "November Product Update",
+    "type": "broadcast",
+    "status": "sent",
+    "subject": "Exciting New Features in Version 2.0"
   }
 ]
 ```
 
 ---
 
-### Create a Contact
+### Downstream Expressions Reference
 
+| Expression | Return Type | Description |
+|---|---|---|
+| `{{ $json.contactId }}` | `string` | Contact identifier returned after creating, fetching, or deleting a contact. |
+| `{{ $json.campaignId }}` | `string` | Campaign identifier from `getCampaigns`. |
+| `{{ $json[0].email }}` | `string` | Email address of the first contact in `getContacts`. |
+| `{{ $json.companyName }}` | `string` | Company name from `getAccountInfo`. |
+| `{{ $json.success }}` | `boolean` | `true` when contact deletion or creation is accepted. |
+
+<!-- /SECTION: inputs-outputs -->
+
+---
+
+<!-- SECTION: examples -->
+
+## Examples
+
+### Example 1: Check Account Status & API Key Validity
+Verify your connection and retrieve account owner details:
 ```json
 {
-  "apiKey": "YOUR_API_KEY",
+  "apiKey": "••••••••••••••••••••••••",
+  "operation": "getAccountInfo"
+}
+```
+
+---
+
+### Example 2: List Marketing Campaigns to Find List IDs
+Retrieve available campaign IDs before adding subscribers:
+```json
+{
+  "apiKey": "••••••••••••••••••••••••",
+  "operation": "getCampaigns"
+}
+```
+
+---
+
+### Example 3: Add a New Lead to a Campaign
+Enroll a new contact into the onboarding list:
+```json
+{
+  "apiKey": "••••••••••••••••••••••••",
   "operation": "createContact",
-  "campaignId": "p86zQ",
-  "name": "Fusion Test",
-  "email": "fusion-test@example.com"
+  "campaignId": "7DCVz",
+  "name": "Test Fusion User",
+  "email": "test.fusion@example.com"
 }
 ```
 
-Use a unique email address for repeated tests.
-
 ---
 
-### Get Contacts
-
+### Example 4: Search Contacts by Email
+Search for an existing contact before performing updates:
 ```json
 {
-  "apiKey": "YOUR_API_KEY",
+  "apiKey": "••••••••••••••••••••••••",
   "operation": "getContacts",
-  "campaignId": "p86zQ"
+  "queryEmail": "test.fusion@example.com"
 }
 ```
 
-`campaignId` may be left empty to retrieve all contacts if supported by the implementation.
-
 ---
 
-### Delete a Contact
-
+### Example 5: Clean Up / Delete a Contact
+Remove a user upon receiving an unsubscribe or deletion request:
 ```json
 {
-  "apiKey": "YOUR_API_KEY",
+  "apiKey": "••••••••••••••••••••••••",
   "operation": "deleteContact",
-  "contactId": "abc123"
+  "contactId": "VmPvhZe"
 }
 ```
 
 ---
 
-### Get Newsletters
+### Example Workflow
 
-```json
-{
-  "apiKey": "YOUR_API_KEY",
-  "operation": "getNewsletters",
-  "campaignId": "p86zQ"
-}
+The following workflow demonstrates the 6 core operations of the **GetResponse** node: checking account info, listing campaigns, creating a contact, querying contacts, deleting a contact, and listing newsletters.
+
+```fusion-workflow
+src: example.workflow.json
+title: Manage Contacts, Campaigns, and Newsletters in GetResponse
 ```
-
-`campaignId` is optional.
 
 <!-- /SECTION: examples -->
 
 ---
 
-<!-- SECTION: testing -->
-## Testing in Fusion Platform
-
-### Recommended Test Order
-
-1. `getAccountInfo`
-2. `getCampaigns`
-3. `createContact`
-4. `getContacts`
-5. `getNewsletters`
-6. `deleteContact`
-
-### Test 1: Validate the API Key
-
-Configure:
-
-```text
-ApiKey: your GetResponse API key
-Operation: getAccountInfo
-```
-
-Expected result: account information is returned through `success`.
-
-### Test 2: Retrieve Campaign IDs
-
-Configure:
-
-```text
-Operation: getCampaigns
-```
-
-Copy a returned `campaignId`.
-
-### Test 3: Create a Test Contact
-
-Configure:
-
-```text
-Operation: createContact
-CampaignId: campaign ID from the previous test
-Name: Fusion Test
-Email: a unique test email
-```
-
-Then confirm that the contact appears in GetResponse.
-
-### Test 4: Retrieve Contacts
-
-Configure:
-
-```text
-Operation: getContacts
-CampaignId: the test campaign ID
-```
-
-Copy the created contact's `contactId`.
-
-### Test 5: Retrieve Newsletters
-
-Configure:
-
-```text
-Operation: getNewsletters
-CampaignId: optional campaign ID
-```
-
-### Test 6: Delete the Test Contact
-
-Configure:
-
-```text
-Operation: deleteContact
-ContactId: contact ID from getContacts
-```
-
-### Negative Tests
-
-| Test | Expected Result |
-|------|-----------------|
-| Invalid API key | Authentication error |
-| Empty email in `createContact` | Validation error |
-| Invalid email format | Validation error |
-| Invalid campaign ID | Campaign not found error |
-| Invalid contact ID | Contact not found error |
-| Duplicate email | Duplicate contact error |
-| Excessive requests | Rate-limit error |
-
-### Export Validation
-
-The node export currently contains:
-
-```json
-"parameters": {}
-```
-
-After saving the node, it should contain values similar to:
-
-```json
-{
-  "apiKey": "********",
-  "operation": "getContacts",
-  "campaignId": "p86zQ"
-}
-```
-
-For security, the exported workflow should preferably store a credential reference instead of the raw API key.
-
-<!-- /SECTION: testing -->
-
----
-
-<!-- SECTION: workflow-example -->
-## Workflow Integration
-
-### Example Workflow
-
-```fusion-workflow
-src: getresponse-contact.workflow.json
-title: Add a webhook contact to GetResponse
-```
-
-```json
-{
-  "nodes": [
-    {
-      "id": "receive-contact",
-      "type": "webhook",
-      "config": {
-        "method": "POST",
-        "path": "getresponse-contact"
-      }
-    },
-    {
-      "id": "prepare-contact",
-      "type": "function",
-      "config": {
-        "code": "return { name: input.name, email: input.email.toLowerCase().trim(), campaignId: input.campaignId };"
-      }
-    },
-    {
-      "id": "create-contact",
-      "type": "getresponse",
-      "config": {
-        "operation": "createContact",
-        "name": "{{input.name}}",
-        "email": "{{input.email}}",
-        "campaignId": "{{input.campaignId}}"
-      }
-    }
-  ]
-}
-```
-
-### Common Patterns
-
-- **Lead Capture:** Webhook → Function → GetResponse `createContact`
-- **Campaign Lookup:** Trigger → GetResponse `getCampaigns`
-- **Contact Cleanup:** GetResponse `getContacts` → Filter → `deleteContact`
-- **Newsletter Reporting:** GetResponse `getNewsletters` → Function → Store
-
-<!-- /SECTION: workflow-example -->
-
----
-
 <!-- SECTION: troubleshooting -->
+
 ## Troubleshooting
 
-### Authentication Error
+### Authentication Errors
 
-**Cause:** Missing, invalid, or expired API key.
+#### `GetResponse authentication failed (401 / 403): Invalid or unauthorized API key.`
+- **Cause:** The provided API key is invalid, inactive, or was deleted in the GetResponse dashboard.
+- **Solution:** Verify your API key under **Tools → Integrations and API → API** in GetResponse.
 
-**Solution:** Generate a new GetResponse API key and paste only the key value.
+---
 
-### Campaign ID Rejected
+### Validation Errors
 
-**Cause:** An incorrect campaign identifier was used.
+#### `email is required for createContact operation.`
+- **Cause:** The `email` field was left blank when calling `createContact`.
+- **Solution:** Provide a valid email address directly or map it dynamically from upstream trigger data.
 
-**Solution:** Run `getCampaigns` and use the returned `campaignId`.
+#### `campaignId is required for createContact operation.`
+- **Cause:** No campaign was specified for the new contact.
+- **Solution:** Execute `getCampaigns` first to find your list ID (e.g. `7DCVz`), then supply it in `campaignId`.
 
-### Contact Not Created
+#### `contactId is required for getContact / updateContact / deleteContact operation.`
+- **Cause:** The operation requires an exact contact identifier, but none was provided.
+- **Solution:** Use `getContacts` to locate the contact and copy their `contactId`.
 
-Possible causes:
+---
 
-- Invalid email address
-- Duplicate email
-- Invalid campaign ID
-- Missing required field
-- Double opt-in configuration
+### API & Rate Limit Errors
 
-### Contact Not Deleted
+#### `GetResponse rate limit exceeded (429)`
+- **Cause:** You exceeded GetResponse API call frequency limits.
+- **Solution:** The node indicates the reset time. Implement delays between batch items or space out bulk operations.
 
-**Cause:** Invalid or outdated `contactId`.
-
-**Solution:** Run `getContacts` again and use the latest returned identifier.
-
-### Empty Parameters in Export
-
-**Cause:** The configuration form did not persist its values.
-
-**Solution:** Save the node, export the workflow again, and verify that `parameters` is no longer empty.
+#### `GetResponse resource not found (404)`
+- **Cause:** The requested contact ID or campaign ID does not exist.
+- **Solution:** Double-check that the ID was not already deleted or misspelled.
 
 <!-- /SECTION: troubleshooting -->
 
 ---
 
 <!-- SECTION: related -->
-## Related
 
-- [Function](/docs/function) - Validate and transform contact fields
-- [HTTP Request](/docs/http-request) - Call unsupported GetResponse operations
+## Related Nodes
+
+- [Brevo Email](/docs/brevo-email-action) – Manage campaigns and transactional emails with Brevo.
+- [ActiveCampaign](/docs/activecampaign) – Automate customer experiences and CRM sequences.
+- [Mailchimp Marketing](/docs/mailchimp-marketing) – Manage Mailchimp audiences and campaigns.
+- [Function](/docs/function) – Clean, validate, and format contact fields using JavaScript.
+- [Log](/docs/log) – Inspect API response payloads in real time.
 
 <!-- /SECTION: related -->
-
----
-
-<!-- SECTION: changelog -->
-## Changelog
-
-| Version | Date | Changes |
-|---------|------|---------|
-| 1.0.1 | 2026-08-05 | Updated supported operations and testing steps |
-| 1.0.0 | 2026-08-05 | Initial release |
-
-<!-- /SECTION: changelog -->

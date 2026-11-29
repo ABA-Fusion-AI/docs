@@ -211,39 +211,6 @@
         "data": {
           "isAnimated": false
         }
-      },
-      {
-        "source": "zoebo43dfyz7b3n8akkpr0px",
-        "sourceHandle": "success",
-        "target": "w8szg2ped9s35zfru9g7woik",
-        "targetHandle": "input",
-        "type": "directed",
-        "id": "xy-edge__zoebo43dfyz7b3n8akkpr0pxsuccess-w8szg2ped9s35zfru9g7woikinput",
-        "data": {
-          "isAnimated": false
-        }
-      },
-      {
-        "source": "re44uqmbn6d38ot9g7oxo62a",
-        "sourceHandle": "success",
-        "target": "zoebo43dfyz7b3n8akkpr0px",
-        "targetHandle": "input",
-        "type": "directed",
-        "id": "xy-edge__re44uqmbn6d38ot9g7oxo62asuccess-zoebo43dfyz7b3n8akkpr0pxinput",
-        "data": {
-          "isAnimated": false
-        }
-      },
-      {
-        "source": "mr32filkbk39evib30hy69n4",
-        "sourceHandle": "llm",
-        "target": "zoebo43dfyz7b3n8akkpr0px",
-        "targetHandle": "llm",
-        "type": "agentConnection",
-        "id": "xy-edge__mr32filkbk39evib30hy69n4llm-zoebo43dfyz7b3n8akkpr0pxllm",
-        "data": {
-          "isAnimated": false
-        }
       }
     ],
     "status": "stopped",

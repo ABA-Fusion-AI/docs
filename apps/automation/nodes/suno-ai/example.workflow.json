@@ -1,0 +1,92 @@
+[
+  {
+    "name": "suno-ai",
+    "variables": {},
+    "nodes": [
+      {
+        "id": "3470a1b2-b894-4eec-b498-8896877615ee",
+        "position": {
+          "x": 811.1732528989002,
+          "y": -125.05100676085812
+        },
+        "type": "action",
+        "width": 64,
+        "height": 64,
+        "data": {
+          "name": "suno-ai",
+          "label": "Suno AI: Generate Music",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success"
+            },
+            "error": {
+              "label": "Error"
+            }
+          },
+          "description": "Generate music using Suno AI API (via API wrapper).",
+          "showRunningStatus": true,
+          "parameters": {
+            "apiKey": "",
+            "makeInstrumental": true,
+            "tags": [
+              "piano",
+              "relaxing"
+            ],
+            "prompt": "A relaxing piano instrumental",
+            "duration": 30
+          },
+          "_morphing": false
+        },
+        "selected": true
+      },
+      {
+        "id": "e80a8a27-8856-4a99-8ddd-03b31917f87c",
+        "position": {
+          "x": 569.6732528989002,
+          "y": -185.05563398864132
+        },
+        "type": "trigger",
+        "width": 64,
+        "height": 64,
+        "data": {
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success"
+            },
+            "error": {
+              "label": "Error"
+            }
+          },
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "parameters": {},
+          "_morphing": false
+        },
+        "selected": false
+      }
+    ],
+    "connections": [
+      {
+        "source": "e80a8a27-8856-4a99-8ddd-03b31917f87c",
+        "sourceHandle": "success",
+        "target": "3470a1b2-b894-4eec-b498-8896877615ee",
+        "targetHandle": "input",
+        "type": "directed",
+        "id": "xy-edge__fnl8bw7wi2cqgjgesakbgopisuccess-edwqgv8u3afcsze6u1md19ibinput",
+        "data": {
+          "isAnimated": false
+        }
+      }
+    ],
+    "tracingEnabled": true,
+    "secretNames": []
+  }
+]

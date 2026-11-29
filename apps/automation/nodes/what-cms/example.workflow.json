@@ -1,0 +1,213 @@
+{
+  "name": "Detect Website CMS and Technologies",
+  "variables": {},
+  "secrets": {},
+  "nodes": [
+    {
+      "position": {
+        "x": 120,
+        "y": 60
+      },
+      "width": 72,
+      "height": 72,
+      "id": "hve3r74uh13tfgkj9hn4dlww",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "_morphing": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      }
+    },
+    {
+      "position": {
+        "x": 420,
+        "y": 60
+      },
+      "width": 72,
+      "height": 72,
+      "id": "foels3tgmq540rp7nia9revp",
+      "type": "action",
+      "data": {
+        "description": "Detects CMS platforms (WordPress, Joomla, Drupal, etc.) and their version numbers. Specialized API for CMS detection to check for known vulnerabilities.",
+        "showRunningStatus": true,
+        "_morphing": false,
+        "name": "what-cms",
+        "label": "WhatCMS Lookup",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "apiKey": "",
+          "url": "blog.mozilla.org"
+        },
+        "defaultOutput": null
+      }
+    },
+    {
+      "position": {
+        "x": 60,
+        "y": 260
+      },
+      "width": 72,
+      "height": 72,
+      "id": "y1d8urwubvz7d64xhbjws0dm",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "_morphing": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger (Dynamic)",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      }
+    },
+    {
+      "position": {
+        "x": 280,
+        "y": 260
+      },
+      "width": 72,
+      "height": 72,
+      "id": "jdupygvz3r8demiab0pp1y8r",
+      "type": "action",
+      "data": {
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "_morphing": false,
+        "name": "function",
+        "label": "Function",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "code": "return {\n  \"url\": \"https://cloud.fusion-ai.com/\"\n};"
+        },
+        "defaultOutput": null
+      }
+    },
+    {
+      "position": {
+        "x": 520,
+        "y": 260
+      },
+      "width": 72,
+      "height": 72,
+      "id": "glribk975hnyu2y2vatycok3",
+      "type": "action",
+      "data": {
+        "description": "Detects CMS platforms (WordPress, Joomla, Drupal, etc.) and their version numbers. Specialized API for CMS detection to check for known vulnerabilities.",
+        "showRunningStatus": true,
+        "_morphing": false,
+        "name": "what-cms",
+        "label": "WhatCMS Lookup (Dynamic URL)",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "apiKey": ""
+        },
+        "defaultOutput": null
+      }
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__hve3r74uh13tfgkj9hn4dlwwsuccess-foels3tgmq540rp7nia9revpinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "hve3r74uh13tfgkj9hn4dlww",
+      "target": "foels3tgmq540rp7nia9revp",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__y1d8urwubvz7d64xhbjws0dmsuccess-jdupygvz3r8demiab0pp1y8rinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "y1d8urwubvz7d64xhbjws0dm",
+      "target": "jdupygvz3r8demiab0pp1y8r",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__jdupygvz3r8demiab0pp1y8rsuccess-glribk975hnyu2y2vatycok3input",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "jdupygvz3r8demiab0pp1y8r",
+      "target": "glribk975hnyu2y2vatycok3",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "status": "stopped",
+  "tracingEnabled": true
+}

@@ -1,0 +1,140 @@
+[
+  {
+    "name": "Square Customers",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 603.0555877685547,
+          "y": 83.83332824707031
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "id": "veazoynrvrxt1llbcid7x7y2",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1186.2777557373047,
+          "y": 192.2777862548828
+        },
+        "dragHandle": ".drag-handle__custom",
+        "measured": {
+          "width": 352,
+          "height": 87
+        },
+        "selected": false,
+        "id": "elc6406jcjbautjyhr189d4u",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 873.6765443393754,
+          "y": 176.42094110282795
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": true,
+        "id": "anh63ualpsqibhk7yq9a5eel",
+        "type": "action",
+        "data": {
+          "description": "Manage Square customer profiles, search, create, update, and delete customers.",
+          "showRunningStatus": true,
+          "name": "square-customers",
+          "label": "Square Customers",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "operation": "listCustomers"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__veazoynrvrxt1llbcid7x7y2success-anh63ualpsqibhk7yq9a5eelinput",
+        "source": "veazoynrvrxt1llbcid7x7y2",
+        "target": "anh63ualpsqibhk7yq9a5eel",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__anh63ualpsqibhk7yq9a5eelsuccess-elc6406jcjbautjyhr189d4uinput",
+        "source": "anh63ualpsqibhk7yq9a5eel",
+        "target": "elc6406jcjbautjyhr189d4u",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true
+  }
+]

@@ -139,6 +139,12 @@ The node will parse each segment and map fields into a JSON structure described 
 
 **Output:** The `success` output emits the JSON structure shown above.
 
+### Example Workflow
+
+```fusion-workflow
+src: example.workflow.json
+```
+
 ### Handling Malformed Messages
 
 If a required segment is missing (for example, no `P` patient segment), the node emits an `error` with a descriptive message indicating which segment or field failed to parse.

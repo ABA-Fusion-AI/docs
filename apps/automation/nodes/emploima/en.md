@@ -194,7 +194,7 @@ title: Collect Emploi.ma Listings
 <!-- SECTION: related -->
 ## Related
 
-- [Rekrute Scraper](/docs/rekrute) – Scrape job listings from Rekrute.com
+- [Rekrute Scraper](/docs/rekrute-scraper) – Scrape job listings from Rekrute.com
 - [LinkedIn Job Scraper](/docs/linkedin-job-scraper) – Collect job listings from LinkedIn
 - [HTTP Request](/docs/http-request) – Fetch the full job page content using the `lien_offre` URL
 - [Function](/docs/function) – Post-process or filter the scraped job array

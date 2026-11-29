@@ -1,5 +1,5 @@
 ---
-node_id: "wiki-data"
+node_id: "wikidata"
 title: "WikiData"
 description: "Search for Entity IDs in WikiData knowledge base."
 category: "Web Search & Information"
@@ -42,13 +42,13 @@ Search the global **WikiData** knowledge base to resolve canonical Entity IDs (Q
 
 The **WikiData** node connects workflows to the official Wikimedia Wikibase API (`https://www.wikidata.org/w/api.php?action=wbsearchentities`). It performs real-time entity resolution across millions of structured concepts, including people, organizations, geographic locations, scientific terms, and historical events.
 
-Each matched entity returns its permanent WikiData Q-ID (such as `Q7331` for *Ibn Battuta* or `Q1028` for *Morocco*), along with official descriptions, aliases, and linked data concept URIs.
+Each match includes an entity Q-ID when the API supplies one. Labels, descriptions, aliases, and linked-data URLs depend on the fields in the API response; do not assume every match has all of them.
 
 ### Key Features
 
 - **Entity ID Resolution (Q-IDs):** Converts plain text search strings into unambiguous, globally unique WikiData Q-identifiers.
 - **Multilingual Support:** Supports localized searches and returns labels and descriptions in any language (e.g. English `en`, Arabic `ar`, French `fr`, Spanish `es`, etc.).
-- **Rich Semantic Metadata:** Supplies canonical concept URIs (`http://www.wikidata.org/entity/Q...`), direct web URLs, page IDs, and alias lists.
+- **Semantic Metadata:** Passes through concept URIs, web URLs, page IDs, and aliases when the API provides them.
 - **Configurable Result Limits & Pagination:** Returns between 1 and 50 results per request and supports `continue` offsets for paginated fetching.
 - **No API Key Required:** Connects directly to the public, open Wikimedia API without requiring authentication tokens or registration.
 
@@ -70,19 +70,18 @@ Each matched entity returns its permanent WikiData Q-ID (such as `Q7331` for *Ib
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `search` | `string` | Conditional | — | The entity keyword or name to search (e.g., `Ibn Battuta`, `Casablanca`, `Python`). If omitted, incoming data from `input` is used. |
+| `search` | `string` | Yes | — | Entity name or keyword to search (e.g., `Ibn Battuta`, `Casablanca`, `Python`). A workflow expression can supply the value. |
 | `language` | `string` | ❌ No | `"en"` | ISO language code for search matching and localized labels (e.g., `en`, `ar`, `fr`, `es`). |
-| `format` | `string` | ❌ No | `"json"` | Response serialization format from the MediaWiki API. |
-| `limit` | `number` | ❌ No | `10` | Maximum number of results to return (clamped between `1` and `50`). |
-| `continue` | `number` | ❌ No | `0` | Offset index for paginated result retrieval. |
+| `format` | `string` | No | `"json"` | Keep `json`. The node parses the API response as JSON and does not support an alternate output format. |
+| `limit` | `number` | No | `10` | Maximum results to request. Positive values are clamped to `1`–`50`; `0` uses the default `10`. |
+| `continue` | `number` | No | `0` | Positive offset for paginated results; `0` does not add an offset. |
 
 ---
 
 ### Parameter Details
 
 #### `search`
-The search keyword or entity name to look up in the WikiData knowledge base.
-- If left empty, the node automatically uses the string value passed into its `input` port.
+The search keyword or entity name to look up in the WikiData knowledge base. The platform schema requires this field. Use an expression in `search` to read an upstream value; do not leave it blank and rely on `input` alone.
 
 #### `language`
 Specifies the language used for text search matching and for the localized `label` and `description` returned in results.
@@ -90,7 +89,7 @@ Specifies the language used for text search matching and for the localized `labe
 
 #### `limit`
 The maximum number of matching entities to return.
-- The node automatically clamps the value to a safe range: `Math.min(Math.max(limit, 1), 50)`.
+- For positive values, the node clamps the value to `1`–`50`. A value of `0` falls back to `10` before the request. Use a positive integer for predictable pagination.
 
 #### `continue`
 The starting offset for pagination. Set to `0` for the first page, or pass the offset to retrieve subsequent pages of results.
@@ -106,7 +105,7 @@ The starting offset for pagination. Set to `0` for the first page, or pass the o
 
 | Input | Type | Description |
 |-------|------|-------------|
-| `input` | `any` | Incoming workflow data. If the `search` parameter is empty, `input` (or `String(input)`) is used as the search term. |
+| `input` | `any` | Incoming workflow data. Map its desired text field into the required `search` parameter with an expression. |
 
 ### Outputs
 
@@ -118,6 +117,8 @@ The starting offset for pagination. Set to `0` for the first page, or pass the o
 ---
 
 ### Output Data Structure
+
+The following is an illustrative structure. Actual matches and optional fields depend on the API response.
 
 ```json
 {
@@ -170,16 +171,16 @@ The starting offset for pagination. Set to `0` for the first page, or pass the o
 | `query` | `string` | The original search query string |
 | `searchinfo` | `object` | Metadata returned by the WikiData search engine |
 | `total_results` | `number` | Number of entities returned in the `results` array |
-| `api_success` | `number` | API status flag from MediaWiki (`1` on success) |
+| `api_success` | `number` | API status flag from MediaWiki when present (`1` on success) |
 | `results[].id` | `string` | The unique WikiData Entity ID (e.g. `Q7331`) |
 | `results[].label` | `string` | Canonical entity name in the requested language |
-| `results[].description` | `string` | Short definition or summary of the entity |
-| `results[].aliases` | `array` | Alternative names, spellings, or titles |
-| `results[].concepturi` | `string` | Full semantic linked-data URI (`http://www.wikidata.org/entity/Q...`) |
-| `results[].url` | `string` | Relative URL to the WikiData entity page |
-| `results[].pageid` | `number` | Internal MediaWiki numeric page ID |
-| `results[].match` | `object` | Details on how the query matched the entity (type, language, text) |
-| `results[].display` | `object` | Language-specific label and description objects |
+| `results[].description` | `string` | Short description, when returned by the API |
+| `results[].aliases` | `array` | Alternative names, when returned by the API |
+| `results[].concepturi` | `string` | Linked-data URI, when returned by the API |
+| `results[].url` | `string` | WikiData page URL, when returned by the API |
+| `results[].pageid` | `number` | Internal MediaWiki page ID, when returned by the API |
+| `results[].match` | `object` | Match details, when returned by the API |
+| `results[].display` | `object` | Localized display values, when returned by the API |
 
 <!-- /SECTION: inputs-outputs -->
 
@@ -261,9 +262,9 @@ title: Search entity IDs in WikiData knowledge base
 
 #### Error: `Search query is required`
 
-**Cause:** The `search` parameter was empty and no string data was sent through the `input` port.
+**Cause:** The required `search` parameter was empty, or its expression did not resolve to a usable query.
 
-**Solution:** Enter a search query in the node parameters or ensure the upstream node sends a non-empty string.
+**Solution:** Enter a search query or map a non-empty upstream value into `search`.
 
 #### Error: `WikiData search failed: WikiData API error: 503 / 504`
 
@@ -281,7 +282,7 @@ title: Search entity IDs in WikiData knowledge base
 
 | Error Message | Cause | Solution |
 |---------------|-------|----------|
-| `Search query is required` | Missing search term | Provide `search` parameter or input data |
+| `Search query is required` or platform validation error | Missing `search` parameter | Enter `search` or map an upstream expression into it |
 | `WikiData API error: <status>` | Wikimedia HTTP error | Check network connectivity and retry |
 | `WikiData search failed: <error>` | General fetch error | Verify query formatting |
 

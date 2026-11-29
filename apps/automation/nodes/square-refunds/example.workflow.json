@@ -1,0 +1,138 @@
+[
+  {
+    "name": "Square Refunds",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 603.0555877685547,
+          "y": 83.83332824707031
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "id": "veazoynrvrxt1llbcid7x7y2",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1186.2777557373047,
+          "y": 192.2777862548828
+        },
+        "dragHandle": ".drag-handle__custom",
+        "measured": {
+          "width": 352,
+          "height": 87
+        },
+        "selected": false,
+        "id": "elc6406jcjbautjyhr189d4u",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 879.4999847412109,
+          "y": 149.94447326660156
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": true,
+        "id": "ni9nq1eef9y1seljfsa3phnv",
+        "type": "action",
+        "data": {
+          "description": "Create, retrieve, and list payment refunds in Square.",
+          "showRunningStatus": true,
+          "name": "square-refunds",
+          "label": "Square Refunds",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__veazoynrvrxt1llbcid7x7y2success-ni9nq1eef9y1seljfsa3phnvinput",
+        "source": "veazoynrvrxt1llbcid7x7y2",
+        "target": "ni9nq1eef9y1seljfsa3phnv",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__ni9nq1eef9y1seljfsa3phnvsuccess-elc6406jcjbautjyhr189d4uinput",
+        "source": "ni9nq1eef9y1seljfsa3phnv",
+        "target": "elc6406jcjbautjyhr189d4u",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true
+  }
+]

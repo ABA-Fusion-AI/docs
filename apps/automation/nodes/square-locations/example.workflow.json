@@ -1,0 +1,140 @@
+[
+  {
+    "name": "Square Locations",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 603.0555877685547,
+          "y": 83.83332824707031
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "id": "veazoynrvrxt1llbcid7x7y2",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1186.2777557373047,
+          "y": 192.2777862548828
+        },
+        "dragHandle": ".drag-handle__custom",
+        "measured": {
+          "width": 352,
+          "height": 87
+        },
+        "selected": false,
+        "id": "elc6406jcjbautjyhr189d4u",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 902.8333587646484,
+          "y": 123.5
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": true,
+        "id": "r0ev4pr7rp9nsf1rn51535pd",
+        "type": "action",
+        "data": {
+          "description": "List and retrieve business locations and points of sale in Square.",
+          "showRunningStatus": true,
+          "name": "square-locations",
+          "label": "Square Locations",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "operation": "listLocations"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__veazoynrvrxt1llbcid7x7y2success-r0ev4pr7rp9nsf1rn51535pdinput",
+        "source": "veazoynrvrxt1llbcid7x7y2",
+        "target": "r0ev4pr7rp9nsf1rn51535pd",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__r0ev4pr7rp9nsf1rn51535pdsuccess-elc6406jcjbautjyhr189d4uinput",
+        "source": "r0ev4pr7rp9nsf1rn51535pd",
+        "target": "elc6406jcjbautjyhr189d4u",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true
+  }
+]

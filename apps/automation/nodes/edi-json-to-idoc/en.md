@@ -1,5 +1,5 @@
 ---
-node_id: "json-to-idoc"
+node_id: "edi-json-to-idoc"
 title: "JSON to IDoc Converter"
 description: "Converts JSON data to SAP IDoc XML format. Supports DESADV, SHPMNT, ZFREINV, ZLEITRACK, STPPOD, STATUS, and ZINVRSP message types."
 category: "edi"

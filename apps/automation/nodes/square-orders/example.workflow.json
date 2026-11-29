@@ -1,0 +1,140 @@
+[
+  {
+    "name": "Square Orders",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 603.0555877685547,
+          "y": 83.83332824707031
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "id": "veazoynrvrxt1llbcid7x7y2",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1186.2777557373047,
+          "y": 192.2777862548828
+        },
+        "dragHandle": ".drag-handle__custom",
+        "measured": {
+          "width": 352,
+          "height": 87
+        },
+        "selected": false,
+        "id": "elc6406jcjbautjyhr189d4u",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 884.2016201539752,
+          "y": 159.6064355231879
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": true,
+        "id": "fw2keewrn18ksh8q4ar8t34x",
+        "type": "action",
+        "data": {
+          "description": "Manage orders, search orders across locations, and retrieve order details in Square.",
+          "showRunningStatus": true,
+          "name": "square-orders",
+          "label": "Square Orders",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "operation": "listOrders"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__veazoynrvrxt1llbcid7x7y2success-fw2keewrn18ksh8q4ar8t34xinput",
+        "source": "veazoynrvrxt1llbcid7x7y2",
+        "target": "fw2keewrn18ksh8q4ar8t34x",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__fw2keewrn18ksh8q4ar8t34xsuccess-elc6406jcjbautjyhr189d4uinput",
+        "source": "fw2keewrn18ksh8q4ar8t34x",
+        "target": "elc6406jcjbautjyhr189d4u",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true
+  }
+]

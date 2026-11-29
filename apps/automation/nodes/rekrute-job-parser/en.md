@@ -328,7 +328,7 @@ title: Extracts comprehensive job data from a single Rekrute job link
 <!-- SECTION: related -->
 ## Related
 
-- [Rekrute Scraper](/docs/rekrute) — Crawl multi-page job listing summaries from ReKrute.com
+- [Rekrute Scraper](/docs/rekrute-scraper) — Crawl multi-page job listing summaries from ReKrute.com
 - [Emploi.ma Scraper](/docs/emploima) — Scrape job listings from Emploi.ma
 - [LinkedIn Job Scraper](/docs/linkedin-job-scraper) — Extract job listings from LinkedIn
 - [Function](/docs/function) — Transform, sanitize, or filter parsed job records

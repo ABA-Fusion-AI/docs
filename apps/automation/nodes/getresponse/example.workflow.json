@@ -1,14 +1,48 @@
 [
   {
-    "name": "testGetResponse",
+    "name": "GetResponse",
     "variables": {},
-    "secrets": {},
     "nodes": [
       {
-        "id": "a417ems09j9zerb8xfkrqnsi",
+        "id": "96c89cf1-9307-4da0-a04a-9a6a360804ea",
         "position": {
-          "x": 0,
-          "y": 18
+          "x": 379,
+          "y": 166
+        },
+        "type": "action",
+        "width": 64,
+        "height": 64,
+        "data": {
+          "name": "getresponse",
+          "label": "GetResponse (Account Info)",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success"
+            },
+            "error": {
+              "label": "Error"
+            }
+          },
+          "description": "Manage contacts, campaigns and newsletters in GetResponse",
+          "showRunningStatus": true,
+          "parameters": {
+            "operation": "getAccountInfo",
+            "apiKey": ""
+          },
+          "_morphing": false
+        },
+        "selected": false
+      },
+      {
+        "id": "0b484ead-70ee-47e2-adc9-1e770fe78e13",
+        "position": {
+          "x": 184,
+          "y": 172.5
         },
         "type": "trigger",
         "width": 64,
@@ -30,21 +64,20 @@
           "parameters": {},
           "_morphing": false
         },
-        "draggable": true
+        "selected": false
       },
       {
-        "id": "o0qrc3q2x1y3pb73xtjcx208",
+        "id": "a4ae698b-4e28-402b-b466-4efb10bb0610",
         "position": {
-          "x": 568,
-          "y": 0
+          "x": 367.76429803386367,
+          "y": 292.6958480545282
         },
-        "type": "display",
-        "width": 256,
-        "height": 100,
-        "dragHandle": ".drag-handle__custom",
+        "type": "action",
+        "width": 64,
+        "height": 64,
         "data": {
-          "name": "log",
-          "label": "Log",
+          "name": "getresponse",
+          "label": "GetResponse (Get Campaigns)",
           "inputs": {
             "input": {
               "label": "Input"
@@ -52,30 +85,128 @@
           },
           "outputs": {
             "success": {
-              "label": "Success",
-              "isConnectable": false
+              "label": "Success"
+            },
+            "error": {
+              "label": "Error"
             }
           },
-          "description": "Logs the input data to the console.",
+          "description": "Manage contacts, campaigns and newsletters in GetResponse",
+          "showRunningStatus": true,
+          "parameters": {
+            "operation": "getCampaigns",
+            "apiKey": ""
+          },
+          "_morphing": false
+        },
+        "selected": false
+      },
+      {
+        "id": "5ee7ec5f-12bc-4c37-9187-454be60e4229",
+        "position": {
+          "x": 185.76429803386367,
+          "y": 311.6958480545282
+        },
+        "type": "trigger",
+        "width": 64,
+        "height": 64,
+        "data": {
+          "name": "manual-trigger",
+          "label": "Manual Trigger 1",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success"
+            },
+            "error": {
+              "label": "Error"
+            }
+          },
+          "description": "Triggers the workflow manually.",
           "showRunningStatus": false,
           "parameters": {},
           "_morphing": false
         },
-        "selected": false,
-        "draggable": true
+        "selected": false
       },
       {
-        "id": "aeunz4oxkamrrudg64aesct3",
+        "id": "3efe9902-dc57-4af4-a824-0560fcea72d5",
         "position": {
-          "x": 286.4561247067899,
-          "y": 36.32850188219543
+          "x": 361.8821490169318,
+          "y": 410.8479240272641
         },
         "type": "action",
         "width": 64,
         "height": 64,
         "data": {
           "name": "getresponse",
-          "label": "GetResponse",
+          "label": "GetResponse (Create Contact)",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success"
+            },
+            "error": {
+              "label": "Error"
+            }
+          },
+          "description": "Manage contacts, campaigns and newsletters in GetResponse",
+          "showRunningStatus": true,
+          "parameters": {
+            "operation": "createContact",
+            "apiKey": "",
+            "campaignId": "7DCVz",
+            "name": "Test Fusion User",
+            "email": "test.fusion@example.com"
+          },
+          "_morphing": false
+        },
+        "selected": false
+      },
+      {
+        "id": "5f279957-a645-4ebc-b4af-971613945f75",
+        "position": {
+          "x": 179.8821490169318,
+          "y": 429.8479240272641
+        },
+        "type": "trigger",
+        "width": 64,
+        "height": 64,
+        "data": {
+          "name": "manual-trigger",
+          "label": "Manual Trigger 2",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success"
+            },
+            "error": {
+              "label": "Error"
+            }
+          },
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "parameters": {},
+          "_morphing": false
+        },
+        "selected": false
+      },
+      {
+        "id": "94f67933-6b75-4206-93e1-f84ca3e2d958",
+        "position": {
+          "x": 375.6464470507955,
+          "y": 562.0437720817923
+        },
+        "type": "action",
+        "width": 64,
+        "height": 64,
+        "data": {
+          "name": "getresponse",
+          "label": "GetResponse (Get Contacts)",
           "inputs": {
             "input": {
               "label": "Input"
@@ -93,44 +224,236 @@
           "showRunningStatus": true,
           "parameters": {
             "operation": "getContacts",
-            "apiKey": "2y2n25xmbusfzxk9aiqzs98aarsuli8q"
+            "apiKey": ""
+          },
+          "_morphing": false
+        },
+        "selected": false
+      },
+      {
+        "id": "eb8edfcf-3449-4491-a5dd-e09b00bde8ec",
+        "position": {
+          "x": 205.64644705079547,
+          "y": 593.0437720817923
+        },
+        "type": "trigger",
+        "width": 64,
+        "height": 64,
+        "data": {
+          "name": "manual-trigger",
+          "label": "Manual Trigger 3",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success"
+            },
+            "error": {
+              "label": "Error"
+            }
+          },
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "parameters": {},
+          "_morphing": false
+        },
+        "selected": false
+      },
+      {
+        "id": "144bcfae-31de-4869-b556-234cba95930e",
+        "position": {
+          "x": 365.94107450846604,
+          "y": 694.986462013632
+        },
+        "type": "action",
+        "width": 64,
+        "height": 64,
+        "data": {
+          "name": "getresponse",
+          "label": "GetResponse (Delete Contact)",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success"
+            },
+            "error": {
+              "label": "Error"
+            }
+          },
+          "description": "Manage contacts, campaigns and newsletters in GetResponse",
+          "showRunningStatus": true,
+          "parameters": {
+            "operation": "deleteContact",
+            "apiKey": "",
+            "contactId": "VmPvhZe"
+          },
+          "_morphing": false
+        },
+        "selected": false
+      },
+      {
+        "id": "ea184876-32cf-4160-b2cd-a212cdad03fd",
+        "position": {
+          "x": 183.941074508466,
+          "y": 713.986462013632
+        },
+        "type": "trigger",
+        "width": 64,
+        "height": 64,
+        "data": {
+          "name": "manual-trigger",
+          "label": "Manual Trigger 4",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success"
+            },
+            "error": {
+              "label": "Error"
+            }
+          },
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "parameters": {},
+          "_morphing": false
+        },
+        "selected": false
+      },
+      {
+        "id": "042e80f9-7d3d-4627-9d65-08c0909ba114",
+        "position": {
+          "x": 379.70537254232966,
+          "y": 846.1823100681602
+        },
+        "type": "action",
+        "width": 64,
+        "height": 64,
+        "data": {
+          "name": "getresponse",
+          "label": "GetResponse (Get Newsletters)",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success"
+            },
+            "error": {
+              "label": "Error"
+            }
+          },
+          "description": "Manage contacts, campaigns and newsletters in GetResponse",
+          "showRunningStatus": true,
+          "parameters": {
+            "operation": "getNewsletters",
+            "apiKey": ""
           },
           "_morphing": false
         },
         "selected": true
+      },
+      {
+        "id": "3e97136d-9aa1-45f8-b266-ba7516270edf",
+        "position": {
+          "x": 209.70537254232966,
+          "y": 877.1823100681602
+        },
+        "type": "trigger",
+        "width": 64,
+        "height": 64,
+        "data": {
+          "name": "manual-trigger",
+          "label": "Manual Trigger 5",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success"
+            },
+            "error": {
+              "label": "Error"
+            }
+          },
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "parameters": {},
+          "_morphing": false
+        },
+        "selected": false
       }
     ],
     "connections": [
       {
-        "source": "a417ems09j9zerb8xfkrqnsi",
+        "source": "0b484ead-70ee-47e2-adc9-1e770fe78e13",
         "sourceHandle": "success",
-        "target": "aeunz4oxkamrrudg64aesct3",
+        "target": "96c89cf1-9307-4da0-a04a-9a6a360804ea",
         "targetHandle": "input",
         "type": "directed",
-        "id": "xy-edge__a417ems09j9zerb8xfkrqnsisuccess-aeunz4oxkamrrudg64aesct3input",
+        "id": "xy-edge__sj5la0svswsv8697r7toa3mfsuccess-pcwwhno4mcmoop8t1lkssb9finput",
         "data": {
           "isAnimated": false
         }
       },
       {
-        "source": "aeunz4oxkamrrudg64aesct3",
+        "source": "5ee7ec5f-12bc-4c37-9187-454be60e4229",
         "sourceHandle": "success",
-        "target": "o0qrc3q2x1y3pb73xtjcx208",
+        "target": "a4ae698b-4e28-402b-b466-4efb10bb0610",
         "targetHandle": "input",
         "type": "directed",
-        "id": "xy-edge__aeunz4oxkamrrudg64aesct3success-o0qrc3q2x1y3pb73xtjcx208input",
+        "id": "tmcjpxdzm2ejb7p1260vukp3",
+        "data": {
+          "isAnimated": false
+        }
+      },
+      {
+        "source": "5f279957-a645-4ebc-b4af-971613945f75",
+        "sourceHandle": "success",
+        "target": "3efe9902-dc57-4af4-a824-0560fcea72d5",
+        "targetHandle": "input",
+        "type": "directed",
+        "id": "p9vlglmhwo2js32asvztf89t",
+        "data": {
+          "isAnimated": false
+        }
+      },
+      {
+        "source": "eb8edfcf-3449-4491-a5dd-e09b00bde8ec",
+        "sourceHandle": "success",
+        "target": "94f67933-6b75-4206-93e1-f84ca3e2d958",
+        "targetHandle": "input",
+        "type": "directed",
+        "id": "ttjzjjgzxs79rtdzz5smxf6y",
+        "data": {
+          "isAnimated": false
+        }
+      },
+      {
+        "source": "ea184876-32cf-4160-b2cd-a212cdad03fd",
+        "sourceHandle": "success",
+        "target": "144bcfae-31de-4869-b556-234cba95930e",
+        "targetHandle": "input",
+        "type": "directed",
+        "id": "f3sq7fyw92gv6pwdj8wufyif",
+        "data": {
+          "isAnimated": false
+        }
+      },
+      {
+        "source": "3e97136d-9aa1-45f8-b266-ba7516270edf",
+        "sourceHandle": "success",
+        "target": "042e80f9-7d3d-4627-9d65-08c0909ba114",
+        "targetHandle": "input",
+        "type": "directed",
+        "id": "m3drin8syvu4pxk8qahzymz0",
         "data": {
           "isAnimated": false
         }
       }
     ],
-    "status": "error",
-    "tracingEnabled": true,
-    "userId": "4684bef7-222f-4f8d-a735-0a42e7ddc0c5",
-    "version": 1,
-    "createdAt": 1785851083745,
-    "updatedAt": 1785936125886,
-    "publishedNames": [],
-    "previousStatus": "stopped"
+    "tracingEnabled": true
   }
 ]
