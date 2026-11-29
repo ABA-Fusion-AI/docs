@@ -180,7 +180,7 @@ When a CMS platform is identified, the node populates `cms`, `version`, and `con
   "version": "6.4.2",
   "confidence": 100,
   "message": "CMS detected",
-  "technologyCount": 6,
+  "technologyCount": 1,
   "technologies": [
     {
       "name": "WordPress",
@@ -190,30 +190,6 @@ When a CMS platform is identified, the node populates `cms`, `version`, and `con
         "Blogs"
       ],
       "confidence": 100
-    },
-    {
-      "name": "PHP",
-      "version": "8.1.27",
-      "categories": [
-        "Programming Languages"
-      ],
-      "confidence": 95
-    },
-    {
-      "name": "Nginx",
-      "version": null,
-      "categories": [
-        "Web Servers"
-      ],
-      "confidence": 90
-    },
-    {
-      "name": "MySQL",
-      "version": null,
-      "categories": [
-        "Databases"
-      ],
-      "confidence": 85
     }
   ],
   "raw": {
@@ -221,7 +197,17 @@ When a CMS platform is identified, the node populates `cms`, `version`, and `con
       "code": 200,
       "msg": "Success"
     },
-    "results": [ ... ]
+    "results": [
+      {
+        "name": "WordPress",
+        "version": "6.4.2",
+        "categories": [
+          "CMS",
+          "Blogs"
+        ],
+        "confidence": 100
+      }
+    ]
   }
 }
 ```
@@ -239,17 +225,8 @@ If the target website does not use a recognizable CMS (for example, custom singl
   "version": null,
   "confidence": null,
   "message": "No CMS detected",
-  "technologyCount": 2,
-  "technologies": [
-    {
-      "name": "Nginx",
-      "version": null,
-      "categories": [
-        "Web Servers"
-      ],
-      "confidence": 100
-    }
-  ],
+  "technologyCount": 0,
+  "technologies": [],
   "raw": {
     "result": {
       "code": 201,

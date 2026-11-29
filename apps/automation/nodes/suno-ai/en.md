@@ -52,7 +52,7 @@ Suno is a state-of-the-art generative audio foundation model capable of producin
   - **Prompt Mode (`customMode: false`):** Simply describe the vibe or concept (e.g., *"An upbeat retro 80s synthwave anthem with energetic drums"*), and Suno composes the music, arrangement, and lyrics automatically.
   - **Custom Songwriting Mode (`customMode: true`):** Provide your own custom lyrics, specify verse/chorus structures, assign a track title, pick exact musical genres (`style`), exclude unwanted instruments (`negativeTags`), and configure fine-grained acoustic weights.
 - **Multi-Model Support:** Choose between Suno foundation model architectures, including the flagship `V6`, `V6_WILD`, `V6_MINI`, `V5_5`, `V5`, and `V4` series.
-- **Integrated Polling (`waitAudio`):** Automatically polls the Suno task queue every 5 seconds until audio rendering completes, outputting download URLs for MP3 audio files, MP4 lyric videos, and generated cover artwork.
+- **Integrated Polling (`waitAudio`):** Polls the Suno task every 5 seconds, for up to 150 seconds, and returns the tracks available when the first or all tracks are ready.
 - **Asynchronous Callback Support:** For long-running batch jobs, disable `waitAudio` and provide a `callBackUrl` to receive webhook notifications upon completion.
 - **Graceful Lifecycle Management:** Supports workflow cancellation and abortion (`stop`), immediately releasing polling loops when a workflow run is stopped.
 
@@ -60,8 +60,9 @@ Suno is a state-of-the-art generative audio foundation model capable of producin
 
 ```text
 Prompt / lyrics → Suno AI node → Generate task
-                                 ├─ waitAudio: true → Poll until complete → Return audio, video and artwork URLs
-                                 └─ waitAudio: false → Return task ID → Receive callback at callBackUrl
+  waitAudio: true  → Poll → Return available tracks or a pending task ID
+  waitAudio: false → Return the initial API response with the task ID
+  callBackUrl      → Provider sends task updates to your webhook
 ```
 
 <!-- /SECTION: overview -->
@@ -91,16 +92,16 @@ To use this node, you need an API key from a Suno API provider (such as [SunoAPI
 | `customMode` | `boolean` | ❌ No | `false` | Enables advanced song customization (`title`, `style`, `negativeTags`, `duration`, `vocalGender`, etc.). |
 | `model` | `enum` | ❌ No | `V6` | Suno model generation architecture: `V6`, `V6_WILD`, `V6_MINI`, `V5_5`, `V5`, `V4_5PLUS`, `V4_5ALL`, `V4_5`, `V4`. |
 | `title` | `string` | ❌ No | — | Title of the generated song (used when `customMode` is `true`). |
-| `style` | `string` | ❌ No | — | Musical style and genre description (e.g., `"cinematic orchestral, Hans Zimmer style"`, `"lo-fi hip hop"`). |
-| `tags` | `array[string]` | ❌ No | — | List of style tags (e.g. `["piano", "relaxing", "ambient"]`). If `style` is empty, tags are joined to create the style prompt. |
+| `style` | `string` | ❌ No | — | Musical style and genre description; sent only when `customMode` is `true`. |
+| `tags` | `array[string]` | ❌ No | — | In custom mode, tags are joined to create the style prompt when `style` is empty. |
 | `negativeTags` | `string` | ❌ No | — | Styles, instruments, or acoustic qualities to exclude (e.g., `"drums, distortion, heavy bass"`). |
-| `duration` | `number` | ❌ No | — | Desired duration of the audio clip in seconds (between `10` and `360` seconds / 6 minutes). |
+| `duration` | `number` | ❌ No | — | Desired duration in seconds (`10`–`360`); sent only when `customMode` is `true`. |
 | `vocalGender` | `enum` | ❌ No | — | Preferred vocal performer gender: `"m"` (Male) or `"f"` (Female). |
 | `styleWeight` | `number` | ❌ No | — | How strictly the generation adheres to the style prompt (`0.0` to `1.0`). |
 | `weirdnessConstraint`| `number` | ❌ No | — | Controls sonic experimentalism and creative unpredictability (`0.0` = conventional, `1.0` = avant-garde). |
 | `audioWeight` | `number` | ❌ No | — | Audio consistency weighting factor (`0.0` to `1.0`). |
 | `waitAudio` | `boolean` | ❌ No | `true` | When `true`, waits and polls until the audio is rendered and ready. When `false`, returns the initial `taskId` immediately. |
-| `callBackUrl` | `string` | ❌ No | — | Webhook URL to receive HTTP POST completion notifications when running asynchronously. |
+| `callBackUrl` | `string` | ✅ Yes | — | Valid, publicly reachable webhook URL for provider task updates. The current node schema requires this even when `waitAudio` is `true`. |
 
 ---
 
@@ -109,9 +110,11 @@ To use this node, you need an API key from a Suno API provider (such as [SunoAPI
 #### 1. Quick Instrumental Mode
 Ideal for background music, YouTube videos, meditation, and presentations:
 - **`makeInstrumental`:** `true`
+- **`customMode`:** `true` (required for `tags` and `duration` to be sent)
 - **`prompt`:** `"A relaxing piano instrumental with gentle rain and warm ambient pads"`
 - **`tags`:** `["piano", "relaxing", "ambient"]`
 - **`duration`:** `60`
+- **`callBackUrl`:** Your publicly reachable callback URL
 
 #### 2. Full Song Mode (Lyrics + Vocals)
 Ideal for custom jingles, marketing songs, or songwriting:
@@ -153,14 +156,14 @@ Ideal for custom jingles, marketing songs, or songwriting:
 
 | Output | Type | Description |
 |---|---|---|
-| `success` | `object` | Emitted when generation completes, containing track URLs, audio metadata, and rendering status. |
+| `success` | `object` | Returns the initial API response when `waitAudio` is `false`; otherwise returns available tracks on `FIRST_SUCCESS`/`SUCCESS`, or a pending task ID after a polling timeout. |
 | `error` | `object` | Emitted if authentication fails, sensitive words are rejected, or network errors occur. |
 
 ---
 
 ### Output Schema
 
-When `waitAudio` is `true` (default), Suno typically generates **two unique track variations** (`tracks[0]` and `tracks[1]`) for every request:
+With `waitAudio: true`, the node returns `tracks` when the provider reports `FIRST_SUCCESS` or `SUCCESS`. The first status may contain only one track. The following is an illustrative `SUCCESS` response; track fields come directly from the provider and may vary:
 
 ```json
 {
@@ -173,32 +176,29 @@ When `waitAudio` is `true` (default), Suno typically generates **two unique trac
       "id": "track-01a2b3c4-5678-90de-f123-456789abcdef",
       "title": "A relaxing piano instrumental",
       "audio_url": "https://cdn1.suno.ai/track-01a2b3c4.mp3",
-      "video_url": "https://cdn1.suno.ai/track-01a2b3c4.mp4",
       "image_url": "https://cdn1.suno.ai/track-01a2b3c4.jpeg",
       "duration": 30.2,
       "tags": "piano, relaxing",
       "prompt": "A relaxing piano instrumental",
-      "major_model_version": "v6",
-      "state": "complete"
-    },
-    {
-      "id": "track-02b3c4d5-6789-01ef-a234-567890bcdef1",
-      "title": "A relaxing piano instrumental",
-      "audio_url": "https://cdn1.suno.ai/track-02b3c4d5.mp3",
-      "video_url": "https://cdn1.suno.ai/track-02b3c4d5.mp4",
-      "image_url": "https://cdn1.suno.ai/track-02b3c4d5.jpeg",
-      "duration": 31.0,
-      "tags": "piano, relaxing",
-      "prompt": "A relaxing piano instrumental",
-      "major_model_version": "v6",
-      "state": "complete"
+      "model_name": "V6"
     }
   ],
   "data": {
     "taskId": "c1f789ab-45cd-4e89-91ab-67890abcdef1",
     "status": "SUCCESS",
     "response": {
-      "sunoData": [ ... ]
+      "sunoData": [
+        {
+          "id": "track-01a2b3c4-5678-90de-f123-456789abcdef",
+          "title": "A relaxing piano instrumental",
+          "audio_url": "https://cdn1.suno.ai/track-01a2b3c4.mp3",
+          "image_url": "https://cdn1.suno.ai/track-01a2b3c4.jpeg",
+          "duration": 30.2,
+          "tags": "piano, relaxing",
+          "prompt": "A relaxing piano instrumental",
+          "model_name": "V6"
+        }
+      ]
     }
   }
 }
@@ -213,8 +213,7 @@ Downstream nodes (such as **Email**, **Slack**, **HTTP Request**, or **Cloud Sto
 | Field Expression | Return Type | Description |
 |---|---|---|
 | `{{ $json.tracks[0].audio_url }}` | `string` | Direct public URL to download the first generated MP3 audio track. |
-| `{{ $json.tracks[1].audio_url }}` | `string` | Direct public URL to download the second track variation. |
-| `{{ $json.tracks[0].video_url }}` | `string` | Public MP4 video URL featuring animated waveform and synchronized lyrics. |
+| `{{ $json.tracks[1]?.audio_url }}` | `string or undefined` | Second track URL, if the provider has returned a second variation. |
 | `{{ $json.tracks[0].image_url }}` | `string` | Cover artwork image URL generated for the track. |
 | `{{ $json.tracks[0].duration }}` | `number` | Exact duration in seconds of the rendered track. |
 | `{{ $json.taskId }}` | `string` | Unique task ID associated with the generation job. |
@@ -237,9 +236,11 @@ Create a soothing acoustic piano track for background listening or video narrati
   "apiKey": "••••••••••••••••••••••••",
   "prompt": "A relaxing piano instrumental",
   "makeInstrumental": true,
+  "customMode": true,
   "tags": ["piano", "relaxing"],
   "duration": 30,
-  "model": "V6"
+  "model": "V6",
+  "callBackUrl": "https://your-domain.example/webhooks/suno"
 }
 ```
 
@@ -250,7 +251,7 @@ Create a soothing acoustic piano track for background listening or video narrati
 Chain Suno AI with downstream storage and messaging services:
 
 1. **Manual Trigger:** Initiates the music creation process.
-2. **Suno AI: Generate Music:** Produces two tracks of a synthwave song.
+2. **Suno AI: Generate Music:** Starts generation and returns the tracks available when polling succeeds.
 3. **HTTP Request:** Downloads the MP3 file from `{{ $json.tracks[0].audio_url }}`.
 4. **Google Drive / S3:** Uploads the finished MP3 and cover artwork.
 5. **Slack:** Posts the song title, duration, and download link to the `#media-production` channel.
@@ -259,7 +260,7 @@ Chain Suno AI with downstream storage and messaging services:
 
 ### Example Workflow
 
-The following workflow triggers the **Suno AI: Generate Music** node to produce a 30-second relaxing piano instrumental.
+The following workflow triggers the **Suno AI: Generate Music** node to request a 30-second relaxing piano instrumental. Replace the blank API key and example callback URL before running it.
 
 ```fusion-workflow
 src: example.workflow.json
