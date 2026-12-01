@@ -1,0 +1,115 @@
+{
+  "name": "ch-embl",
+  "nodes": [
+    {
+      "id": "fzt7h0rcf5pq3v1xv0wdhiuv",
+      "type": "trigger",
+      "position": {
+        "x": 582.0741729736328,
+        "y": 54.25926208496094
+      },
+      "width": 72,
+      "height": 72,
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "v1oczq4bngxytcy7jhslpvt1",
+      "type": "action",
+      "position": {
+        "x": 792.5186004638672,
+        "y": 67.3784875869751
+      },
+      "width": 72,
+      "height": 72,
+      "data": {
+        "name": "ch-embl",
+        "label": "ChEMBL",
+        "description": "Search bioactive molecules and drug-like compounds from the ChEMBL database.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "operation": "searchMolecules",
+          "format": "json",
+          "limit": 3,
+          "molecule_properties__mw__gt": 150,
+          "molecule_properties__mw__lt": 200
+        }
+      }
+    },
+    {
+      "id": "e3j2m4ckvz9vfsy26oc15hx6",
+      "type": "display",
+      "position": {
+        "x": 1025.444564819336,
+        "y": 103.3333740234375
+      },
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__fzt7h0rcf5pq3v1xv0wdhiuvsuccess-v1oczq4bngxytcy7jhslpvt1input",
+      "type": "directed",
+      "source": "fzt7h0rcf5pq3v1xv0wdhiuv",
+      "target": "v1oczq4bngxytcy7jhslpvt1",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    },
+    {
+      "id": "xy-edge__v1oczq4bngxytcy7jhslpvt1success-e3j2m4ckvz9vfsy26oc15hx6input",
+      "type": "directed",
+      "source": "v1oczq4bngxytcy7jhslpvt1",
+      "target": "e3j2m4ckvz9vfsy26oc15hx6",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    }
+  ]
+}
