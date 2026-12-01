@@ -202,7 +202,11 @@ title: Try the BAR API operations
 
 ### How it flows
 
-The workflow has 12 independent rows. Each row is **Manual Trigger → BAR API → Log**, with one operation already configured: gene information, the 7 POST operations (aliases, isoforms, gene query, annotation, interactions, mFinder, localizations), interactions by gene, RNA-Seq expression, sequence and ThaleMine. Run a row's trigger to test that operation alone. Both the success and the error outputs go to the Log node, so failures are shown too.
+1. **Manual Trigger:** Starts the workflow.
+2. **BAR API Node:** Runs `postGeneAliases` for `AT1G01010` and `AT1G01020` (Arabidopsis).
+3. **Log Node:** Displays the response.
+
+Change the operation and its fields to try the other operations (see the examples below).
 
 ### Example Configurations
 

@@ -1,151 +1,135 @@
-[
-  {
-    "name": "bar",
-    "variables": {},
-    "secretNames": [],
-    "nodes": [
-      {
-        "position": {
-          "x": 663.6667022705078,
-          "y": 63.66667175292969
-        },
-        "width": 72,
-        "height": 72,
-        "measured": {
-          "width": 72,
-          "height": 72
-        },
-        "selected": true,
-        "id": "ui9uc7uzrtk1dbl86aiofboc",
-        "type": "action",
-        "data": {
-          "description": "Bio-Analytic Resource API for plant genomics data, gene expression, interactions, and more.",
-          "showRunningStatus": true,
-          "_morphing": false,
-          "name": "bar",
-          "label": "BAR API",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
-          },
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": null
-            },
-            "error": {
-              "label": "Error",
-              "isConnectable": null
-            }
-          },
-          "parameters": {
-            "operation": "postMFinder",
-            "interactionsMFinderData": "[ [\"AT5G67420\",\"AT1G12110\"], [\"AT5G67420\",\"AT1G08090\"] ]"
-          },
-          "defaultOutput": null
-        },
-        "inputs": null,
-        "outputs": null
+{
+  "name": "Use BAR API",
+  "variables": {},
+  "secrets": {},
+  "nodes": [
+    {
+      "id": "trg8bar1manualtrig0001",
+      "position": {
+        "x": 80,
+        "y": 160
       },
-      {
-        "position": {
-          "x": 475.1667175292969,
-          "y": -4.166656494140625
-        },
-        "width": 72,
-        "height": 72,
-        "measured": {
-          "width": 72,
-          "height": 72
-        },
-        "selected": false,
-        "id": "jyocbtelvwl8xp9h4zji30hm",
-        "type": "trigger",
-        "data": {
-          "description": "Triggers the workflow manually.",
-          "showRunningStatus": false,
-          "_morphing": false,
-          "name": "manual-trigger",
-          "label": "Manual Trigger",
-          "inputs": {},
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": null
-            },
-            "error": {
-              "label": "Error",
-              "isConnectable": null
-            }
+      "type": "trigger",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
           },
-          "parameters": {},
-          "defaultOutput": null
+          "error": {
+            "label": "Error"
+          }
         },
-        "inputs": null,
-        "outputs": null
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "parameters": {},
+        "_morphing": false
       },
-      {
-        "position": {
-          "x": 803.5000305175781,
-          "y": 5.833343505859375
+      "selected": false
+    },
+    {
+      "id": "bar8node1postalias0001",
+      "position": {
+        "x": 300,
+        "y": 160
+      },
+      "type": "action",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "bar",
+        "label": "BAR API",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
         },
-        "dragHandle": ".drag-handle__custom",
-        "measured": {
-          "width": 352,
-          "height": 86
-        },
-        "selected": false,
-        "id": "jldo6nt7b9fj0c7e4acvzvki",
-        "type": "display",
-        "data": {
-          "description": "Logs the input data to the console.",
-          "showRunningStatus": false,
-          "_morphing": false,
-          "name": "log",
-          "label": "Log",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
+        "outputs": {
+          "success": {
+            "label": "Success"
           },
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": false
-            }
-          },
-          "parameters": {},
-          "defaultOutput": null
+          "error": {
+            "label": "Error"
+          }
         },
-        "inputs": null,
-        "outputs": null
+        "description": "Bio-Analytic Resource API for plant genomics data, gene expression, interactions, and more.",
+        "showRunningStatus": true,
+        "parameters": {
+          "baseUrl": "https://bar.utoronto.ca/api",
+          "operation": "postGeneAliases",
+          "geneInfoSpecies": "arabidopsis",
+          "geneInfoTerms": [
+            "AT1G01010",
+            "AT1G01020"
+          ]
+        },
+        "_morphing": false
+      },
+      "selected": false
+    },
+    {
+      "id": "log8bar1output0000001",
+      "position": {
+        "x": 520,
+        "y": 140
+      },
+      "type": "display",
+      "width": 256,
+      "height": 100,
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "parameters": {},
+        "_morphing": false,
+        "defaultOutput": null
+      },
+      "selected": false
+    }
+  ],
+  "connections": [
+    {
+      "source": "trg8bar1manualtrig0001",
+      "sourceHandle": "success",
+      "target": "bar8node1postalias0001",
+      "targetHandle": "input",
+      "type": "directed",
+      "id": "xy-edge__trg8bar1manualtrig0001success-bar8node1postalias0001input",
+      "data": {
+        "isAnimated": false
       }
-    ],
-    "connections": [
-      {
-        "type": "directed",
-        "id": "xy-edge__jyocbtelvwl8xp9h4zji30hmsuccess-ui9uc7uzrtk1dbl86aiofbocinput",
-        "data": {
-          "isAnimated": false
-        },
-        "source": "jyocbtelvwl8xp9h4zji30hm",
-        "target": "ui9uc7uzrtk1dbl86aiofboc",
-        "sourceHandle": "success",
-        "targetHandle": "input"
-      },
-      {
-        "type": "directed",
-        "id": "xy-edge__ui9uc7uzrtk1dbl86aiofbocsuccess-jldo6nt7b9fj0c7e4acvzvkiinput",
-        "data": {
-          "isAnimated": false
-        },
-        "source": "ui9uc7uzrtk1dbl86aiofboc",
-        "target": "jldo6nt7b9fj0c7e4acvzvki",
-        "sourceHandle": "success",
-        "targetHandle": "input"
+    },
+    {
+      "source": "bar8node1postalias0001",
+      "sourceHandle": "success",
+      "target": "log8bar1output0000001",
+      "targetHandle": "input",
+      "type": "directed",
+      "id": "xy-edge__bar8node1postalias0001success-log8bar1output0000001input",
+      "data": {
+        "isAnimated": false
       }
-    ],
-    "tracingEnabled": true
-  }
-]
+    }
+  ],
+  "status": "stopped",
+  "tracingEnabled": true,
+  "version": 1,
+  "publishedNames": []
+}
