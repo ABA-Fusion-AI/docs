@@ -1,0 +1,112 @@
+{
+  "name": "Dailymotion Get Thumbnails",
+  "nodes": [
+    {
+      "id": "54368988-9dbf-47e3-a858-af5d78949117",
+      "type": "trigger",
+      "position": {
+        "x": 248.5,
+        "y": 44.33045989801384
+      },
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "d8dc81fa-94e3-4695-a77d-56263a474b6e",
+      "type": "action",
+      "position": {
+        "x": 582.4873909244915,
+        "y": 44.33045989801384
+      },
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "dailymotion-get-thumbnails",
+        "label": "Dailymotion Get Thumbnails",
+        "description": "Get available Dailymotion video thumbnails from the Data API, with a public oEmbed fallback when the API is unavailable.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "thumbnailSize": "all",
+          "videoUrl": "https://www.dailymotion.com/video/xbweuki"
+        }
+      }
+    },
+    {
+      "id": "a1b2c3d4-e5f6-4789-abcd-ef0123456789",
+      "type": "display",
+      "position": {
+        "x": 880,
+        "y": 44.33045989801384
+      },
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__u5hbejvvqhztltrvwdlcengzsuccess-xjc2xhlq4gz0rzq2oypbccu8input",
+      "type": "directed",
+      "source": "54368988-9dbf-47e3-a858-af5d78949117",
+      "target": "d8dc81fa-94e3-4695-a77d-56263a474b6e",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    },
+    {
+      "id": "xy-edge__dailymotion-get-thumbnails-to-log",
+      "type": "directed",
+      "source": "d8dc81fa-94e3-4695-a77d-56263a474b6e",
+      "target": "a1b2c3d4-e5f6-4789-abcd-ef0123456789",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    }
+  ]
+}
