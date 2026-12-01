@@ -1,12 +1,12 @@
 ---
 node_id: "ffxiv"
 title: "FFXIV API"
-description: "Search for Final Fantasy XIV content including items, quests, titles, achievements, and actions using the XIVAPI."
-category: "utilities-misc"
-subcategory: "games"
+description: "Search Final Fantasy XIV game data (items, actions, quests, achievements and more) through XIVAPI v2."
+category: "Utilities & Misc"
+subcategory: "Games"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-09-16"
+last_updated: "2026-12-01"
 author: "Fusion Team"
 tags:
   - ffxiv
@@ -18,415 +18,352 @@ tags:
   - items
   - quests
 related_nodes:
-  - dn-d5e
-  - poke-api
+  - function
   - http-request
   - log
+  - manual-trigger
+  - poke-api
+  - dn-d5e
 ---
 
 <!-- SECTION: header -->
-
 # FFXIV API
 
 > **Category:** Utilities & Misc | **Subcategory:** Games | **Type:** Action Node
 
-Search and retrieve Final Fantasy XIV game content from the XIVAPI service, including items, quests, titles, achievements, recipes, NPCs, and actions.
+Search Final Fantasy XIV game data (items, actions, quests, achievements, mounts, NPCs and more) through the public [XIVAPI v2](https://v2.xivapi.com) search endpoint. No account or API key is needed.
 
 <!-- /SECTION: header -->
 
 ---
 
 <!-- SECTION: overview -->
-
 ## Overview
 
-The **FFXIV API** node integrates with [XIVAPI](https://xivapi.com), a comprehensive REST API service for Final Fantasy XIV game data. It allows workflows to perform fast, structured searches across the FFXIV game database.
+The **FFXIV API** node sends one search request to `https://v2.xivapi.com/api/search` and returns the matching game rows, each with its sheet name, row ID, relevance score and a few display fields (name and icon).
 
-You can configure static searches in the node parameters or dynamically pass search queries through incoming workflow data. Searches can span all game content or be targeted to specific indexes such as items, quests, or achievements.
+Type a plain name such as `Potion` and the node searches the English `Name` column for you. Type an XIVAPI query such as `+Name~"Ring" +LevelItem>=700` and the node sends it unchanged, so you can filter on any column.
 
 ### Key Features
 
-- **Global & Targeted Search:** Search across all game data or restrict queries to specific content categories (e.g., `Item`, `Quest`, `Title`).
-- **Dynamic Query Fallback:** Accepts queries configured directly in the node parameters or passed dynamically from previous nodes in the workflow.
-- **Configurable Result Limits:** Control the number of results returned per query (up to 100 by default).
-- **Optional API Key Support:** Connect without authentication for standard rate limits, or provide an XIVAPI key for higher throughput.
-- **Rich Result Payloads:** Returns structured data including item IDs, names, icons, URLs, pagination info, and result counts.
-- **Robust Error Handling:** Surfaces detailed HTTP error messages and XIVAPI operational errors for straightforward workflow debugging.
+- **Plain-text search:** `Excalibur` is turned into `Name~"Excalibur"` (partial, case-insensitive match).
+- **Advanced queries:** exact matches, numeric comparisons, required/excluded clauses, other languages and related columns.
+- **Several sheets in one call:** search `Item`, `Action`, `Quest`, `Achievement` and other game sheets at once.
+- **Ranked results:** every row comes with a `score`; best matches come first.
+- **No credentials:** XIVAPI v2 is public.
 
 ### Use Cases
 
-- **Discord & Community Bots:** Allow players to query item stats, quest requirements, or achievement details directly from chat commands.
-- **Crafting & Market Automations:** Look up item IDs and recipe data to feed into crafting cost calculators or market board monitors.
-- **Game Content Discovery:** Build search interfaces or automated lookup tools for guild portals and companion apps.
-- **AI Agent Tooling:** Provide game knowledge tools to LLMs and AI agents answering Final Fantasy XIV player queries.
+- **Chat bots:** answer `!item Excalibur` in Discord or Slack with the item name, ID and icon.
+- **Item ID lookup:** turn item names into `row_id` values for crafting calculators or market-board tools.
+- **AI agent tools:** give an assistant a reliable way to look up FFXIV game content.
 
 <!-- /SECTION: overview -->
 
 ---
 
 <!-- SECTION: configuration -->
-
 ## Configuration
 
 ### Parameters
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `query` | `string` | ❌ No | — | Search term for FFXIV content (e.g., `"Excalibur"`, `"Potion"`). If omitted, the node falls back to the incoming workflow data. |
-| `apiKey` | `string` | ❌ No | — | Optional XIVAPI API key. Recommended when running high-frequency workflows to benefit from elevated rate limits. |
-| `indexes` | `string` | ❌ No | — | Comma-separated list of XIVAPI indexes/sheets to search within (e.g., `"Item,Quest,Title"`). If omitted, the search runs across all available indexes. |
-| `limit` | `number` | ❌ No | `100` | Maximum number of results to return (default: `100`). |
+| `query` | `string` | ✅ Yes | — | A plain name (`Potion`) or an XIVAPI query (`Name="Excalibur"`). See [How the query is read](#how-the-query-is-read). |
+| `indexes` | `string` | ❌ No | `Item,Quest,Action,Achievement,Title` | Comma-separated XIVAPI sheet names to search, e.g. `Item` or `Item,Action`. |
+| `limit` | `number` | ❌ No | `100` | Maximum number of rows to return. Whole number, `1` or more. XIVAPI returns at most **500** rows per request. |
 
----
+Every parameter can be switched to **Expression** to take its value from an upstream node (see [Inputs](#inputs)).
 
-### Parameter Details
+### How the query is read
 
-#### `query`
+The node looks for any of these characters in `query`: `=` `~` `>` `<`.
 
-The text string to look up in the XIVAPI database.
+| What you type | What is sent to XIVAPI | Behaviour |
+|---------------|------------------------|-----------|
+| `Hi-Potion` (none of the characters) | `Name~"Hi-Potion"` | Partial, case-insensitive match on the English `Name` column. Double quotes in your text are escaped for you. |
+| `Name="Excalibur"` (contains `=`) | `Name="Excalibur"` | Sent unchanged as an XIVAPI query. |
 
-- If provided in the configuration, this value takes precedence.
-- If left blank or undefined, the node inspects the incoming data payload from the previous node. If the incoming data is a string, it is used directly; otherwise, it is converted to a string representation via `String(data)`.
-- If neither the configuration nor the incoming data provides a non-empty query, the node fails with:
-  ```text
-  Search query is required
-  ```
+> ⚠️ Plain text that happens to contain `=`, `~`, `>` or `<` (for example `Fire > Ice`) is sent unchanged and rejected by XIVAPI with a `400` error. Wrap it yourself: `Name~"Fire > Ice"`.
 
-#### `apiKey`
+#### XIVAPI query syntax
 
-An optional personal API key obtained from [XIVAPI](https://xivapi.com).
+| Syntax | Meaning | Example (verified) |
+|--------|---------|--------------------|
+| `Field~"text"` | Partial match, case-insensitive | `Name~"Potion"` → Potion, X-Potion, Hi-Potion… |
+| `Field="text"` | Exact match | `Name="Excalibur"` → one row (`row_id` 9491) |
+| `>` `>=` `<` `<=` | Numeric comparison | `LevelItem>=700` |
+| `+clause` | Clause **must** match | `+Name~"Ring" +LevelItem>=700` |
+| `-clause` | Clause **must not** match | `+Name~"Potion" -Name~"Hi"` → Potion, X-Potion, Max-Potion… |
+| `clause` (no prefix) | Optional: only raises the score | `Name~"Potion"` |
+| `Field@ja~"text"` | Search another language (`ja`, `de`, `fr`) | `Name@ja~"ポーション"` → Potion, Hi-Potion |
+| `Relation.Field~"text"` | Search a related row's column | `ItemResult.Name~"Titanium Ingot"` on `Recipe` |
 
-- Without a key, requests are subject to XIVAPI's standard anonymous rate limit (typically up to 12 requests per second).
-- Providing an API key attaches `key=<apiKey>` to the query string and provides higher throughput for production workflows.
+> 💡 When you combine several clauses, put `+` in front of each one you need. Without it, a clause is optional and rows that only match the other clauses are still returned.
 
-#### `indexes`
+### Indexes (sheets)
 
-A comma-delimited string specifying which game sheets to search.
+Write sheet names exactly as XIVAPI spells them:
 
-Common indexes include:
+- **Case-sensitive:** `Item` works, `item` fails.
+- **No spaces after commas:** write `Item,Action`. With `Item, Action` only `Item` is searched and `Action` is silently skipped.
+- **Unknown names are skipped** when at least one other name is valid (`Item,Foo` searches `Item`). If none is valid, XIVAPI returns `400 … no queries could be resolved`.
 
-| Index Name | Content Type | Example Search Query |
-|------------|--------------|----------------------|
-| `Item` | Equipment, consumables, materials, currencies | `"Excalibur"`, `"Hi-Potion"` |
-| `Quest` | Main scenario, side quests, job quests | `"The Ultimate Weapon"` |
-| `Title` | Player character titles | `"The Legend"`, `"Postman"` |
-| `Achievement` | In-game achievements and milestones | `"Mapping the Realm"` |
-| `Action` | Class, job, and general combat skills | `"Cure"`, `"Fire IV"` |
-| `Recipe` | Crafting recipes and synthesis formulas | `"Titanium Ingot"` |
-| `NPC` / `ENpcResident` | Non-player characters across Eorzea | `"Tataru"`, `"Alphinaud"` |
-| `Fate` | Full Active Time Events | `"The Eyes Have It"` |
-| `InstanceContent` | Dungeons, raids, and trials | `"The Praetorium"` |
+A plain-text query searches the `Name` column, so it only works on sheets that have one:
 
-If `indexes` is left blank, the API performs a global search across all searchable game indexes.
+| Sheet | Content | Searchable column | Example query |
+|-------|---------|-------------------|---------------|
+| `Item` | Gear, consumables, materials | `Name` | `Excalibur` |
+| `Action` | Job and role actions | `Name` | `Cure` |
+| `Quest` | Main scenario, side and job quests | `Name` | `The Ultimate Weapon` |
+| `Achievement` | Achievements | `Name` | `Mapping the Realm` |
+| `ContentFinderCondition` | Duties: dungeons, trials, raids | `Name` | `Praetorium` |
+| `Fate` | FATEs | `Name` | `The Eyes Have It` |
+| `Status` | Buffs and debuffs | `Name` | `Regen` |
+| `ClassJob` | Classes and jobs | `Name` | `paladin` |
+| `PlaceName` | Zones and places | `Name` | `Limsa` |
+| `Emote` | Emotes | `Name` | `dance` |
+| `Mount` | Mounts | `Singular` | `Singular~"chocobo"` |
+| `Companion` | Minions | `Singular` | `Singular~"chocobo"` |
+| `ENpcResident` | Friendly NPCs | `Singular` | `Singular~"Tataru"` |
+| `BNpcName` | Enemies | `Singular` | `Singular~"tonberry"` |
+| `Recipe` | Crafting recipes | `ItemResult.Name` | `ItemResult.Name~"Titanium Ingot"` |
 
-#### `limit`
+Notes:
 
-Controls the number of matching records returned in the `results` array.
-
-- Default value: `100`.
-- Reduce this number (e.g., `5` or `10`) when only top matches are required, reducing payload size and downstream processing time.
+- On `Singular` sheets a plain name fails with `400 … no queries could be resolved`; use the `Singular~"…"` form.
+- `Title` is part of the default list but has no `Name` column, so plain-text searches never return titles.
+- `NPC` and `InstanceContent` are **not** usable here: use `ENpcResident` and `ContentFinderCondition`.
+- `Recipe` rows come back with an empty `fields` object (only `sheet` and `row_id`).
 
 <!-- /SECTION: configuration -->
 
 ---
 
 <!-- SECTION: inputs-outputs -->
-
 ## Inputs & Outputs
 
 ### Inputs
 
-| Input | Type | Required | Description |
-|-------|------|----------|-------------|
-| `input` | `string` \| `any` | Conditional | Incoming workflow data. If `query` is not set in the node configuration, this input is used as the search query. Simple strings are used directly, while non-string objects or primitives are converted via `String(data)`. |
+| Input | Description |
+|-------|-------------|
+| `input` | Starts the node. The node does **not** read the incoming data on its own: `query` must be filled in, either as text or as an **Expression**. |
+
+To search for a value produced upstream, click **Expression** next to `Query` and pick the value, for example:
+
+```
+outputs.Function.success.query
+```
+
+With a **Function** node returning `{ query: "Potion" }`, the node searches for `Potion`.
 
 ### Outputs
 
-| Output | Type | Description |
-|--------|------|-------------|
-| `success` | `object` | Emitted when the search query is successfully resolved and processed by XIVAPI. |
-| `error` | `Error` | Emitted when the query is empty, network requests fail, or the API returns an error response. |
-
----
+| Output | Description |
+|--------|-------------|
+| `success` | The search ran. Fires even when nothing matched (`results` is then empty). |
+| `error` | The query was empty, XIVAPI rejected the request, or XIVAPI could not be reached. |
 
 ### Output Schema (`success`)
 
-When a query succeeds, the node emits an object with the following structure:
+Example for `query: "Hi-Potion"`, `indexes: "Item"`, `limit: 2`:
 
 ```json
 {
   "success": true,
-  "query": "Excalibur",
+  "query": "Hi-Potion",
   "results": [
     {
-      "ID": 1601,
-      "Icon": "/i/001000/001552.png",
-      "Name": "Excalibur",
-      "Url": "/Item/1601",
-      "UrlType": "Item",
-      "_": "item"
+      "score": 1,
+      "sheet": "Item",
+      "row_id": 4552,
+      "fields": {
+        "Icon": {
+          "id": 20602,
+          "path": "ui/icon/020000/020602.tex",
+          "path_hr1": "ui/icon/020000/020602_hr1.tex"
+        },
+        "Name": "Hi-Potion",
+        "Singular": "hi-potion"
+      }
+    },
+    {
+      "score": 0.5294118,
+      "sheet": "Item",
+      "row_id": 4603,
+      "fields": {
+        "Icon": {
+          "id": 20669,
+          "path": "ui/icon/020000/020669.tex",
+          "path_hr1": "ui/icon/020000/020669_hr1.tex"
+        },
+        "Name": "Hi-Potion of Mind",
+        "Singular": "hi-potion of mind"
+      }
     }
   ],
   "pagination": {
-    "Page": 1,
-    "PageNext": 2,
-    "PagePrev": null,
-    "PageTotal": 4,
-    "Results": 100,
-    "ResultsPerPage": 100,
-    "ResultsTotal": 352
+    "next": "0563face-9061-4a8b-9842-1f4ce0be028c"
   },
-  "total_results": 100
+  "total_results": 2
 }
 ```
 
-#### Output Field Descriptions
-
 | Field | Type | Description |
 |-------|------|-------------|
-| `success` | `boolean` | Always `true` on successful queries. |
-| `query` | `string` | The exact search string that was queried. |
-| `results` | `array` | List of content objects matching the search criteria. |
-| `results[].ID` | `number` | Unique numeric identifier of the entity within its XIVAPI sheet. |
-| `results[].Name` | `string` | Display name of the item, quest, title, or asset. |
-| `results[].Icon` | `string` | Relative icon path on XIVAPI CDN (e.g., `https://xivapi.com/i/001000/001552.png`). |
-| `results[].Url` | `string` | Relative API path to fetch full record details. |
-| `results[].UrlType` | `string` | The index/sheet type of this entity (e.g., `"Item"`, `"Quest"`). |
-| `pagination` | `object` | Detailed page information returned by XIVAPI. |
-| `pagination.Page` | `number` | Current page number. |
-| `pagination.PageTotal` | `number` | Total number of pages available for this query. |
-| `pagination.ResultsTotal` | `number` | Total count of all matching records across all pages. |
-| `total_results` | `number` | The number of results included in this output batch (`results.length`). |
+| `success` | `boolean` | Always `true` on this output. |
+| `query` | `string` | The query as you typed it (before `Name~"…"` is added). |
+| `results` | `array` | Matching rows, best first. Empty when nothing matched. |
+| `results[].score` | `number` | Relevance. `1` is an exact name match; higher values are possible with several clauses. |
+| `results[].sheet` | `string` | Sheet the row comes from, e.g. `Item`, `Action`. |
+| `results[].row_id` | `number` | Row ID inside that sheet (the game's item/action/quest ID). |
+| `results[].fields` | `object` | Display columns returned by XIVAPI, usually `Name` (or `Singular`) and `Icon`. Can be `{}` (e.g. `Recipe`). |
+| `results[].fields.Icon.path` | `string` | Game texture path (`.tex`), not a direct image URL. See below. |
+| `pagination.next` | `string` | Cursor for the next page. **Only present** when XIVAPI has more rows than `limit`. |
+| `total_results` | `number` | Number of rows in **this** response (`results.length`), not the total number of matches. |
 
----
+#### Showing an icon
+
+`Icon.path` points to a game texture. To get a PNG, pass it to the XIVAPI asset endpoint:
+
+```
+https://v2.xivapi.com/api/asset?path=ui/icon/020000/020602.tex&format=png
+```
+
+#### Getting the next page
+
+The node does not take a cursor. To fetch the next page, call XIVAPI with an **HTTP Request** node:
+
+```
+GET https://v2.xivapi.com/api/search?cursor=<pagination.next>&limit=100
+```
+
+#### Getting the full row
+
+`fields` only holds display columns. To read every column of a row (level, stats, etc.), call:
+
+```
+GET https://v2.xivapi.com/api/sheet/<sheet>/<row_id>
+```
+
+For example `https://v2.xivapi.com/api/sheet/Item/4551?fields=Name,LevelItem`.
 
 ### Output Schema (`error`)
 
-If a query fails, an error is emitted with an informative message:
-
-```text
-FFXIV search failed: <detailed error message>
+```json
+{
+  "name": "Error",
+  "message": "FFXIV search failed: FFXIV API error: 400 Bad Request - {\"code\":400,\"message\":\"invalid request: malformed search query: no queries could be resolved\"}"
+}
 ```
 
 <!-- /SECTION: inputs-outputs -->
 
 ---
 
-<!-- SECTION: examples -->
-
-## Examples
-
-### Example 1: Search for an Item
-
-Search for weapons matching `"Excalibur"` specifically within the `Item` index:
-
-```json
-{
-  "query": "Excalibur",
-  "indexes": "Item",
-  "limit": 5
-}
-```
-
-**Output:**
-
-```json
-{
-  "success": true,
-  "query": "Excalibur",
-  "results": [
-    {
-      "ID": 1601,
-      "Icon": "/i/001000/001552.png",
-      "Name": "Excalibur",
-      "Url": "/Item/1601",
-      "UrlType": "Item",
-      "_": "item"
-    },
-    {
-      "ID": 9491,
-      "Icon": "/i/031000/031554.png",
-      "Name": "Excalibur Zeta",
-      "Url": "/Item/9491",
-      "UrlType": "Item",
-      "_": "item"
-    }
-  ],
-  "pagination": {
-    "Page": 1,
-    "PageNext": null,
-    "PagePrev": null,
-    "PageTotal": 1,
-    "Results": 2,
-    "ResultsPerPage": 5,
-    "ResultsTotal": 2
-  },
-  "total_results": 2
-}
-```
-
----
-
-### Example 2: Multi-Index Content Search
-
-Search for lore, achievements, and titles associated with `"Bahamut"`:
-
-```json
-{
-  "query": "Bahamut",
-  "indexes": "Quest,Achievement,Title,Action",
-  "limit": 10
-}
-```
-
----
-
-### Example 3: Dynamic Search from Workflow Trigger
-
-Leave the `query` field empty in the node configuration:
-
-```json
-{
-  "indexes": "Item",
-  "limit": 20
-}
-```
-
-When a webhook or chat trigger sends `"Super Potion"`, the node dynamically reads the incoming string and executes the search for `"Super Potion"`.
-
----
-
-### Example 4: High-Throughput Search with API Key
-
-Use an explicit XIVAPI API key for higher rate limits in production workflows:
-
-```json
-{
-  "query": "Titanium",
-  "indexes": "Item,Recipe",
-  "limit": 50,
-  "apiKey": "your_xivapi_key_here"
-}
-```
-
-<!-- /SECTION: examples -->
-
----
-
 <!-- SECTION: workflow-example -->
-
 ## Workflow Integration
 
 ### Example Workflow
 
+The example connects **Manual Trigger → Function → FFXIV API → Log**. The **Function** node returns `{ query: "Potion" }`. The **FFXIV API** node reads it through the expression `outputs.Function.success.query`, searches the `Item` sheet with `limit: 5`, and **Log** shows Potion, X-Potion, Hi-Potion, Max-Potion and Mega-Potion.
+
 ```fusion-workflow
 src: example.workflow.json
-title: Search Final Fantasy XIV content
+title: Search FFXIV items by name from an upstream value
 ```
-
-### Workflow Structure
-
-```text
-Manual Trigger ──(success)──> FFXIV API ──(success)──> Log
-```
-
-1. **Manual Trigger:** Triggers the workflow execution on demand.
-2. **FFXIV API:** Searches for `"Excalibur"` filtered to the `"Item"` index with a result limit of `10`.
-3. **Log:** Displays the structured results, pagination metadata, and total results in the workflow console for inspection.
 
 ### Common Patterns
 
-- **Chatbot Command Integration:**
-  ```text
-  Discord Trigger / Slack Trigger ──> FFXIV API ──> Format Message ──> Discord Send
-  ```
-  Extracts the user's search term, queries XIVAPI, formats item icons and URLs into an embed, and posts the reply.
+#### Pattern 1: Chat command lookup
+1. A **Discord** or **Slack** trigger receives `!item Excalibur`.
+2. A **Function** node strips the command and returns `{ query: "Excalibur" }`.
+3. **FFXIV API** (`indexes: "Item"`, `limit: 1`, `query` as an Expression) finds the item.
+4. A **Function** node builds the reply from `results[0].fields.Name`, `results[0].row_id` and the PNG icon URL.
 
-- **AI Agent Tooling:**
-  Connect the **FFXIV API** node into an AI Agent or LLM Tool configuration to give conversational assistants real-time access to Final Fantasy XIV game knowledge.
+#### Pattern 2: Name → ID for market or crafting tools
+1. Run **FFXIV API** with `query: Name="<exact item name>"` and `indexes: "Item"` so only the exact item matches.
+2. Use `results[0].row_id` as the item ID in the next request (for example an **HTTP Request** to a market-board API).
 
-- **Bulk Asset Enrichment:**
-  ```text
-  Database Query / CSV Read ──> Loop ──> FFXIV API ──> Update Database
-  ```
-  Enriches item inventories with official game icons and asset URLs from XIVAPI.
+#### Pattern 3: Filtered gear search
+Use an advanced query such as `+Name~"Ring" +LevelItem>=700` on `Item` to list high-level rings, then loop over `results`.
 
 <!-- /SECTION: workflow-example -->
 
 ---
 
 <!-- SECTION: troubleshooting -->
-
 ## Troubleshooting
 
 ### Common Issues
 
-#### Search query is required
+#### "Please fill out this field" on `Query`
+- **Cause:** `query` is required; the builder will not start the node without it. The node does not fall back to the incoming data.
+- **Solution:** Type a search term, or switch `Query` to **Expression** and pick an upstream value.
 
-**Cause:** The `query` parameter in the node configuration is empty or whitespace-only, and no valid query string was provided in the incoming workflow data.
+#### `Search query is required`
+- **Cause:** `query` contains only spaces, or its Expression resolved to an empty value.
+- **Solution:** Check that the upstream node really outputs the field you picked.
 
-**Solution:** Provide a query in the node parameters, or ensure upstream nodes (e.g., triggers, forms, or webhook payloads) pass a non-empty string to this node.
+#### `FFXIV search failed: FFXIV API error: 400 Bad Request - … no queries could be resolved`
+- **Cause:** None of the sheets in `indexes` can be searched with this query. Usually:
+  - the sheet name is misspelled or lowercase (`item`, `NPC`, `Foo`);
+  - a plain name is used on a sheet without a `Name` column (`Mount`, `Companion`, `ENpcResident`, `BNpcName`, `Title`, `InstanceContent`).
+- **Solution:** Fix the sheet name (see [Indexes](#indexes-sheets)) or use the right column, e.g. `Singular~"chocobo"` on `Mount`.
 
----
+#### `FFXIV search failed: FFXIV API error: 400 Bad Request - … Failed to deserialize query string …`
+- **Cause:** The query contains `=`, `~`, `>` or `<` but is not valid XIVAPI syntax: plain text like `Fire > Ice`, or an unfinished clause like `Name=`.
+- **Solution:** Remove those characters from plain text, or write a full clause such as `Name~"Fire > Ice"`.
 
-#### `FFXIV API error: 429 Too Many Requests`
+#### A sheet is missing from the results
+- **Cause:** There is a space after a comma in `indexes` (`Item, Action`), so the second sheet is skipped without an error.
+- **Solution:** Write `Item,Action`.
 
-**Cause:** You have exceeded the public rate limit of the XIVAPI public tier.
+#### `results` is empty
+- **Cause:** No row matches. Plain text only searches the **English** `Name` column, and some words simply don't appear in names (for example no quest name contains `Bahamut`).
+- **Solution:** Check spelling, add sheets to `indexes`, or search another language with `Name@ja~"…"`, `Name@de~"…"` or `Name@fr~"…"`.
 
-**Solution:**
-- Obtain a free API key from [XIVAPI](https://xivapi.com) and configure it in the `apiKey` parameter.
-- Use a **Delay** or **Throttle** node upstream if processing queries in a batch or loop.
+#### Fewer rows than `limit`
+- **Cause:** Fewer rows match, or `limit` is above 500 (XIVAPI caps each response at 500 rows).
+- **Solution:** Keep `limit` at 500 or less and follow `pagination.next` with an **HTTP Request** node if you need more.
 
----
+#### `FFXIV search failed: FFXIV API request failed due to a network or response read error`
+- **Cause:** XIVAPI could not be reached.
+- **Solution:** Check the server's internet access and retry later.
 
-#### Unexpected string conversion: `[object Object]`
+### Error Reference
 
-**Cause:** When `query` is not set in the configuration, the node converts the incoming workflow data using `String(data)`. If the upstream node sends a JSON object (e.g., `{ "search": "Potion" }`), it turns into `"[object Object]"`.
-
-**Solution:** Use a **Function** node or **Select Fields** node upstream to extract the string property before passing it to the FFXIV API node, or configure the query expression directly.
-
----
-
-#### No results found
-
-**Cause:** The query string has typos, or the specified `indexes` filter does not contain the content you are looking for (e.g., searching for an achievement while `indexes` is set to `"Item"`).
-
-**Solution:** Verify the spelling of the search term or clear the `indexes` parameter to search globally across all content types.
-
----
-
-### Behavior Reference
-
-| Symptom | Cause | Resolution |
-|---------|-------|------------|
-| `Search query is required` | Both config `query` and incoming `data` are missing or empty | Provide a search term in config or feed a valid string from an upstream node |
-| `FFXIV API error: 429 Too Many Requests` | Exceeded anonymous rate limit | Add an `apiKey` or introduce rate limiting upstream |
-| Query searches for `[object Object]` | Upstream node passed an object instead of a string | Extract the target string property before passing data to the node |
-| Empty `results` array | No items match query and index combination | Check spelling or expand `indexes` |
-| `FFXIV API error: <status>` | XIVAPI server error or connection failure | Check [XIVAPI status](https://xivapi.com) or inspect network connectivity |
+| Error Message | Cause | Resolution |
+|---------------|-------|------------|
+| "Please fill out this field" (builder) | `Query` is empty | Fill in `Query` or use an Expression. |
+| `Search query is required` | `Query` is only spaces or resolved to empty | Provide a non-empty value. |
+| `… 400 Bad Request - … no queries could be resolved` | Invalid sheet name, or plain name on a sheet without `Name` | Fix `indexes` or use `Singular~"…"`. |
+| `… 400 Bad Request - … Failed to deserialize query string …` | `=` `~` `>` `<` in plain text, or malformed clause | Clean the text or write a full clause. |
+| `… 429 …` | XIVAPI rate limit reached | Slow down loops (add a delay between calls). |
+| `… network or response read error` | XIVAPI unreachable | Check connectivity and retry. |
 
 <!-- /SECTION: troubleshooting -->
 
 ---
 
 <!-- SECTION: related -->
-
 ## Related
 
-- [D&D 5e API](/docs/dn-d5e) – Query Dungeons & Dragons 5th Edition rules and game reference data
-- [PokéAPI](/docs/poke-api) – Search and retrieve Pokémon and generation information
-- [HTTP Request](/docs/http-request) – Execute custom HTTP requests against external REST APIs
+- [Function](/docs/function) – Build the search term or reshape the results
+- [HTTP Request](/docs/http-request) – Fetch the next page or a full row from XIVAPI
+- [Log](/docs/log) – Inspect the search results
+- [PokéAPI](/docs/poke-api) – Look up Pokémon game data
+- [D&D 5e API](/docs/dn-d5e) – Look up Dungeons & Dragons 5th Edition reference data
 
 <!-- /SECTION: related -->
 
 ---
 
 <!-- SECTION: changelog -->
-
 ## Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.0 | 2026-09-16 | Initial release of the FFXIV API node documentation |
+| 1.0.0 | 2026-12-01 | Documentation for `ffxiv` checked against XIVAPI v2: plain-text vs advanced queries, supported sheets, real output schema, icon/pagination/full-row tips, verified errors and example workflow. |
 
 <!-- /SECTION: changelog -->
