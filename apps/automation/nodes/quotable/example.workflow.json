@@ -1,0 +1,112 @@
+{
+  "name": "quotable",
+  "nodes": [
+    {
+      "id": "og1ugqgzg6mkoqvkp7xzda7o",
+      "type": "trigger",
+      "position": {
+        "x": 663.8334503173828,
+        "y": 154.0000457763672
+      },
+      "width": 72,
+      "height": 72,
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "feqmuy3isk8ide1l0x0hnqmi",
+      "type": "action",
+      "position": {
+        "x": 926.3482849646092,
+        "y": 149.9656398722349
+      },
+      "width": 72,
+      "height": 72,
+      "data": {
+        "name": "quotable",
+        "label": "Quotable",
+        "description": "Get random quotes with verified tag and length filters.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "tags": "wisdom",
+          "maxLength": 100
+        }
+      }
+    },
+    {
+      "id": "i7jn3w1g1m3jart151jkpyhd",
+      "type": "display",
+      "position": {
+        "x": 1028.244379733723,
+        "y": 140.9085867543432
+      },
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__og1ugqgzg6mkoqvkp7xzda7osuccess-feqmuy3isk8ide1l0x0hnqmiinput",
+      "type": "directed",
+      "source": "og1ugqgzg6mkoqvkp7xzda7o",
+      "target": "feqmuy3isk8ide1l0x0hnqmi",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    },
+    {
+      "id": "xy-edge__feqmuy3isk8ide1l0x0hnqmisuccess-i7jn3w1g1m3jart151jkpyhdinput",
+      "type": "directed",
+      "source": "feqmuy3isk8ide1l0x0hnqmi",
+      "target": "i7jn3w1g1m3jart151jkpyhd",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    }
+  ]
+}
