@@ -1,0 +1,133 @@
+{
+  "name": "Use Weaviate",
+  "variables": {},
+  "secrets": {},
+  "nodes": [
+    {
+      "id": "trg8weav1manual0000001",
+      "position": {
+        "x": 80,
+        "y": 160
+      },
+      "type": "trigger",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "parameters": {},
+        "_morphing": false
+      },
+      "selected": false
+    },
+    {
+      "id": "weav8node1addobj000001",
+      "position": {
+        "x": 300,
+        "y": 160
+      },
+      "type": "action",
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "weaviate",
+        "label": "Weaviate Vector DB",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "description": "Manage classes, index objects, and perform vector searches in Weaviate.",
+        "showRunningStatus": true,
+        "parameters": {
+          "weaviateUrl": "https://your-cluster.weaviate.cloud",
+          "apiKey": "",
+          "operation": "add_object",
+          "className": "Test",
+          "properties": "{\"title\":\"Fusion Automation\",\"content\":\"Plateforme d'automatisation de workflows\"}"
+        },
+        "_morphing": false
+      },
+      "selected": false
+    },
+    {
+      "id": "log8weav1output0000001",
+      "position": {
+        "x": 520,
+        "y": 140
+      },
+      "type": "display",
+      "width": 256,
+      "height": 100,
+      "dragHandle": ".drag-handle__custom",
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "parameters": {},
+        "_morphing": false,
+        "defaultOutput": null
+      },
+      "selected": false
+    }
+  ],
+  "connections": [
+    {
+      "source": "trg8weav1manual0000001",
+      "sourceHandle": "success",
+      "target": "weav8node1addobj000001",
+      "targetHandle": "input",
+      "type": "directed",
+      "id": "xy-edge__trg8weav1manual0000001success-weav8node1addobj000001input",
+      "data": {
+        "isAnimated": false
+      }
+    },
+    {
+      "source": "weav8node1addobj000001",
+      "sourceHandle": "success",
+      "target": "log8weav1output0000001",
+      "targetHandle": "input",
+      "type": "directed",
+      "id": "xy-edge__weav8node1addobj000001success-log8weav1output0000001input",
+      "data": {
+        "isAnimated": false
+      }
+    }
+  ],
+  "status": "stopped",
+  "tracingEnabled": true,
+  "version": 1,
+  "publishedNames": []
+}
