@@ -1,0 +1,154 @@
+{
+  "name": "MRDS",
+  "nodes": [
+    {
+      "id": "b09f3c2a-845a-4070-944f-10602afda90e",
+      "type": "trigger",
+      "position": {
+        "x": 265.0344493817045,
+        "y": 59.60364019539908
+      },
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "j8asr3i9so91lft2e9pf0pdg",
+      "type": "action",
+      "position": {
+        "x": 480.4965496891745,
+        "y": 59.60364019539908
+      },
+      "width": 72,
+      "height": 72,
+      "data": {
+        "name": "function",
+        "label": "Function",
+        "description": "Executes custom JavaScript code on the input data.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "code": "return { dep_id: \"10058048\" };"
+        }
+      }
+    },
+    {
+      "id": "3d2e0fe2-3d2b-4fab-9e5a-eccb530f42f5",
+      "type": "action",
+      "position": {
+        "x": 695,
+        "y": 59.60364019539908
+      },
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "mrds",
+        "label": "Mineral Resources Data System (MRDS)",
+        "description": "Search and get details about mineral resources from USGS MRDS database.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "operation": "get_details"
+        }
+      }
+    },
+    {
+      "id": "d4e5f6a7-b8c9-4012-9def-0123456789ab",
+      "type": "display",
+      "position": {
+        "x": 910,
+        "y": 59.60364019539908
+      },
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__b09f3c2a-845a-4070-944f-10602afda90esuccess-j8asr3i9so91lft2e9pf0pdginput",
+      "type": "directed",
+      "source": "b09f3c2a-845a-4070-944f-10602afda90e",
+      "target": "j8asr3i9so91lft2e9pf0pdg",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    },
+    {
+      "id": "xy-edge__j8asr3i9so91lft2e9pf0pdgsuccess-3d2e0fe2-3d2b-4fab-9e5a-eccb530f42f5input",
+      "type": "directed",
+      "source": "j8asr3i9so91lft2e9pf0pdg",
+      "target": "3d2e0fe2-3d2b-4fab-9e5a-eccb530f42f5",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    },
+    {
+      "id": "xy-edge__mrds-to-log",
+      "type": "directed",
+      "source": "3d2e0fe2-3d2b-4fab-9e5a-eccb530f42f5",
+      "target": "d4e5f6a7-b8c9-4012-9def-0123456789ab",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    }
+  ]
+}
