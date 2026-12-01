@@ -1,0 +1,162 @@
+{
+  "name": "Pharmacy on duty Scraper",
+  "nodes": [
+    {
+      "id": "9bbb0657-64e0-4d04-9a3b-abd16837b733",
+      "type": "trigger",
+      "position": {
+        "x": 265,
+        "y": 60
+      },
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    },
+    {
+      "id": "d795260a-d6f8-44e1-95fb-00f9d336ec9f",
+      "type": "action",
+      "position": {
+        "x": 480,
+        "y": 60
+      },
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "pharmacy-scraper",
+        "label": "Get Districts",
+        "description": "Scrape pharmacy on-duty data from lematin.ma - Get districts or pharmacies",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "operation": "getDistricts",
+          "ville": "casablanca",
+          "type": "jour"
+        }
+      }
+    },
+    {
+      "id": "5c1e2a4b-7d3f-4e8a-9b6c-2f0d8e1a3b57",
+      "type": "action",
+      "position": {
+        "x": 695,
+        "y": 60
+      },
+      "width": 64,
+      "height": 64,
+      "data": {
+        "name": "pharmacy-scraper",
+        "label": "Get Pharmacies",
+        "description": "Scrape pharmacy on-duty data from lematin.ma - Get districts or pharmacies",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success"
+          },
+          "error": {
+            "label": "Error"
+          }
+        },
+        "parameters": {
+          "operation": "getPharmacies",
+          "districtUrl": {
+            "$expr": "output",
+            "node": "Get Districts",
+            "outputId": "success",
+            "path": "districts.0.url"
+          }
+        }
+      }
+    },
+    {
+      "id": "4047efb4-087a-4e7f-a402-10e86a59f948",
+      "type": "display",
+      "position": {
+        "x": 910,
+        "y": 60
+      },
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__trigger-to-get-districts",
+      "type": "directed",
+      "source": "9bbb0657-64e0-4d04-9a3b-abd16837b733",
+      "target": "d795260a-d6f8-44e1-95fb-00f9d336ec9f",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    },
+    {
+      "id": "xy-edge__get-districts-to-get-pharmacies",
+      "type": "directed",
+      "source": "d795260a-d6f8-44e1-95fb-00f9d336ec9f",
+      "target": "5c1e2a4b-7d3f-4e8a-9b6c-2f0d8e1a3b57",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    },
+    {
+      "id": "xy-edge__get-pharmacies-to-log",
+      "type": "directed",
+      "source": "5c1e2a4b-7d3f-4e8a-9b6c-2f0d8e1a3b57",
+      "target": "4047efb4-087a-4e7f-a402-10e86a59f948",
+      "sourceHandle": "success",
+      "targetHandle": "input",
+      "data": {
+        "isAnimated": false
+      }
+    }
+  ]
+}
