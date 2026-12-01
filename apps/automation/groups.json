@@ -754,6 +754,7 @@
           "mailchimp-transactional",
           "sendgrid",
           "smtp",
+          "nodemailer",
           "smtp-reply",
           "aws-ses",
           "gmail",
