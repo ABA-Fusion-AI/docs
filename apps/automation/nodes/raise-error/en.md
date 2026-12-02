@@ -22,7 +22,7 @@ related_nodes:
 <!-- SECTION: overview -->
 # Raise Error
 
-> **Category:** Orchestration &nbsp;&nbsp;|&nbsp;&nbsp;**Type:** Action Node
+> **Category:** Orchestration &nbsp;&nbsp;|&nbsp;&nbsp;**Type:** End Node
 
 Fail the whole workflow, on purpose, with an error you write: the node throws. When an item reaches it, the workflow fails: every trigger stops, its status turns to **error** with your message, and it **stays stopped** until someone runs it again. Error Triggers watching the workflow are told.
 
@@ -64,11 +64,9 @@ To stop a workflow **without** an error, use [Stop Workflow](/docs/stop-workflow
 
 ### Outputs
 
-| Output | Type | Description |
-|--------|------|-------------|
-| `error` | `object` | Shows the error in the logs. It cannot be connected: nothing runs after a stop. |
+None. The execution log records the error before the workflow stops.
 
-### Output Schema
+### Logged error
 
 ```json
 {

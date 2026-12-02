@@ -1,7 +1,7 @@
 ---
 node_id: "no-op"
 title: "No Operation"
-description: "Does nothing: passes each item through unchanged."
+description: "Ends a branch when an item arrives."
 category: "orchestration"
 subcategory: "Workflow Control"
 version: "1.0.0"
@@ -21,16 +21,14 @@ related_nodes:
 <!-- SECTION: overview -->
 # No Operation
 
-> **Category:** Orchestration &nbsp;&nbsp;|&nbsp;&nbsp;**Type:** Action Node
+> **Category:** Orchestration &nbsp;&nbsp;|&nbsp;&nbsp;**Type:** End Node
 
-A node that does nothing: every item leaves exactly as it arrived. It makes intent visible on the canvas.
+Each item that reaches No Operation ends here. Other branches continue running.
 
 ### Use Cases
 
 - **End a branch on purpose:** an If/Else's `false` side that should do nothing, labelled "Ignore drafts".
 - **A placeholder:** hold a spot in a workflow you are still building.
-- **Pin data:** pin sample output here to test what comes after without running what came before.
-- **Tidy wiring:** gather several wires into one point before they fan out again.
 
 <!-- /SECTION: overview -->
 
@@ -56,10 +54,7 @@ The node has no settings.
 
 ### Outputs
 
-| Output | Type | Description |
-|--------|------|-------------|
-| `success` | `any` | The same item, unchanged. |
-| `error` | `Error` | Never emitted. |
+None.
 
 <!-- /SECTION: inputs-outputs -->
 
@@ -71,7 +66,6 @@ The node has no settings.
 ### Common Patterns
 
 - **Ignore a case:** If/Else → (false) No Operation "Ignore drafts"
-- **Placeholder:** Trigger → No Operation "TODO: enrich" → Store
 
 <!-- /SECTION: workflow-example -->
 
