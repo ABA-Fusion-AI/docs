@@ -1,91 +1,154 @@
-{
-  "name": "Use QuickBooks Online",
-  "nodes": [
-    {
-      "id": "trigger",
-      "type": "trigger",
-      "position": {
-        "x": 80,
-        "y": 160
-      },
-      "data": {
-        "name": "manual-trigger",
-        "label": "Run",
-        "inputs": {},
-        "outputs": {
-          "success": {
-            "label": "Success"
-          },
-          "error": {
-            "label": "Error"
-          }
-        }
-      }
-    },
-    {
-      "id": "integration",
-      "type": "action",
-      "position": {
-        "x": 300,
-        "y": 160
-      },
-      "data": {
-        "name": "quickbooks",
-        "label": "QuickBooks Online",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
+[
+  {
+    "name": "QuickBooks",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 851.2127274718201,
+          "y": 432.7162028152718
         },
-        "outputs": {
-          "success": {
-            "label": "Success"
-          },
-          "error": {
-            "label": "Error"
-          }
-        }
-      }
-    },
-    {
-      "id": "output",
-      "type": "display",
-      "position": {
-        "x": 520,
-        "y": 160
-      },
-      "data": {
-        "name": "log",
-        "label": "Result",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
         },
-        "outputs": {
-          "success": {
-            "label": "Success"
-          }
-        }
+        "selected": false,
+        "id": "ro8nxb3rtzqkecd5q03fyh38",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1052.607580468963,
+          "y": 434.89446798347956
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": true,
+        "id": "jtactgmjtmdlma8a3ar9z5kk",
+        "type": "action",
+        "data": {
+          "description": "Automate accounts, bills, customers, employees, estimates, invoices, items, payments, purchases, transactions, reports, and vendors via QuickBooks Online",
+          "showRunningStatus": true,
+          "_morphing": false,
+          "name": "quickbooks",
+          "label": "QuickBooks Online",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "resource": "Estimate",
+            "action": "Delete",
+            "sandbox": true,
+            "entityId": "156",
+            "syncToken": "0"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1298.9040551891358,
+          "y": 535.7762642327134
+        },
+        "dragHandle": ".drag-handle__custom",
+        "measured": {
+          "width": 352,
+          "height": 264
+        },
+        "selected": false,
+        "id": "m0t0omyexkin24seo93q85i8",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
       }
-    }
-  ],
-  "connections": [
-    {
-      "id": "trigger-integration",
-      "type": "directed",
-      "source": "trigger",
-      "target": "integration",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "id": "integration-output",
-      "type": "directed",
-      "source": "integration",
-      "target": "output",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    }
-  ]
-}
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__ro8nxb3rtzqkecd5q03fyh38success-jtactgmjtmdlma8a3ar9z5kkinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "ro8nxb3rtzqkecd5q03fyh38",
+        "target": "jtactgmjtmdlma8a3ar9z5kk",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__jtactgmjtmdlma8a3ar9z5kksuccess-m0t0omyexkin24seo93q85i8input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "jtactgmjtmdlma8a3ar9z5kk",
+        "target": "m0t0omyexkin24seo93q85i8",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true
+  }
+]
