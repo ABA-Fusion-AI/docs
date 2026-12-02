@@ -1,0 +1,105 @@
+[
+  {
+    "name": "Files.com",
+    "variables": {},
+    "nodes": [
+      {
+        "position": {
+          "x": 375,
+          "y": 19.5
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "measured": {
+          "width": 64,
+          "height": 64
+        },
+        "id": "0664e328-1c06-4c21-be16-1cbf9994e858",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 623,
+          "y": -56
+        },
+        "width": 64,
+        "height": 64,
+        "selected": true,
+        "measured": {
+          "width": 64,
+          "height": 64
+        },
+        "id": "5f6a87d9-2869-4ddf-8302-efcf9c3a2ac3",
+        "type": "action",
+        "data": {
+          "description": "Files.com API - File storage and management. Upload, download, list, and manage files and folders.",
+          "showRunningStatus": true,
+          "_morphing": false,
+          "name": "files-com",
+          "label": "Files.com",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "operation": "deleteFile",
+            "path": "/test-fusion",
+            "recursive": true
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__qldund3jxumvc9lofuq7ofnesuccess-byectqgips5rx4rfhbipaobginput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "0664e328-1c06-4c21-be16-1cbf9994e858",
+        "target": "5f6a87d9-2869-4ddf-8302-efcf9c3a2ac3",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true,
+    "secretNames": []
+  }
+]
