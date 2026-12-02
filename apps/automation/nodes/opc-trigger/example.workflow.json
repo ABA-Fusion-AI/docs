@@ -1,0 +1,114 @@
+[
+  {
+    "name": "OPC Trigger",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 588.6666870117188,
+          "y": 534.6666870117188
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": true,
+        "id": "ctcvk7vlvcu4rs1yiu5x13re",
+        "type": "trigger",
+        "data": {
+          "description": "Monitors OPC nodes for value changes and triggers workflow. Supports polling-based monitoring.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "opc-trigger",
+          "label": "OPC Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "endpointUrl": "http://localhost:3039",
+            "nodeIds": [
+              "ns=2;s=Temperature",
+              "ns=2;s=Pressure"
+            ],
+            "pollingInterval": 2000
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 810.8333740234375,
+          "y": 502.8333740234375
+        },
+        "dragHandle": ".drag-handle__custom",
+        "measured": {
+          "width": 352,
+          "height": 283
+        },
+        "selected": false,
+        "id": "fyx4d0brm6m3d6f01nyear1v",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__ctcvk7vlvcu4rs1yiu5x13resuccess-fyx4d0brm6m3d6f01nyear1vinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "ctcvk7vlvcu4rs1yiu5x13re",
+        "target": "fyx4d0brm6m3d6f01nyear1v",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__ctcvk7vlvcu4rs1yiu5x13reerror-fyx4d0brm6m3d6f01nyear1vinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "ctcvk7vlvcu4rs1yiu5x13re",
+        "target": "fyx4d0brm6m3d6f01nyear1v",
+        "sourceHandle": "error",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true
+  }
+]
