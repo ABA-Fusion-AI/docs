@@ -1,133 +1,155 @@
-{
-  "name": "DNP3 Master Read Telemetry",
-  "variables": {},
-  "secrets": {},
-  "nodes": [
-    {
-      "id": "trigger-1",
-      "position": {
-        "x": 100,
-        "y": 200
-      },
-      "width": 64,
-      "height": 64,
-      "type": "trigger",
-      "data": {
-        "name": "manual-trigger",
-        "label": "Manual Trigger",
-        "description": "Triggers the workflow manually.",
-        "showRunningStatus": false,
-        "inputs": {},
-        "outputs": {
-          "success": {
-            "label": "Success"
+[
+  {
+    "name": "DNP3 Master",
+    "variables": {},
+    "nodes": [
+      {
+        "position": {
+          "x": 108.71129346102092,
+          "y": 289.845908098046
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": false,
+        "id": "59e0fb40-d101-4813-a049-cf3e5e4c6a54",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
           },
-          "error": {
-            "label": "Error"
-          }
+          "parameters": {},
+          "defaultOutput": null
         },
-        "parameters": {},
-        "_morphing": false
+        "inputs": null,
+        "outputs": null
       },
-      "selected": false
-    },
-    {
-      "id": "dnp3-master-1",
-      "position": {
-        "x": 300,
-        "y": 200
-      },
-      "width": 64,
-      "height": 64,
-      "type": "action",
-      "data": {
-        "name": "dnp3-master",
-        "label": "DNP3 Master",
-        "description": "Communicates with DNP3 outstations (RTUs/IEDs) as a master station. Supports reading and writing points, time synchronization, and control operations.",
-        "showRunningStatus": true,
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
+      {
+        "position": {
+          "x": 363.09560272035935,
+          "y": 230.24091290181264
         },
-        "outputs": {
-          "success": {
-            "label": "Success"
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": true,
+        "id": "oy3ur6no313e88ym2dgrrdna",
+        "type": "action",
+        "data": {
+          "description": "Communicates with DNP3 outstations (RTUs/IEDs) as a master station. Supports reading and writing points, time synchronization, and control operations.",
+          "showRunningStatus": true,
+          "name": "dnp3-master",
+          "label": "DNP3 Master",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
           },
-          "error": {
-            "label": "Error"
-          }
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "transport": "TCP",
+            "operation": "write",
+            "pointType": "analog-output",
+            "host": "127.0.0.1",
+            "port": 20000,
+            "count": 1,
+            "startIndex": 0,
+            "outstationAddress": 1,
+            "value": 123
+          },
+          "defaultOutput": null
         },
-        "parameters": {
-          "transport": "TCP",
-          "host": "192.168.1.100",
-          "port": 20000,
-          "outstationAddress": 1,
-          "operation": "read",
-          "pointType": "analog-input",
-          "startIndex": 0,
-          "count": 5
-        },
-        "_morphing": false
+        "inputs": null,
+        "outputs": null
       },
-      "selected": true
-    },
-    {
-      "id": "log-1",
-      "position": {
-        "x": 540,
-        "y": 200
-      },
-      "width": 256,
-      "height": 100,
-      "type": "display",
-      "data": {
-        "name": "log",
-        "label": "Log",
-        "description": "Logs the input data to the console.",
-        "showRunningStatus": false,
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
+      {
+        "position": {
+          "x": 697.6211293012052,
+          "y": 298.5549363225422
         },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": false
-          }
+        "dragHandle": ".drag-handle__custom",
+        "selected": false,
+        "measured": {
+          "width": 352,
+          "height": 88
         },
-        "parameters": {},
-        "_morphing": false
-      },
-      "selected": false
-    }
-  ],
-  "connections": [
-    {
-      "id": "conn-trigger-to-master",
-      "source": "trigger-1",
-      "sourceHandle": "success",
-      "target": "dnp3-master-1",
-      "targetHandle": "input",
-      "type": "directed",
-      "data": {
-        "isAnimated": false
+        "id": "e67b9f2d-5ae6-4d38-8257-b1399894e9b7",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "name": "log",
+          "label": "Log1",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
       }
-    },
-    {
-      "id": "conn-master-to-log",
-      "source": "dnp3-master-1",
-      "sourceHandle": "success",
-      "target": "log-1",
-      "targetHandle": "input",
-      "type": "directed",
-      "data": {
-        "isAnimated": false
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__59e0fb40-d101-4813-a049-cf3e5e4c6a54success-oy3ur6no313e88ym2dgrrdnainput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "59e0fb40-d101-4813-a049-cf3e5e4c6a54",
+        "target": "oy3ur6no313e88ym2dgrrdna",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__oy3ur6no313e88ym2dgrrdnasuccess-e67b9f2d-5ae6-4d38-8257-b1399894e9b7input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "oy3ur6no313e88ym2dgrrdna",
+        "target": "e67b9f2d-5ae6-4d38-8257-b1399894e9b7",
+        "sourceHandle": "success",
+        "targetHandle": "input"
       }
-    }
-  ],
-  "status": "stopped",
-  "tracingEnabled": true,
-  "version": 1
-}
+    ],
+    "tracingEnabled": true,
+    "secretNames": []
+  }
+]

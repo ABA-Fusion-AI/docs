@@ -1,87 +1,97 @@
-{
-  "name": "DNP3 Outstation Control Trigger",
-  "variables": {},
-  "secrets": {},
-  "nodes": [
-    {
-      "id": "dnp3-outstation-1",
-      "position": {
-        "x": 100,
-        "y": 200
-      },
-      "width": 64,
-      "height": 64,
-      "type": "trigger",
-      "data": {
-        "name": "dnp3-outstation",
-        "label": "DNP3 Outstation",
-        "description": "Acts as a DNP3 outstation (RTU/IED) that responds to master station requests and triggers workflows on control operations or data updates.",
-        "showRunningStatus": true,
-        "inputs": {},
-        "outputs": {
-          "success": {
-            "label": "Success"
+[
+  {
+    "name": "DNP3 Outstation",
+    "variables": {},
+    "nodes": [
+      {
+        "position": {
+          "x": 368.51085794915923,
+          "y": 253.16293659811112
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": true,
+        "id": "s8zehfn5uowonp38zqjvxhyw",
+        "type": "trigger",
+        "data": {
+          "description": "Acts as a DNP3 outstation (RTU/IED) that responds to master station requests and triggers workflows on control operations or data updates.",
+          "showRunningStatus": true,
+          "name": "dnp3-outstation",
+          "label": "DNP3 Outstation",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
           },
-          "error": {
-            "label": "Error"
-          }
+          "parameters": {
+            "transport": "TCP",
+            "host": "0.0.0.0",
+            "port": 20000,
+            "outstationAddress": 1,
+            "eventBufferSize": 1000
+          },
+          "defaultOutput": null
         },
-        "parameters": {
-          "transport": "TCP",
-          "host": "0.0.0.0",
-          "port": 20000,
-          "outstationAddress": 1,
-          "eventBufferSize": 1000
-        },
-        "_morphing": false
+        "inputs": null,
+        "outputs": null
       },
-      "selected": true
-    },
-    {
-      "id": "log-1",
-      "position": {
-        "x": 360,
-        "y": 200
-      },
-      "width": 256,
-      "height": 100,
-      "type": "display",
-      "data": {
-        "name": "log",
-        "label": "Log",
-        "description": "Logs the input data to the console.",
-        "showRunningStatus": false,
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
+      {
+        "position": {
+          "x": 697.6211293012052,
+          "y": 298.5549363225422
         },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": false
-          }
+        "dragHandle": ".drag-handle__custom",
+        "selected": false,
+        "measured": {
+          "width": 352,
+          "height": 88
         },
-        "parameters": {},
-        "_morphing": false
-      },
-      "selected": false
-    }
-  ],
-  "connections": [
-    {
-      "id": "conn-outstation-to-log",
-      "source": "dnp3-outstation-1",
-      "sourceHandle": "success",
-      "target": "log-1",
-      "targetHandle": "input",
-      "type": "directed",
-      "data": {
-        "isAnimated": false
+        "id": "e67b9f2d-5ae6-4d38-8257-b1399894e9b7",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "name": "log",
+          "label": "Log1",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
       }
-    }
-  ],
-  "status": "stopped",
-  "tracingEnabled": true,
-  "version": 1
-}
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__s8zehfn5uowonp38zqjvxhywsuccess-e67b9f2d-5ae6-4d38-8257-b1399894e9b7input",
+        "source": "s8zehfn5uowonp38zqjvxhyw",
+        "target": "e67b9f2d-5ae6-4d38-8257-b1399894e9b7",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true,
+    "secretNames": []
+  }
+]
