@@ -1,142 +1,131 @@
-{
-    "name": "Shotstack: Video Editing",
+[
+  {
+    "name": "shotstack",
     "variables": {},
-    "secrets": {},
     "nodes": [
-        {
-            "position": {
-                "x": 778,
-                "y": 41
-            },
-            "width": 72,
-            "height": 72,
-            "selected": true,
-            "id": "y66rhbm1uued5vc53ppflryf",
-            "type": "action",
-            "data": {
-                "description": "Edit and render videos using Shotstack API.",
-                "showRunningStatus": true,
-                "_morphing": false,
-                "name": "shotstack",
-                "label": "Shotstack: Video Editing",
-                "inputs": {
-                    "input": {
-                        "label": "Input"
-                    }
-                },
-                "outputs": {
-                    "success": {
-                        "label": "Success",
-                        "isConnectable": null
-                    },
-                    "error": {
-                        "label": "Error",
-                        "isConnectable": null
-                    }
-                },
-                "parameters": {},
-                "defaultOutput": null
-            },
-            "inputs": null,
-            "outputs": null
+      {
+        "position": {
+          "x": 574,
+          "y": -117
         },
-        {
-            "position": {
-                "x": 596.5,
-                "y": 23.5
-            },
-            "width": 72,
-            "height": 72,
-            "id": "uzvbfawp071u4vkedxrkw8xs",
-            "type": "trigger",
-            "data": {
-                "description": "Triggers the workflow manually.",
-                "showRunningStatus": false,
-                "_morphing": false,
-                "name": "manual-trigger",
-                "label": "Manual Trigger",
-                "inputs": {},
-                "outputs": {
-                    "success": {
-                        "label": "Success",
-                        "isConnectable": null
-                    },
-                    "error": {
-                        "label": "Error",
-                        "isConnectable": null
-                    }
-                },
-                "parameters": {},
-                "defaultOutput": null
-            },
-            "inputs": null,
-            "outputs": null
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
         },
-        {
-            "position": {
-                "x": 933.5,
-                "y": 23.5
+        "selected": false,
+        "id": "h96orvl2l4e974dhcscsa3a0",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
             },
-            "width": 256,
-            "height": 100,
-            "dragHandle": ".drag-handle__custom",
-            "id": "wkf7oabdw2etow42mo3q0fv4",
-            "type": "display",
-            "data": {
-                "description": "Logs the input data to the console.",
-                "showRunningStatus": false,
-                "_morphing": false,
-                "name": "log",
-                "label": "Log",
-                "inputs": {
-                    "input": {
-                        "label": "Input"
-                    }
-                },
-                "outputs": {
-                    "success": {
-                        "label": "Success",
-                        "isConnectable": false
-                    }
-                },
-                "parameters": {},
-                "defaultOutput": null
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 826,
+          "y": -89
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": true,
+        "id": "p2n6r8sue1qfqaasxhwxhprj",
+        "type": "action",
+        "data": {
+          "description": "Edit, render, and retrieve videos using the Shotstack API.",
+          "showRunningStatus": true,
+          "name": "shotstack",
+          "label": "Shotstack: Video Editing",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
             },
-            "inputs": null,
-            "outputs": null
-        }
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "environment": "sandbox",
+            "operation": "render",
+            "output": {
+              "format": "gif",
+              "resolution": "hd",
+              "aspectRatio": "16:9",
+              "quality": "low",
+              "size": {
+                "width": 480,
+                "height": 480
+              },
+              "fps": 15
+            },
+            "waitForRender": false,
+            "timeline": {
+              "background": "#000000",
+              "tracks": [
+                {
+                  "clips": [
+                    {
+                      "asset": {
+                        "type": "html",
+                        "html": "<p style='color:white;font-size:48px;text-align:center'>Hello Fusion!</p>"
+                      },
+                      "start": 0,
+                      "length": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
     ],
     "connections": [
-        {
-            "type": "directed",
-            "id": "xy-edge__y66rhbm1uued5vc53ppflryfsuccess-wkf7oabdw2etow42mo3q0fv4input",
-            "data": {
-                "isAnimated": false
-            },
-            "source": "y66rhbm1uued5vc53ppflryf",
-            "target": "wkf7oabdw2etow42mo3q0fv4",
-            "sourceHandle": "success",
-            "targetHandle": "input"
+      {
+        "type": "directed",
+        "id": "xy-edge__h96orvl2l4e974dhcscsa3a0success-p2n6r8sue1qfqaasxhwxhprjinput",
+        "data": {
+          "isAnimated": false
         },
-        {
-            "type": "directed",
-            "id": "xy-edge__uzvbfawp071u4vkedxrkw8xssuccess-y66rhbm1uued5vc53ppflryfinput",
-            "data": {
-                "isAnimated": false
-            },
-            "source": "uzvbfawp071u4vkedxrkw8xs",
-            "target": "y66rhbm1uued5vc53ppflryf",
-            "sourceHandle": "success",
-            "targetHandle": "input"
-        }
+        "source": "h96orvl2l4e974dhcscsa3a0",
+        "target": "p2n6r8sue1qfqaasxhwxhprj",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
     ],
-    "status": "stopped",
     "tracingEnabled": true,
-    "userId": "593a70dc-76b4-4abf-ac4f-de40c6d89861",
-    "tenantId": "c4e72c92-6d3f-4ac3-b029-b722160d1088",
-    "workspaceId": "9aae95bf-7bb8-4ec9-b268-e9337a62381f",
-    "folderId": null,
-    "version": 1,
-    "createdAt": 1790839855006,
-    "updatedAt": 1790839906005
-}
+    "secretNames": []
+  }
+]
