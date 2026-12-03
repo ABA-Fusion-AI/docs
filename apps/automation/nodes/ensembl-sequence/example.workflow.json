@@ -1,0 +1,115 @@
+{
+  "name": "Ensembl Sequence",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "id": "ovs95upnb2fc8oe0x6yq3b46",
+      "type": "trigger",
+      "position": {
+        "x": 520,
+        "y": 76
+      },
+      "width": 72,
+      "height": 72,
+      "data": {
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      }
+    },
+    {
+      "id": "ensemblsequencenode1",
+      "type": "action",
+      "position": {
+        "x": 740,
+        "y": 76
+      },
+      "width": 72,
+      "height": 72,
+      "data": {
+        "name": "ensembl-sequence",
+        "label": "Ensembl Sequence",
+        "description": "Fetch biological sequences (genomic DNA, cDNA, CDS, and protein sequences) by Ensembl ID or genomic coordinates.",
+        "showRunningStatus": true,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      }
+    },
+    {
+      "id": "nm87ffv5rskzr4j62168qykq",
+      "type": "display",
+      "position": {
+        "x": 960,
+        "y": 76
+      },
+      "data": {
+        "name": "log",
+        "label": "Log",
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__ovs95upnb2fc8oe0x6yq3b46success-ensemblsequencenode1input",
+      "type": "directed",
+      "source": "ovs95upnb2fc8oe0x6yq3b46",
+      "target": "ensemblsequencenode1",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "id": "xy-edge__ensemblsequencenode1success-nm87ffv5rskzr4j62168qykqinput",
+      "type": "directed",
+      "source": "ensemblsequencenode1",
+      "target": "nm87ffv5rskzr4j62168qykq",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}

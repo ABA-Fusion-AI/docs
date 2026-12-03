@@ -1,0 +1,137 @@
+{
+  "name": "Ensembl Archive",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 958.1247520446777,
+        "y": 77.00001525878906
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 86
+      },
+      "selected": false,
+      "id": "nm87ffv5rskzr4j62168qykq",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 519.6247520446777,
+        "y": 77.00001525878906
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "ovs95upnb2fc8oe0x6yq3b46",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 735.8595427546362,
+        "y": -4.182217139313476
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": true,
+      "id": "g221ns4z0q1fq2on791m6bj6",
+      "type": "action",
+      "data": {
+        "description": "Query Ensembl Archive to track latest releases and history of Ensembl Stable IDs.",
+        "showRunningStatus": true,
+        "name": "ensembl-archive",
+        "label": "Ensembl Archive",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__ovs95upnb2fc8oe0x6yq3b46success-g221ns4z0q1fq2on791m6bj6input",
+      "source": "ovs95upnb2fc8oe0x6yq3b46",
+      "target": "g221ns4z0q1fq2on791m6bj6",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__g221ns4z0q1fq2on791m6bj6success-nm87ffv5rskzr4j62168qykqinput",
+      "source": "g221ns4z0q1fq2on791m6bj6",
+      "target": "nm87ffv5rskzr4j62168qykq",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
