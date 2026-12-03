@@ -1,140 +1,138 @@
-[
-  {
-    "name": "Square Payments",
-    "variables": {},
-    "secretNames": [],
-    "nodes": [
-      {
-        "position": {
-          "x": 871.5555648803711,
-          "y": 159.1111068725586
-        },
+{
+  "name": "Square Payments",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 871.5555648803711,
+        "y": 159.1111068725586
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
         "width": 72,
-        "height": 72,
-        "measured": {
-          "width": 72,
-          "height": 72
-        },
-        "selected": true,
-        "id": "h1aba1m8q0saov917dv3dw3t",
-        "type": "action",
-        "data": {
-          "description": "Process, track, and retrieve Square payments.",
-          "showRunningStatus": true,
-          "name": "square-payments",
-          "label": "Square Payments",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
-          },
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": null
-            },
-            "error": {
-              "label": "Error",
-              "isConnectable": null
-            }
-          },
-          "parameters": {
-            "operation": "listPayments"
-          },
-          "defaultOutput": null
-        },
-        "inputs": null,
-        "outputs": null
+        "height": 72
       },
-      {
-        "position": {
-          "x": 603.0555877685547,
-          "y": 83.83332824707031
+      "selected": true,
+      "id": "h1aba1m8q0saov917dv3dw3t",
+      "type": "action",
+      "data": {
+        "description": "Process, track, and retrieve Square payments.",
+        "showRunningStatus": true,
+        "name": "square-payments",
+        "label": "Square Payments",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
         },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "operation": "listPayments"
+        },
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 603.0555877685547,
+        "y": 83.83332824707031
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
         "width": 72,
-        "height": 72,
-        "measured": {
-          "width": 72,
-          "height": 72
-        },
-        "id": "veazoynrvrxt1llbcid7x7y2",
-        "type": "trigger",
-        "data": {
-          "description": "Triggers the workflow manually.",
-          "showRunningStatus": false,
-          "name": "manual-trigger",
-          "label": "Manual Trigger",
-          "inputs": {},
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": null
-            },
-            "error": {
-              "label": "Error",
-              "isConnectable": null
-            }
-          },
-          "parameters": {},
-          "defaultOutput": null
-        },
-        "inputs": null,
-        "outputs": null
+        "height": 72
       },
-      {
-        "position": {
-          "x": 1186.2777557373047,
-          "y": 192.2777862548828
-        },
-        "dragHandle": ".drag-handle__custom",
-        "measured": {
-          "width": 352,
-          "height": 87
-        },
-        "selected": false,
-        "id": "elc6406jcjbautjyhr189d4u",
-        "type": "display",
-        "data": {
-          "description": "Logs the input data to the console.",
-          "showRunningStatus": false,
-          "name": "log",
-          "label": "Log",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
+      "id": "veazoynrvrxt1llbcid7x7y2",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
           },
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": false
-            }
-          },
-          "parameters": {},
-          "defaultOutput": null
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
         },
-        "inputs": null,
-        "outputs": null
-      }
-    ],
-    "connections": [
-      {
-        "type": "directed",
-        "id": "xy-edge__veazoynrvrxt1llbcid7x7y2success-h1aba1m8q0saov917dv3dw3tinput",
-        "source": "veazoynrvrxt1llbcid7x7y2",
-        "target": "h1aba1m8q0saov917dv3dw3t",
-        "sourceHandle": "success",
-        "targetHandle": "input"
+        "parameters": {},
+        "defaultOutput": null
       },
-      {
-        "type": "directed",
-        "id": "xy-edge__h1aba1m8q0saov917dv3dw3tsuccess-elc6406jcjbautjyhr189d4uinput",
-        "source": "h1aba1m8q0saov917dv3dw3t",
-        "target": "elc6406jcjbautjyhr189d4u",
-        "sourceHandle": "success",
-        "targetHandle": "input"
-      }
-    ],
-    "tracingEnabled": true
-  }
-]
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 1186.2777557373047,
+        "y": 192.2777862548828
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 87
+      },
+      "selected": false,
+      "id": "elc6406jcjbautjyhr189d4u",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__veazoynrvrxt1llbcid7x7y2success-h1aba1m8q0saov917dv3dw3tinput",
+      "source": "veazoynrvrxt1llbcid7x7y2",
+      "target": "h1aba1m8q0saov917dv3dw3t",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__h1aba1m8q0saov917dv3dw3tsuccess-elc6406jcjbautjyhr189d4uinput",
+      "source": "h1aba1m8q0saov917dv3dw3t",
+      "target": "elc6406jcjbautjyhr189d4u",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}

@@ -1,131 +1,129 @@
-[
-  {
-    "name": "shotstack",
-    "variables": {},
-    "nodes": [
-      {
-        "position": {
-          "x": 574,
-          "y": -117
-        },
-        "width": 72,
-        "height": 72,
-        "measured": {
-          "width": 72,
-          "height": 72
-        },
-        "selected": false,
-        "id": "h96orvl2l4e974dhcscsa3a0",
-        "type": "trigger",
-        "data": {
-          "description": "Triggers the workflow manually.",
-          "showRunningStatus": false,
-          "name": "manual-trigger",
-          "label": "Manual Trigger",
-          "inputs": {},
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": null
-            },
-            "error": {
-              "label": "Error",
-              "isConnectable": null
-            }
-          },
-          "parameters": {},
-          "defaultOutput": null
-        },
-        "inputs": null,
-        "outputs": null
+{
+  "name": "shotstack",
+  "variables": {},
+  "nodes": [
+    {
+      "position": {
+        "x": 574,
+        "y": -117
       },
-      {
-        "position": {
-          "x": 826,
-          "y": -89
-        },
+      "width": 72,
+      "height": 72,
+      "measured": {
         "width": 72,
-        "height": 72,
-        "measured": {
-          "width": 72,
-          "height": 72
-        },
-        "selected": true,
-        "id": "p2n6r8sue1qfqaasxhwxhprj",
-        "type": "action",
-        "data": {
-          "description": "Edit, render, and retrieve videos using the Shotstack API.",
-          "showRunningStatus": true,
-          "name": "shotstack",
-          "label": "Shotstack: Video Editing",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
+        "height": 72
+      },
+      "selected": false,
+      "id": "h96orvl2l4e974dhcscsa3a0",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
           },
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": null
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 826,
+        "y": -89
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": true,
+      "id": "p2n6r8sue1qfqaasxhwxhprj",
+      "type": "action",
+      "data": {
+        "description": "Edit, render, and retrieve videos using the Shotstack API.",
+        "showRunningStatus": true,
+        "name": "shotstack",
+        "label": "Shotstack: Video Editing",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {
+          "environment": "sandbox",
+          "operation": "render",
+          "output": {
+            "format": "gif",
+            "resolution": "hd",
+            "aspectRatio": "16:9",
+            "quality": "low",
+            "size": {
+              "width": 480,
+              "height": 480
             },
-            "error": {
-              "label": "Error",
-              "isConnectable": null
-            }
+            "fps": 15
           },
-          "parameters": {
-            "environment": "sandbox",
-            "operation": "render",
-            "output": {
-              "format": "gif",
-              "resolution": "hd",
-              "aspectRatio": "16:9",
-              "quality": "low",
-              "size": {
-                "width": 480,
-                "height": 480
-              },
-              "fps": 15
-            },
-            "waitForRender": false,
-            "timeline": {
-              "background": "#000000",
-              "tracks": [
-                {
-                  "clips": [
-                    {
-                      "asset": {
-                        "type": "html",
-                        "html": "<p style='color:white;font-size:48px;text-align:center'>Hello Fusion!</p>"
-                      },
-                      "start": 0,
-                      "length": 2
-                    }
-                  ]
-                }
-              ]
-            }
-          },
-          "defaultOutput": null
+          "waitForRender": false,
+          "timeline": {
+            "background": "#000000",
+            "tracks": [
+              {
+                "clips": [
+                  {
+                    "asset": {
+                      "type": "html",
+                      "html": "<p style='color:white;font-size:48px;text-align:center'>Hello Fusion!</p>"
+                    },
+                    "start": 0,
+                    "length": 2
+                  }
+                ]
+              }
+            ]
+          }
         },
-        "inputs": null,
-        "outputs": null
-      }
-    ],
-    "connections": [
-      {
-        "type": "directed",
-        "id": "xy-edge__h96orvl2l4e974dhcscsa3a0success-p2n6r8sue1qfqaasxhwxhprjinput",
-        "data": {
-          "isAnimated": false
-        },
-        "source": "h96orvl2l4e974dhcscsa3a0",
-        "target": "p2n6r8sue1qfqaasxhwxhprj",
-        "sourceHandle": "success",
-        "targetHandle": "input"
-      }
-    ],
-    "tracingEnabled": true,
-    "secretNames": []
-  }
-]
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__h96orvl2l4e974dhcscsa3a0success-p2n6r8sue1qfqaasxhwxhprjinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "h96orvl2l4e974dhcscsa3a0",
+      "target": "p2n6r8sue1qfqaasxhwxhprj",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true,
+  "secretNames": []
+}

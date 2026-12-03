@@ -1,148 +1,146 @@
-﻿[
-  {
-    "name": "Cactus NCI",
-    "variables": {},
-    "secretNames": [],
-    "nodes": [
-      {
-        "position": {
-          "x": 386.8333740234375,
-          "y": 161.3125
-        },
+{
+  "name": "Cactus NCI",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 386.8333740234375,
+        "y": 161.3125
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
         "width": 72,
-        "height": 72,
-        "measured": {
-          "width": 72,
-          "height": 72
-        },
-        "selected": false,
-        "id": "s8uu5q1ljb5a9mr8fz9jkwwa",
-        "type": "trigger",
-        "data": {
-          "description": "Triggers the workflow manually.",
-          "showRunningStatus": false,
-          "name": "manual-trigger",
-          "label": "Manual Trigger",
-          "inputs": {},
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": null
-            },
-            "error": {
-              "label": "Error",
-              "isConnectable": null
-            }
-          },
-          "parameters": {},
-          "defaultOutput": null
-        },
-        "inputs": null,
-        "outputs": null
+        "height": 72
       },
-      {
-        "position": {
-          "x": 631.6666870117188,
-          "y": 252.40625
+      "selected": false,
+      "id": "s8uu5q1ljb5a9mr8fz9jkwwa",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
         },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 631.6666870117188,
+        "y": 252.40625
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
         "width": 72,
-        "height": 72,
-        "measured": {
-          "width": 72,
-          "height": 72
-        },
-        "selected": true,
-        "id": "ix2o10t21uij5gczsf3rd6k5",
-        "type": "action",
-        "data": {
-          "description": "Resolve chemical identifiers, properties, structure files and images through Cactus NCI.",
-          "showRunningStatus": true,
-          "name": "cactus",
-          "label": "Cactus NCI",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
-          },
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": null
-            },
-            "error": {
-              "label": "Error",
-              "isConnectable": null
-            }
-          },
-          "parameters": {
-            "method": "formula",
-            "structure": "InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)"
-          },
-          "defaultOutput": null
-        },
-        "inputs": null,
-        "outputs": null
+        "height": 72
       },
-      {
-        "position": {
-          "x": 780.8333740234375,
-          "y": 265.3125
+      "selected": true,
+      "id": "ix2o10t21uij5gczsf3rd6k5",
+      "type": "action",
+      "data": {
+        "description": "Resolve chemical identifiers, properties, structure files and images through Cactus NCI.",
+        "showRunningStatus": true,
+        "name": "cactus",
+        "label": "Cactus NCI",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
         },
-        "dragHandle": ".drag-handle__custom",
-        "measured": {
-          "width": 352,
-          "height": 86
-        },
-        "selected": false,
-        "id": "hjjrswgnt2wor8c6ue7t29yy",
-        "type": "display",
-        "data": {
-          "description": "Logs the input data to the console.",
-          "showRunningStatus": false,
-          "name": "log",
-          "label": "Log",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
           },
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": false
-            }
-          },
-          "parameters": {},
-          "defaultOutput": null
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
         },
-        "inputs": null,
-        "outputs": null
-      }
-    ],
-    "connections": [
-      {
-        "type": "directed",
-        "id": "xy-edge__s8uu5q1ljb5a9mr8fz9jkwwasuccess-ix2o10t21uij5gczsf3rd6k5input",
-        "data": {
-          "isAnimated": false
+        "parameters": {
+          "method": "formula",
+          "structure": "InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)"
         },
-        "source": "s8uu5q1ljb5a9mr8fz9jkwwa",
-        "target": "ix2o10t21uij5gczsf3rd6k5",
-        "sourceHandle": "success",
-        "targetHandle": "input"
+        "defaultOutput": null
       },
-      {
-        "type": "directed",
-        "id": "xy-edge__ix2o10t21uij5gczsf3rd6k5success-hjjrswgnt2wor8c6ue7t29yyinput",
-        "data": {
-          "isAnimated": false
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 780.8333740234375,
+        "y": 265.3125
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 86
+      },
+      "selected": false,
+      "id": "hjjrswgnt2wor8c6ue7t29yy",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
         },
-        "source": "ix2o10t21uij5gczsf3rd6k5",
-        "target": "hjjrswgnt2wor8c6ue7t29yy",
-        "sourceHandle": "success",
-        "targetHandle": "input"
-      }
-    ],
-    "tracingEnabled": true
-  }
-]
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__s8uu5q1ljb5a9mr8fz9jkwwasuccess-ix2o10t21uij5gczsf3rd6k5input",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "s8uu5q1ljb5a9mr8fz9jkwwa",
+      "target": "ix2o10t21uij5gczsf3rd6k5",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__ix2o10t21uij5gczsf3rd6k5success-hjjrswgnt2wor8c6ue7t29yyinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "ix2o10t21uij5gczsf3rd6k5",
+      "target": "hjjrswgnt2wor8c6ue7t29yy",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}

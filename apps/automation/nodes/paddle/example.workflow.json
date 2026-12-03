@@ -1,150 +1,148 @@
-[
-  {
-    "name": "Paddle",
-    "variables": {},
-    "nodes": [
-      {
-        "position": {
-          "x": 331.232276656533,
-          "y": -540.4290026270828
-        },
+{
+  "name": "Paddle",
+  "variables": {},
+  "nodes": [
+    {
+      "position": {
+        "x": 331.232276656533,
+        "y": -540.4290026270828
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
         "width": 72,
-        "height": 72,
-        "measured": {
-          "width": 72,
-          "height": 72
-        },
-        "selected": false,
-        "id": "f85bf425-6d84-4dce-9710-aea4fbfa88cb",
-        "type": "trigger",
-        "data": {
-          "description": "Triggers the workflow manually.",
-          "showRunningStatus": false,
-          "_morphing": false,
-          "name": "manual-trigger",
-          "label": "Manual Trigger",
-          "inputs": {},
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": null
-            },
-            "error": {
-              "label": "Error",
-              "isConnectable": null
-            }
-          },
-          "parameters": {},
-          "defaultOutput": null
-        },
-        "inputs": null,
-        "outputs": null
+        "height": 72
       },
-      {
-        "position": {
-          "x": 506.612996293725,
-          "y": -534.8839933694719
+      "selected": false,
+      "id": "f85bf425-6d84-4dce-9710-aea4fbfa88cb",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "_morphing": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
         },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 506.612996293725,
+        "y": -534.8839933694719
+      },
+      "width": 72,
+      "height": 72,
+      "selected": true,
+      "measured": {
         "width": 72,
-        "height": 72,
-        "selected": true,
-        "measured": {
-          "width": 72,
-          "height": 72
-        },
-        "id": "61bb979b-e49a-4f00-bc20-a68d797d6bed",
-        "type": "action",
-        "data": {
-          "description": "Manage products, plans, customers, subscriptions, transactions and coupons via Paddle billing.",
-          "showRunningStatus": true,
-          "_morphing": false,
-          "name": "paddle",
-          "label": "Paddle",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
-          },
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": null
-            },
-            "error": {
-              "label": "Error",
-              "isConnectable": null
-            }
-          },
-          "parameters": {
-            "operation": "listTransactions",
-            "sandbox": true
-          },
-          "defaultOutput": null
-        },
-        "inputs": null,
-        "outputs": null
+        "height": 72
       },
-      {
-        "position": {
-          "x": 659.849675910495,
-          "y": -518.4787975626416
+      "id": "61bb979b-e49a-4f00-bc20-a68d797d6bed",
+      "type": "action",
+      "data": {
+        "description": "Manage products, plans, customers, subscriptions, transactions and coupons via Paddle billing.",
+        "showRunningStatus": true,
+        "_morphing": false,
+        "name": "paddle",
+        "label": "Paddle",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
         },
-        "dragHandle": ".drag-handle__custom",
-        "measured": {
-          "width": 352,
-          "height": 86
-        },
-        "id": "f66ec8d8-a4aa-4589-8463-79c9d9d7b56d",
-        "type": "display",
-        "data": {
-          "description": "Logs the input data to the console.",
-          "showRunningStatus": false,
-          "_morphing": false,
-          "name": "log",
-          "label": "Log",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
           },
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": false
-            }
-          },
-          "parameters": {},
-          "defaultOutput": null
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
         },
-        "inputs": null,
-        "outputs": null
-      }
-    ],
-    "connections": [
-      {
-        "type": "directed",
-        "id": "xy-edge__yn35ftnta8zrdgdni0bt2gc2success-zi5pxhsep7tgi783lptmex3ainput",
-        "data": {
-          "isAnimated": false
+        "parameters": {
+          "operation": "listTransactions",
+          "sandbox": true
         },
-        "source": "f85bf425-6d84-4dce-9710-aea4fbfa88cb",
-        "target": "61bb979b-e49a-4f00-bc20-a68d797d6bed",
-        "sourceHandle": "success",
-        "targetHandle": "input"
+        "defaultOutput": null
       },
-      {
-        "type": "directed",
-        "id": "xy-edge__zi5pxhsep7tgi783lptmex3asuccess-ul5049vkqkn1qt2l6805w2nyinput",
-        "data": {
-          "isAnimated": false
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 659.849675910495,
+        "y": -518.4787975626416
+      },
+      "dragHandle": ".drag-handle__custom",
+      "measured": {
+        "width": 352,
+        "height": 86
+      },
+      "id": "f66ec8d8-a4aa-4589-8463-79c9d9d7b56d",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "_morphing": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
         },
-        "source": "61bb979b-e49a-4f00-bc20-a68d797d6bed",
-        "target": "f66ec8d8-a4aa-4589-8463-79c9d9d7b56d",
-        "sourceHandle": "success",
-        "targetHandle": "input"
-      }
-    ],
-    "tracingEnabled": true,
-    "secretNames": []
-  }
-]
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__yn35ftnta8zrdgdni0bt2gc2success-zi5pxhsep7tgi783lptmex3ainput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "f85bf425-6d84-4dce-9710-aea4fbfa88cb",
+      "target": "61bb979b-e49a-4f00-bc20-a68d797d6bed",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__zi5pxhsep7tgi783lptmex3asuccess-ul5049vkqkn1qt2l6805w2nyinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "61bb979b-e49a-4f00-bc20-a68d797d6bed",
+      "target": "f66ec8d8-a4aa-4589-8463-79c9d9d7b56d",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true,
+  "secretNames": []
+}

@@ -1,153 +1,151 @@
-[
-  {
-    "name": "electricity-maps",
-    "variables": {},
-    "nodes": [
-      {
-        "position": {
-          "x": 8,
-          "y": 132.5
-        },
+{
+  "name": "electricity-maps",
+  "variables": {},
+  "nodes": [
+    {
+      "position": {
+        "x": 8,
+        "y": 132.5
+      },
+      "width": 64,
+      "height": 64,
+      "selected": false,
+      "measured": {
         "width": 64,
-        "height": 64,
-        "selected": false,
-        "measured": {
-          "width": 64,
-          "height": 64
-        },
-        "id": "8a0e0452-7239-4f95-8945-0614ad0843d1",
-        "type": "trigger",
-        "data": {
-          "description": "Triggers the workflow manually.",
-          "showRunningStatus": false,
-          "name": "manual-trigger",
-          "label": "Manual Trigger",
-          "inputs": {},
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": null
-            },
-            "error": {
-              "label": "Error",
-              "isConnectable": null
-            }
-          },
-          "parameters": {},
-          "defaultOutput": null
-        },
-        "inputs": null,
-        "outputs": null
+        "height": 64
       },
-      {
-        "position": {
-          "x": 167.66667556762695,
-          "y": 119.17058181762695
+      "id": "8a0e0452-7239-4f95-8945-0614ad0843d1",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
         },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 167.66667556762695,
+        "y": 119.17058181762695
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
         "width": 72,
-        "height": 72,
-        "measured": {
-          "width": 72,
-          "height": 72
-        },
-        "selected": true,
-        "id": "v2arpbq7ma9w8f6bplmxi9ql",
-        "type": "action",
-        "data": {
-          "description": "Get carbon intensity, power breakdown, electricity mix/flows, loads, prices, and zones from Electricity Maps API v4.",
-          "showRunningStatus": true,
-          "_morphing": false,
-          "name": "electricity-maps",
-          "label": "Electricity Maps",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
-          },
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": null
-            },
-            "error": {
-              "label": "Error",
-              "isConnectable": null
-            }
-          },
-          "parameters": {
-            "signal": "home-assistant",
-            "temporality": "latest",
-            "temporalGranularity": "5_minutes",
-            "emissionFactorType": "lifecycle",
-            "dataCenterProvider": "aws",
-            "dataCenterRegion": "eu-west-3"
-          },
-          "defaultOutput": null
-        },
-        "inputs": null,
-        "outputs": null
+        "height": 72
       },
-      {
-        "position": {
-          "x": 547,
-          "y": 173.5
+      "selected": true,
+      "id": "v2arpbq7ma9w8f6bplmxi9ql",
+      "type": "action",
+      "data": {
+        "description": "Get carbon intensity, power breakdown, electricity mix/flows, loads, prices, and zones from Electricity Maps API v4.",
+        "showRunningStatus": true,
+        "_morphing": false,
+        "name": "electricity-maps",
+        "label": "Electricity Maps",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
         },
-        "dragHandle": ".drag-handle__custom",
-        "selected": false,
-        "measured": {
-          "width": 352,
-          "height": 88
-        },
-        "id": "2de03c54-7e99-4ba0-9a40-ff0f9cb7666e",
-        "type": "display",
-        "data": {
-          "description": "Logs the input data to the console.",
-          "showRunningStatus": false,
-          "name": "log",
-          "label": "Log",
-          "inputs": {
-            "input": {
-              "label": "Input"
-            }
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
           },
-          "outputs": {
-            "success": {
-              "label": "Success",
-              "isConnectable": false
-            }
-          },
-          "parameters": {},
-          "defaultOutput": null
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
         },
-        "inputs": null,
-        "outputs": null
-      }
-    ],
-    "connections": [
-      {
-        "type": "directed",
-        "id": "xy-edge__8a0e0452-7239-4f95-8945-0614ad0843d1success-v2arpbq7ma9w8f6bplmxi9qlinput",
-        "data": {
-          "isAnimated": false
+        "parameters": {
+          "signal": "home-assistant",
+          "temporality": "latest",
+          "temporalGranularity": "5_minutes",
+          "emissionFactorType": "lifecycle",
+          "dataCenterProvider": "aws",
+          "dataCenterRegion": "eu-west-3"
         },
-        "source": "8a0e0452-7239-4f95-8945-0614ad0843d1",
-        "target": "v2arpbq7ma9w8f6bplmxi9ql",
-        "sourceHandle": "success",
-        "targetHandle": "input"
+        "defaultOutput": null
       },
-      {
-        "type": "directed",
-        "id": "xy-edge__v2arpbq7ma9w8f6bplmxi9qlsuccess-2de03c54-7e99-4ba0-9a40-ff0f9cb7666einput",
-        "data": {
-          "isAnimated": false
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 547,
+        "y": 173.5
+      },
+      "dragHandle": ".drag-handle__custom",
+      "selected": false,
+      "measured": {
+        "width": 352,
+        "height": 88
+      },
+      "id": "2de03c54-7e99-4ba0-9a40-ff0f9cb7666e",
+      "type": "display",
+      "data": {
+        "description": "Logs the input data to the console.",
+        "showRunningStatus": false,
+        "name": "log",
+        "label": "Log",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
         },
-        "source": "v2arpbq7ma9w8f6bplmxi9ql",
-        "target": "2de03c54-7e99-4ba0-9a40-ff0f9cb7666e",
-        "sourceHandle": "success",
-        "targetHandle": "input"
-      }
-    ],
-    "tracingEnabled": true,
-    "secretNames": []
-  }
-]
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": false
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "type": "directed",
+      "id": "xy-edge__8a0e0452-7239-4f95-8945-0614ad0843d1success-v2arpbq7ma9w8f6bplmxi9qlinput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "8a0e0452-7239-4f95-8945-0614ad0843d1",
+      "target": "v2arpbq7ma9w8f6bplmxi9ql",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    },
+    {
+      "type": "directed",
+      "id": "xy-edge__v2arpbq7ma9w8f6bplmxi9qlsuccess-2de03c54-7e99-4ba0-9a40-ff0f9cb7666einput",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "v2arpbq7ma9w8f6bplmxi9ql",
+      "target": "2de03c54-7e99-4ba0-9a40-ff0f9cb7666e",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true,
+  "secretNames": []
+}
