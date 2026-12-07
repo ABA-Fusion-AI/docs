@@ -1,0 +1,97 @@
+{
+  "name": "OpenTable Reviews Search",
+  "variables": {},
+  "secretNames": [],
+  "nodes": [
+    {
+      "position": {
+        "x": 540.2741775525213,
+        "y": 551.9285789914438
+      },
+      "width": 72,
+      "height": 72,
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": false,
+      "id": "ztoa5tczv6tcw7vod51fcj8p",
+      "type": "trigger",
+      "data": {
+        "description": "Triggers the workflow manually.",
+        "showRunningStatus": false,
+        "_morphing": false,
+        "name": "manual-trigger",
+        "label": "Manual Trigger",
+        "inputs": {},
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    },
+    {
+      "position": {
+        "x": 739.4485320114385,
+        "y": 543.7721486310226
+      },
+      "measured": {
+        "width": 72,
+        "height": 72
+      },
+      "selected": true,
+      "id": "vhvecsv4svjspcdud18t1e8o",
+      "type": "action",
+      "data": {
+        "_morphing": false,
+        "description": "Search OpenTable restaurant reviews, ratings, or information by scraping results. Supports three modes: reviews (default), ratings, and infos.",
+        "showRunningStatus": true,
+        "name": "opentable-reviews-search",
+        "label": "OpenTable Reviews Search",
+        "inputs": {
+          "input": {
+            "label": "Input"
+          }
+        },
+        "outputs": {
+          "success": {
+            "label": "Success",
+            "isConnectable": null
+          },
+          "error": {
+            "label": "Error",
+            "isConnectable": null
+          }
+        },
+        "parameters": {},
+        "defaultOutput": null
+      },
+      "inputs": null,
+      "outputs": null
+    }
+  ],
+  "connections": [
+    {
+      "id": "xy-edge__ztoa5tczv6tcw7vod51fcj8psuccess-vhvecsv4svjspcdud18t1e8oinput",
+      "type": "directed",
+      "data": {
+        "isAnimated": false
+      },
+      "source": "ztoa5tczv6tcw7vod51fcj8p",
+      "target": "vhvecsv4svjspcdud18t1e8o",
+      "sourceHandle": "success",
+      "targetHandle": "input"
+    }
+  ],
+  "tracingEnabled": true
+}
