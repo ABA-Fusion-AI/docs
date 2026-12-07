@@ -1,60 +1,37 @@
 ---
 node_id: "rymo-cache"
 title: "Rymo Cache"
-description: "Manage query and data caching in Redis — store, retrieve, invalidate table queries, clear by pattern, and inspect cache performance."
-category: "data"
-subcategory: "cache"
+description: "Manage Redis query caching with get/set/delete, table or pattern invalidation, prefix-scoped clearAll, and cache statistics."
+category: "database-and-storage"
+subcategory: "redis"
 version: "1.0.0"
 language: "en"
-last_updated: "2026-09-03"
+last_updated: "2026-12-07"
 author: "Fusion Team"
 tags:
   - rymo
-  - cache
   - redis
-  - database
-  - query-cache
-  - performance
+  - cache
+  - invalidation
 related_nodes:
   - rymo-query
   - rymo-create
-  - rymo-delete
-  - redis-action
----
-
-<!-- SECTION: header -->
-# Rymo Cache
-
-> **Category:** Data & Storage&nbsp;&nbsp;|&nbsp;&nbsp;**Subcategory:** Cache & Memory&nbsp;&nbsp;|&nbsp;&nbsp;**Type:** Action Node
-
-Manage high-performance query caching and key-value storage in Redis. Invalidate database table caches, purge key patterns, set temporary results with TTL, and monitor cache memory.
-
-<!-- /SECTION: header -->
-
+  - rymo-update
+  - log
 ---
 
 <!-- SECTION: overview -->
-## Overview
+# Rymo Cache
 
-The **Rymo Cache** node provides direct, automated cache management for database workflows backed by Redis. When used alongside database query nodes like **Rymo Query**, it drastically reduces database load by caching repeated queries and invalidating cached datasets when tables are updated or records change.
+> **Category:** Database & Storage&nbsp;&nbsp;|&nbsp;&nbsp;**Type:** Action Node
 
-It also functions as a standalone Redis key-value cache supporting time-to-live (TTL) expiration, wildcard pattern purging, and real-time keyspace statistics.
-
-### Key Features
-
-- **Table Invalidation (`invalidateTable`):** Invalidate all cached queries belonging to a specific database table (e.g. purging `rymo:users:*` when user records are updated).
-- **Pattern Invalidation (`invalidatePattern`):** Delete keys matching flexible glob-style wildcards (e.g. `user_*`, `session:*`).
-- **Full Cache Purge (`clearAll`):** Safely wipe all cached keys sharing the designated namespace prefix without flushing unrelated database keys.
-- **Cache Statistics (`getStats`):** Inspect total key count and human-readable memory usage in real time.
-- **Direct Key-Value Operations (`set`, `get`, `delete`):** Store arbitrary strings or serialized JSON payloads with custom expiration (TTL).
-- **Key Namespacing (`keyPrefix`):** Automatically isolates application keys under a configurable prefix (`rymo` by default) to avoid key collisions.
+Manage **Redis** keys and **Rymo Query** caches (`redis://` or TLS `rediss://` such as Upstash) — store and retrieve typed JSON values (`set` / `get`), delete keys (`delete`), invalidate cached queries by table (`invalidateTable`) or wildcard pattern (`invalidatePattern`), clear all prefix keys (`clearAll`), and inspect cache stats (`getStats`).
 
 ### Use Cases
 
-- **Post-Mutation Cache Invalidation:** Automatically clear cached `users` or `orders` queries immediately after an `INSERT`, `UPDATE`, or `DELETE` step in your workflow.
-- **API Response Caching:** Store expensive third-party API payloads with a 5-minute TTL to reduce rate-limit consumption and speed up workflow execution.
-- **Session & Token Management:** Store temporary verification tokens, OTPs, or authentication tokens that automatically expire after a few minutes.
-- **Cache Observability:** Regularly query cache statistics (`getStats`) and forward memory usage metrics to Slack or monitoring systems.
+- **Key-Value Caching (`set` / `get` / `delete`):** Cache API responses or computed JSON objects with a configurable `ttl` (1–86400s); `get` automatically parses JSON values back into objects/arrays/numbers
+- **Table Cache Invalidation:** Clear all cached **Rymo Query** entries for a specific table (`invalidateTable`)
+- **Full Prefix Reset:** Wipe all keys under `keyPrefix` (default `rymo:*`) using `clearAll`
 
 <!-- /SECTION: overview -->
 
@@ -63,251 +40,119 @@ It also functions as a standalone Redis key-value cache supporting time-to-live 
 <!-- SECTION: configuration -->
 ## Configuration
 
-### Basic Parameters
+> **Connection:** Requires a Redis URL (`redisUrl`), supporting both standard (`redis://host:6379`) and TLS (`rediss://default:token@host:6379`) connections.
+
+### Operations
+
+| Operation | Description | Key Required Fields |
+|-----------|-------------|---------------------|
+| `set` | Store a string or JSON value with TTL | `cacheKey`, `value`, `ttl` |
+| `get` | Retrieve a cached value (auto-parses JSON strings) | `cacheKey` |
+| `delete` | Delete a specific cache key | `cacheKey` |
+| `invalidateTable` | Invalidate all cached query keys for `tableName` | `tableName` |
+| `invalidatePattern` | Invalidate keys matching a Redis glob `pattern` | `pattern` |
+| `clearAll` | Delete all keys matching `<keyPrefix>:*` | `keyPrefix` |
+| `getStats` | Return Redis cache key counts and memory stats | `keyPrefix` |
+
+### Parameters
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `redisUrl` | `string` | ? Yes | — | Redis connection URL. Supports standard `redis://` and encrypted `rediss://` protocols. |
-| `operation` | `enum` | ? Yes | `invalidateTable` | The cache operation to execute (see [Operations](#operations)). |
-| `keyPrefix` | `string` | ? No | `rymo` | Namespace prefix prepended to keys. Helps isolate cached datasets. |
-
-### Operations & Conditional Parameters
-
-Depending on the selected `operation`, additional conditional fields become available:
-
-| Operation | Description | Required Parameters | Optional Parameters |
-|-----------|-------------|---------------------|---------------------|
-| `invalidateTable` | Invalidate all cached queries for a database table | `tableName` | `keyPrefix` |
-| `invalidatePattern` | Delete keys matching a glob wildcard pattern | `pattern` | `keyPrefix` |
-| `clearAll` | Delete all keys matching the namespace prefix | — | `keyPrefix` |
-| `getStats` | Retrieve key count and memory statistics | — | `keyPrefix` |
-| `set` | Store a key-value pair with an expiration time | `cacheKey`, `value` | `ttl`, `keyPrefix` |
-| `get` | Retrieve the value of a specific key | `cacheKey` | `keyPrefix` |
-| `delete` | Remove a specific key from the cache | `cacheKey` | `keyPrefix` |
-
-### Parameter Details
-
-#### `redisUrl`
-The Redis connection string.
-- **Local instance:** `redis://localhost:6379` or `redis://127.0.0.1:6379`
-- **Authenticated instance:** `redis://:yourpassword@127.0.0.1:6379`
-- **Cloud / Managed Redis (Upstash, Redis Cloud, Aiven):** `rediss://default:password@endpoint:6379`
-
-#### `tableName`
-*(Available for `invalidateTable`)*  
-The database table name whose query cache should be cleared. The node purges all keys matching `${keyPrefix}:${tableName}:*`.
-
-#### `pattern`
-*(Available for `invalidatePattern`)*  
-A glob pattern to match keys against. If the pattern contains a colon `:`, it is evaluated as-is; otherwise, `${keyPrefix}:` is automatically prepended.
-- Example: `user_*` resolves to `rymo:user_*`
-- Example: `custom:namespace:*` resolves to `custom:namespace:*`
-
-#### `cacheKey`
-*(Available for `set`, `get`, and `delete`)*  
-The identifier for the cached entry. If the key contains a colon `:`, it is preserved as-is; otherwise, it is prefixed with `${keyPrefix}:`.
-
-#### `value`
-*(Available for `set`)*  
-The string or serialized JSON data to store. Upstream objects can be passed dynamically using expressions such as `{{JSON.stringify(input.data)}}`.
-
-#### `ttl`
-*(Available for `set`)*  
-Time-To-Live in seconds. Minimum is `1`, maximum is `86400` (24 hours). Default is `300` (5 minutes). Once the TTL elapses, Redis expires and removes the key automatically.
+| `redisUrl` | `string` | ✅ Yes | — | Redis connection URL (`redis://...` or `rediss://...`). |
+| `operation` | `enum` | ✅ Yes | `invalidateTable` | Cache operation to perform. |
+| `tableName` | `string` | When `operation = invalidateTable` | `""` | Table name whose cached queries should be invalidated. |
+| `pattern` | `string` | When `operation = invalidatePattern` | `""` | Redis pattern to match (e.g., `orders:*`). |
+| `cacheKey` | `string` | For `set`, `get`, `delete` | `""` | Key name (stored as `<keyPrefix>:<cacheKey>`). |
+| `value` | `string` | When `operation = set` | `""` | Value to cache (plain text or JSON string such as `{"ok":true}`). |
+| `ttl` | `number` | When `operation = set` | `300` | Time-to-live in seconds (`1` to `86400`). |
+| `keyPrefix` | `string` | ❌ No | `rymo` | Namespace prefix for all cache keys. |
 
 <!-- /SECTION: configuration -->
 
 ---
 
-<!-- SECTION: inputs-outputs -->
+<!-- SECTION: inputs_outputs -->
 ## Inputs & Outputs
 
-### Inputs
+### Example Configuration (`set` & `get`)
 
-| Input | Type | Description |
-|-------|------|-------------|
-| `input` | `any` | Incoming workflow data from previous nodes, accessible via expressions in `cacheKey`, `value`, `tableName`, etc. |
-
-### Outputs
-
-| Output | Type | Description |
-|--------|------|-------------|
-| `success` | `object` | Emitted when the cache operation succeeds, containing operation-specific details. |
-| `error` | `Error` | Emitted if connection fails or invalid parameters are provided. |
-
-### Output Schemas by Operation
-
-#### 1. `set`
-Emitted after writing a key to Redis:
 ```json
 {
-  "success": true,
+  "redisUrl": "[[secrets.REDIS_URL]]",
   "operation": "set",
-  "key": "rymo:user_101",
-  "ttl": 300
+  "cacheKey": "user_summary_1",
+  "value": "{\"ok\":true,\"count\":7}",
+  "ttl": 300,
+  "keyPrefix": "rymo"
 }
 ```
 
-#### 2. `get`
-Emitted when retrieving a key. If the key does not exist, `found` is `false` and `value` is `null`:
+### Example Output (`get`)
+
 ```json
 {
   "success": true,
   "operation": "get",
-  "key": "rymo:user_101",
-  "value": "{\"id\": 101, \"name\": \"Abdel\", \"role\": \"admin\"}",
+  "key": "rymo:user_summary_1",
+  "value": {
+    "ok": true,
+    "count": 7
+  },
   "found": true
 }
 ```
 
-#### 3. `getStats`
-Returns active key metrics for the current prefix:
-```json
-{
-  "success": true,
-  "operation": "getStats",
-  "stats": {
-    "totalKeys": 12,
-    "memoryUsed": "1.42M"
-  }
-}
-```
-
-#### 4. `invalidateTable`
-Returns the count of query cache entries removed for the given table:
-```json
-{
-  "success": true,
-  "operation": "invalidateTable",
-  "table": "users",
-  "keysInvalidated": 3
-}
-```
-
-#### 5. `invalidatePattern`
-Returns the count of keys deleted matching the glob pattern:
-```json
-{
-  "success": true,
-  "operation": "invalidatePattern",
-  "pattern": "rymo:user_*",
-  "keysInvalidated": 5
-}
-```
-
-#### 6. `delete`
-Confirms deletion of a single key:
-```json
-{
-  "success": true,
-  "operation": "delete",
-  "key": "rymo:user_101"
-}
-```
-
-#### 7. `clearAll`
-Confirms removal of all keys matching the namespace prefix:
-```json
-{
-  "success": true,
-  "operation": "clearAll",
-  "keysCleared": 18
-}
-```
-
-<!-- /SECTION: inputs-outputs -->
+<!-- /SECTION: inputs_outputs -->
 
 ---
 
-<!-- SECTION: workflow-example -->
+<!-- SECTION: workflow_integration -->
 ## Workflow Integration
 
 ### Example Workflow
 
 ```fusion-workflow
 src: example.workflow.json
-title: Manage Rymo Query Cache Operations
+title: Manage Redis query cache with Rymo Cache
 ```
 
-### Typical Workflow Patterns
+1. **Manual Trigger** starts the workflow.
+2. **Rymo Cache** connects to Redis and runs the selected cache operation (`set`, `get`, `invalidateTable`, `clearAll`, etc.).
+3. **Log** outputs `{ success, operation, key, value, found }` (or invalidation count/stats).
 
-#### Pattern A: Cache-Aside Database Read
-1. Check **Rymo Cache** with operation `get` and `cacheKey: "products:featured"`.
-2. Use a **Condition (If)** node:
-   - If `input.found === true`, proceed with cached data.
-   - If `input.found === false`, query PostgreSQL via **Rymo Query**, format results, and call **Rymo Cache** (`set`) with a 600s TTL.
-
-#### Pattern B: Invalidate Table on Database Update
-1. A webhook triggers an update on table `orders` via **Rymo Update**.
-2. On `success`, wire the flow to **Rymo Cache**:
-   - `operation`: `invalidateTable`
-   - `tableName`: `orders`
-3. Subsequent read queries automatically fetch fresh data from the database.
-
-<!-- /SECTION: workflow-example -->
+<!-- /SECTION: workflow_integration -->
 
 ---
 
 <!-- SECTION: troubleshooting -->
 ## Troubleshooting
 
-### Common Issues
-
-#### `Cache operation failed: Failed to connect to Redis`
-- **Cause:** The Redis instance is unreachable, wrong host/port, firewall blockage, or incorrect password.
-- **Solution:** Verify the `redisUrl` connection string. For cloud providers (such as Upstash or Redis Cloud), ensure you use `rediss://` (with two 's' characters for TLS encryption) and verify that your IP is allowed.
-
-#### `Table name is required for invalidateTable operation`
-- **Cause:** The `tableName` field was left empty when running `invalidateTable`.
-- **Solution:** Provide the database table name (e.g. `users`, `orders`, `products`).
-
-#### `invalidateTable returns keysInvalidated: 0`
-- **Cause:** The cached keys do not follow the `${keyPrefix}:${tableName}:*` naming convention, or no keys are currently cached for this table.
-- **Solution:** Ensure your query caching writes keys under `${keyPrefix}:${tableName}:<hash>`. If setting keys manually, use `rymo:tableName:keyName`.
-
-#### `Cache key is required for set operation`
-- **Cause:** `cacheKey` parameter is missing or empty.
-- **Solution:** Provide a non-empty string for `cacheKey`.
-
-### Error Reference
-
-| Error Message | Cause | Resolution |
-|---------------|-------|------------|
-| `Redis Client Error: WRONGPASS` | Authentication failure | Check the password in your `redisUrl` |
-| `Cache key is required for ...` | Missing required `cacheKey` | Supply a valid key name |
-| `Pattern is required for invalidatePattern operation` | Missing `pattern` parameter | Provide a wildcard string (e.g. `user_*`) |
-| `Unsupported operation: ...` | Unknown operation string passed | Select one of the 7 supported operations |
+| Issue | Cause | Solution |
+|-------|-------|----------|
+| Connection timeout / TLS error on Upstash | Used `redis://` instead of `rediss://` | Use `rediss://` for TLS-enabled cloud Redis (Upstash, Redis Cloud). |
+| `found: false` right after `set` | Different `keyPrefix` used on `set` vs `get`, or TTL expired | Ensure `keyPrefix` (default `rymo`) matches across `set`, `get`, and `clearAll`. |
 
 <!-- /SECTION: troubleshooting -->
 
 ---
 
 <!-- SECTION: related -->
-## Related Nodes
+## Related
 
-- [Rymo Query](/docs/rymo-query) – Execute safe queries against PostgreSQL with automatic query caching
-- [Redis Action](/docs/redis-action) – Generic Redis operations and Pub/Sub messaging
+- [Rymo Query](/docs/rymo-query) – Enable `enableCache` to automatically cache SQL query results
+- [Rymo Create](/docs/rymo-create) – Invalidate table cache automatically on insert
+- [Rymo Update](/docs/rymo-update) – Invalidate table cache automatically on update
+- [Log](/docs/log) – Inspect cache operation output
 
 <!-- /SECTION: related -->
 
 ---
 
 <!-- SECTION: changelog -->
-**---**
-
-<!-- SECTION: examples -->
-## Example Workflow
-
-```fusion-workflow
-src: example.workflow.json
-title: Use Rymo Cache in a workflow
-```
-<!-- /SECTION: examples -->
-
 ## Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.0 | 2026-09-03 | Initial release with table invalidation, pattern invalidation, key-value storage, and cache statistics |
+| `1.0.0` | 2026-12-07 | Initial documentation for Rymo Cache |
 
 <!-- /SECTION: changelog -->
