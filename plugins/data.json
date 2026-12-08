@@ -2650,7 +2650,7 @@
         "if-else",
         "once",
         "delay",
-          "wait-until",
+        "wait-until",
         "cron",
         "set-variable"
       ]
@@ -7582,7 +7582,12 @@
     "icon": "icons/invoice-ninja.svg",
     "integrations": {
       "automation": [
-        "invoice-ninja"
+        "invoice-ninja-clients",
+        "invoice-ninja-invoices",
+        "invoice-ninja-payments",
+        "invoice-ninja-expenses",
+        "invoice-ninja-quotes",
+        "invoice-ninja-tasks"
       ]
     }
   },
@@ -7882,7 +7887,10 @@
     "icon": "icons/kobotoolbox.svg",
     "integrations": {
       "automation": [
-        "kobotoolbox"
+        "kobotoolbox-form",
+        "kobotoolbox-submission",
+        "kobotoolbox-file",
+        "kobotoolbox-hook"
       ]
     }
   },
@@ -8215,10 +8223,9 @@
         "tailscale-routes",
         "tailscale-keys",
         "tailscale-dns",
-          "tailscale-users",
-          "tailscale-user-invites"
+        "tailscale-users",
+        "tailscale-user-invites"
       ]
     }
   }
-
 ]
