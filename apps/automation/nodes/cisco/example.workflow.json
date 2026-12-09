@@ -1,0 +1,149 @@
+﻿
+  {
+    "name": "test cisco",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 100,
+          "y": 100
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "measured": {
+          "width": 64,
+          "height": 64
+        },
+        "id": "de0f64b3-4ba1-4cb0-9c06-23045ecd496a",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 300,
+          "y": 100
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "measured": {
+          "width": 64,
+          "height": 64
+        },
+        "id": "1d03ee6a-884b-4f47-a72a-943bc0aa6511",
+        "type": "action",
+        "data": {
+          "description": "Interact with Cisco Catalyst Center to retrieve network device inventory and device details.",
+          "showRunningStatus": true,
+          "name": "cisco",
+          "label": "Cisco listDevices",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "baseUrl": "https://sandboxdnac.cisco.com",
+            "username": "",
+            "password": "",
+            "operation": "listDevices"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 500,
+          "y": 100
+        },
+        "selected": false,
+        "dragHandle": ".drag-handle__custom",
+        "measured": {
+          "width": 352,
+          "height": 87
+        },
+        "id": "bebe11ec-b8d6-4971-b02d-eb6f390e0e5b",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__de0f64b3-4ba1-4cb0-9c06-23045ecd496asuccess-1d03ee6a-884b-4f47-a72a-943bc0aa6511input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "de0f64b3-4ba1-4cb0-9c06-23045ecd496a",
+        "target": "1d03ee6a-884b-4f47-a72a-943bc0aa6511",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__1d03ee6a-884b-4f47-a72a-943bc0aa6511success-bebe11ec-b8d6-4971-b02d-eb6f390e0e5binput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "1d03ee6a-884b-4f47-a72a-943bc0aa6511",
+        "target": "bebe11ec-b8d6-4971-b02d-eb6f390e0e5b",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true
+  }
