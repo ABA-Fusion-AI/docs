@@ -1,0 +1,165 @@
+
+  {
+    "name": "test-nvidia-bionemo-filter-molecules",
+    "variables": {},
+    "secretNames": [
+      "meryem"
+    ],
+    "nodes": [
+      {
+        "position": {
+          "x": 100,
+          "y": 100
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "measured": {
+          "width": 64,
+          "height": 64
+        },
+        "id": "f3c14f1e-5f83-4c99-9ff7-6aaa326cfe63",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 300,
+          "y": 100
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "measured": {
+          "width": 64,
+          "height": 64
+        },
+        "id": "a9fa86f6-689a-45d7-878b-bb43efddaeb3",
+        "type": "action",
+        "data": {
+          "description": "Filter generated molecules locally with RDKit descriptors, property ranges, Lipinski, PAINS and a BBB+ property heuristic.",
+          "showRunningStatus": true,
+          "_morphing": false,
+          "name": "nvidia-bionemo-filter-molecules",
+          "label": "BioNeMo: Filter Molecules",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "mode": "standard",
+            "lipinski_rule": true,
+            "pains_filter": true,
+            "smiles_list": [
+              "CC(=O)Oc1ccccc1C(=O)O",
+              "CC(C)Cc1ccc(cc1)C(C)C(=O)O",
+              "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",
+              "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+            ],
+            "ligand_names": [
+              "aspirin",
+              "ibuprofen",
+              "caffeine",
+              "triacontane"
+            ]
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 500,
+          "y": 100
+        },
+        "selected": false,
+        "dragHandle": ".drag-handle__custom",
+        "measured": {
+          "width": 352,
+          "height": 87
+        },
+        "id": "c5a0172f-db3b-4986-b41a-7433c003a186",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__f3c14f1e-5f83-4c99-9ff7-6aaa326cfe63success-a9fa86f6-689a-45d7-878b-bb43efddaeb3input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "f3c14f1e-5f83-4c99-9ff7-6aaa326cfe63",
+        "target": "a9fa86f6-689a-45d7-878b-bb43efddaeb3",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__a9fa86f6-689a-45d7-878b-bb43efddaeb3success-c5a0172f-db3b-4986-b41a-7433c003a186input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "a9fa86f6-689a-45d7-878b-bb43efddaeb3",
+        "target": "c5a0172f-db3b-4986-b41a-7433c003a186",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true
+  }
