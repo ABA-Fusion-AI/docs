@@ -1,0 +1,164 @@
+
+  {
+    "name": "test-nvidia-bionemo-openfold2-predict",
+    "variables": {},
+    "secretNames": [
+      "meryem"
+    ],
+    "nodes": [
+      {
+        "position": {
+          "x": 100,
+          "y": 100
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "measured": {
+          "width": 64,
+          "height": 64
+        },
+        "id": "b27e5e7b-823e-49b3-9151-503f3e566bfe",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 300,
+          "y": 100
+        },
+        "width": 64,
+        "height": 64,
+        "selected": true,
+        "measured": {
+          "width": 64,
+          "height": 64
+        },
+        "id": "fe0b36a7-9a48-42c4-96c4-05e4b7badbad",
+        "type": "action",
+        "data": {
+          "description": "Fast, accurate protein structure prediction using OpenFold2. Supports MSA and template inputs.",
+          "showRunningStatus": true,
+          "name": "nvidia-bionemo-openfold2-predict",
+          "label": "BioNeMo: OpenFold2 Predict",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "baseUrl": "https://health.api.nvidia.com/v1",
+            "apiKey": "",
+            "pollSeconds": 1,
+            "timeout": 600,
+            "selected_models": [
+              1
+            ],
+            "relax_prediction": false,
+            "sequence": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG",
+            "alignments": {
+              "uniref90": {
+                "a3m": {
+                  "alignment": ">query\nMQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG\n",
+                  "format": "a3m"
+                }
+              }
+            }
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 500,
+          "y": 100
+        },
+        "selected": false,
+        "dragHandle": ".drag-handle__custom",
+        "measured": {
+          "width": 352,
+          "height": 87
+        },
+        "id": "ad664b03-a88c-439e-a63e-b3746cbd70f7",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__b27e5e7b-823e-49b3-9151-503f3e566bfesuccess-fe0b36a7-9a48-42c4-96c4-05e4b7badbadinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "b27e5e7b-823e-49b3-9151-503f3e566bfe",
+        "target": "fe0b36a7-9a48-42c4-96c4-05e4b7badbad",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__fe0b36a7-9a48-42c4-96c4-05e4b7badbadsuccess-ad664b03-a88c-439e-a63e-b3746cbd70f7input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "fe0b36a7-9a48-42c4-96c4-05e4b7badbad",
+        "target": "ad664b03-a88c-439e-a63e-b3746cbd70f7",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true
+  }
