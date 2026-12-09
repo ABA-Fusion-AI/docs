@@ -1,0 +1,145 @@
+  {
+    "name": "test censys",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 749,
+          "y": 180
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": true,
+        "id": "w82fix6dmoihzz8fmpjftor8",
+        "type": "action",
+        "data": {
+          "description": "IP intelligence lookup using the Censys Platform API and a Personal Access Token.",
+          "showRunningStatus": true,
+          "name": "censys",
+          "label": "Censys IP Lookup",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "personalAccessToken": "",
+            "ip": "8.8.8.8"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 580,
+          "y": 206.5
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "id": "vh7nfm8v2ebpatv14quh8m8d",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 964,
+          "y": 186.5
+        },
+        "dragHandle": ".drag-handle__custom",
+        "measured": {
+          "width": 352,
+          "height": 87
+        },
+        "selected": false,
+        "id": "gp9gy6elvlr1wlhpo433lhx0",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__vh7nfm8v2ebpatv14quh8m8dsuccess-w82fix6dmoihzz8fmpjftor8input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "vh7nfm8v2ebpatv14quh8m8d",
+        "target": "w82fix6dmoihzz8fmpjftor8",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__w82fix6dmoihzz8fmpjftor8success-gp9gy6elvlr1wlhpo433lhx0input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "w82fix6dmoihzz8fmpjftor8",
+        "target": "gp9gy6elvlr1wlhpo433lhx0",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true
+  }
