@@ -1,0 +1,158 @@
+
+  {
+    "name": "test-Clamp",
+    "variables": {},
+    "nodes": [
+      {
+        "position": {
+          "x": 0,
+          "y": 18
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "draggable": true,
+        "measured": {
+          "width": 64,
+          "height": 64
+        },
+        "id": "6d684a64-312f-4eba-8b61-48def095d98c",
+        "type": "trigger",
+        "data": {
+          "_morphing": false,
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 568,
+          "y": 0
+        },
+        "dragHandle": ".drag-handle__custom",
+        "selected": false,
+        "draggable": true,
+        "measured": {
+          "width": 352,
+          "height": 91
+        },
+        "id": "f1a8794f-d234-4ead-957b-3f1fd3718f5c",
+        "type": "display",
+        "data": {
+          "_morphing": false,
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 257.7822316202384,
+          "y": 29.656139866997634
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": true,
+        "id": "h8y057y82x8bwo1dhhcl7ox8",
+        "type": "action",
+        "data": {
+          "_morphing": false,
+          "description": "Clamp value to range (min/max).",
+          "showRunningStatus": false,
+          "metadata": {
+            "data": "text"
+          },
+          "name": "clamp",
+          "label": "Clamp",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "min": 0,
+            "max": 10,
+            "data": "abc"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__6d684a64-312f-4eba-8b61-48def095d98csuccess-h8y057y82x8bwo1dhhcl7ox8input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "6d684a64-312f-4eba-8b61-48def095d98c",
+        "target": "h8y057y82x8bwo1dhhcl7ox8",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__h8y057y82x8bwo1dhhcl7ox8success-f1a8794f-d234-4ead-957b-3f1fd3718f5cinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "h8y057y82x8bwo1dhhcl7ox8",
+        "target": "f1a8794f-d234-4ead-957b-3f1fd3718f5c",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true,
+    "secretNames": [
+      "meryem"
+    ]
+  }
