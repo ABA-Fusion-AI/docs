@@ -1,0 +1,157 @@
+[
+  {
+    "name": "Test_Format-date",
+    "variables": {},
+    "nodes": [
+      {
+        "position": {
+          "x": 568,
+          "y": 18
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "draggable": true,
+        "measured": {
+          "width": 64,
+          "height": 64
+        },
+        "id": "f7fa5ce6-a3e1-4134-aaa6-9dab5334e946",
+        "type": "action",
+        "data": {
+          "description": "Format date to string with specified format and timezone.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "format-date",
+          "label": "Format Date",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "data": "2026-08-07T08:31:55.000Z",
+            "format": "DD/MM/YYYY HH:mm:ss",
+            "timezone": "Africa/Casablanca"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 0,
+          "y": 18
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "draggable": true,
+        "measured": {
+          "width": 64,
+          "height": 64
+        },
+        "id": "ab4505a5-fb9f-465b-8d56-60d121f95f2f",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 852,
+          "y": 0
+        },
+        "dragHandle": ".drag-handle__custom",
+        "selected": false,
+        "draggable": true,
+        "measured": {
+          "width": 352,
+          "height": 87
+        },
+        "id": "791f5c5a-00b2-447f-8241-860ce46a320a",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__uzmhtuvwaqimyvzoh8ory6busuccess-ynx16vnmqplpv21qj9gmit0yinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "f7fa5ce6-a3e1-4134-aaa6-9dab5334e946",
+        "target": "791f5c5a-00b2-447f-8241-860ce46a320a",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__lxypdmdeqy4hjl64x7zbfq22success-uzmhtuvwaqimyvzoh8ory6buinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "ab4505a5-fb9f-465b-8d56-60d121f95f2f",
+        "target": "f7fa5ce6-a3e1-4134-aaa6-9dab5334e946",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true,
+    "secretNames": [
+      "meryem"
+    ]
+  }
+]
