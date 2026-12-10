@@ -1,0 +1,152 @@
+[
+  {
+    "name": "test NCBI Toolkit",
+    "variables": {},
+    "nodes": [
+      {
+        "position": {
+          "x": 137.08029197080288,
+          "y": -328.295620437956
+        },
+        "width": 64,
+        "height": 64,
+        "selected": true,
+        "measured": {
+          "width": 64,
+          "height": 64
+        },
+        "id": "e6d913d9-91f5-49c9-b671-673cbab3f078",
+        "type": "action",
+        "data": {
+          "description": "Search and retrieve data from NCBI Toolkit Book GH database.",
+          "showRunningStatus": true,
+          "name": "ncbi-toolkitbookgh",
+          "label": "NCBI Toolkit",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "operation": "getById",
+            "apiKey": "edb745bdf4d06443869ee8ec3cba10d04308",
+            "id": "4476450"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": -30.18978102189788,
+          "y": -326.66058394160575
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "draggable": true,
+        "measured": {
+          "width": 64,
+          "height": 64
+        },
+        "id": "38ec4d65-15a1-41e7-a8ab-1b245a9a7bde",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger3",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 314.36496350364956,
+          "y": -323.5218978102189
+        },
+        "dragHandle": ".drag-handle__custom",
+        "selected": false,
+        "measured": {
+          "width": 352,
+          "height": 87
+        },
+        "id": "3c58db47-4041-4d84-80ff-7598c725e7fc",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "name": "log",
+          "label": "Log3",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__pzbaoitl7ydlm80zcvmncgnasuccess-yd6qkawghnsofvpgq4khom8cinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "38ec4d65-15a1-41e7-a8ab-1b245a9a7bde",
+        "target": "e6d913d9-91f5-49c9-b671-673cbab3f078",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__yd6qkawghnsofvpgq4khom8csuccess-pkp8lyssn60zovrtdmmb8g9sinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "e6d913d9-91f5-49c9-b671-673cbab3f078",
+        "target": "3c58db47-4041-4d84-80ff-7598c725e7fc",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true,
+    "secretNames": [
+      "meryem"
+    ]
+  }
+]
