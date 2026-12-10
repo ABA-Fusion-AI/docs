@@ -4,9 +4,9 @@ title: "Mailchimp Marketing"
 description: "Manage audiences and send marketing campaigns."
 category: "peer-only"
 subcategory: "integrations"
-version: "1.0.0"
+version: "1.0.1"
 language: "en"
-last_updated: "2026-10-07"
+last_updated: "2026-12-10"
 author: "Fusion Team"
 tags: [mailchimp, marketing, audiences, subscribers, campaigns, integration, peer-only]
 related_nodes: [http-request, function]
@@ -173,13 +173,32 @@ Executing this configuration creates and sends a regular campaign for the specif
 }
 ```
 
-### Workflow Patterns
-
-- Contact event → Mailchimp Marketing (`add_subscriber`) → downstream subscriber processing.
-- Campaign preparation → Mailchimp Marketing (`create_send_campaign`) → record the returned campaign ID.
-- Subscriber result → Function to handle the `exists` outcome.
-
 <!-- /SECTION: examples -->
+
+---
+
+<!-- SECTION: workflow-example -->
+## Workflow Integration
+
+### Sample Workflow
+
+A Manual Trigger runs the node with `add_subscriber`, adding a contact with `FNAME` and `LNAME` merge fields to the configured audience, and the result goes to a Log node.
+
+```fusion-workflow
+src: example.workflow.json
+title: Add a subscriber to a Mailchimp audience
+```
+
+### Common Patterns
+
+- **Contact capture:** Webhook (form submission) → Function (build the merge-field JSON) → Mailchimp Marketing (`add_subscriber`) → Log
+- **Handle existing members:** Mailchimp Marketing (`add_subscriber`) → If (`status` is `exists`) → separate update path
+- **Scheduled newsletter:** Cron → Function (build the HTML) → Mailchimp Marketing (`create_send_campaign`) → record the returned campaign ID
+- **Error routing:** Mailchimp Marketing `error` output → Notification (Slack / Email)
+
+> The campaign operation sends immediately on each run. Drive it from a deliberate trigger rather than a frequent schedule, and see the note on reruns in [Create and Send a Campaign](#create-and-send-a-campaign).
+
+<!-- /SECTION: workflow-example -->
 
 ---
 
@@ -226,6 +245,7 @@ Keep the Marketing API key in protected configuration and avoid including real k
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.1 | 2026-12-10 | Added the workflow integration section and the sample workflow reference. |
 | 1.0.0 | 2026-10-07 | Documentation generated from the supplied implementation, covering subscriber creation and the create-content-send campaign flow. |
 
 <!-- /SECTION: changelog -->
