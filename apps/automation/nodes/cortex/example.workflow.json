@@ -1,91 +1,157 @@
-{
-  "name": "Use Cortex",
-  "nodes": [
-    {
-      "id": "trigger",
-      "type": "trigger",
-      "position": {
-        "x": 80,
-        "y": 160
-      },
-      "data": {
-        "name": "manual-trigger",
-        "label": "Run",
-        "inputs": {},
-        "outputs": {
-          "success": {
-            "label": "Success"
-          },
-          "error": {
-            "label": "Error"
-          }
-        }
-      }
-    },
-    {
-      "id": "integration",
-      "type": "action",
-      "position": {
-        "x": 300,
-        "y": 160
-      },
-      "data": {
-        "name": "cortex",
-        "label": "Cortex",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
+[
+  {
+    "name": "test-cortex",
+    "variables": {},
+    "nodes": [
+      {
+        "position": {
+          "x": 856,
+          "y": 62
         },
-        "outputs": {
-          "success": {
-            "label": "Success"
-          },
-          "error": {
-            "label": "Error"
-          }
-        }
-      }
-    },
-    {
-      "id": "output",
-      "type": "display",
-      "position": {
-        "x": 520,
-        "y": 160
-      },
-      "data": {
-        "name": "log",
-        "label": "Result",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
+        "width": 72,
+        "height": 72,
+        "selected": true,
+        "measured": {
+          "width": 72,
+          "height": 72
         },
-        "outputs": {
-          "success": {
-            "label": "Success"
-          }
-        }
+        "id": "bede6527-2a0d-4be8-909f-625192f4d45d",
+        "type": "action",
+        "data": {
+          "description": "Run analyzers and manage jobs in Cortex threat intelligence platform",
+          "showRunningStatus": true,
+          "_morphing": false,
+          "name": "cortex",
+          "label": "Cortex",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "operation": "listAnalyzers",
+            "apiKey": "ATerw9eKITh9+pZ5Q4ozD40v2Tmngzm4",
+            "host": "https://translate-giveaway-anymore.ngrok-free.dev",
+            "analyzerId": "f0b86a090abf73d9c1217f470555e2f2",
+            "dataType": "domain",
+            "data": "fusion-ai.com",
+            "jobId": "W-g0CaIBPgkG0Bu2W3mc"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 542,
+          "y": 77.5
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": false,
+        "id": "421c72df-5ca5-404d-9065-e749fe63a829",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1174,
+          "y": 49.5
+        },
+        "dragHandle": ".drag-handle__custom",
+        "measured": {
+          "width": 352,
+          "height": 87
+        },
+        "id": "b48e2933-4f5f-4b08-82dc-03a80680662d",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
       }
-    }
-  ],
-  "connections": [
-    {
-      "id": "trigger-integration",
-      "type": "directed",
-      "source": "trigger",
-      "target": "integration",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "id": "integration-output",
-      "type": "directed",
-      "source": "integration",
-      "target": "output",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    }
-  ]
-}
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__xej5f92o479xtxx80yvbqqppsuccess-bhaa7n3h1ng5fx8gsjn9qfirinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "421c72df-5ca5-404d-9065-e749fe63a829",
+        "target": "bede6527-2a0d-4be8-909f-625192f4d45d",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__bhaa7n3h1ng5fx8gsjn9qfirsuccess-ph48990h46yoftl0hfo2r1eiinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "bede6527-2a0d-4be8-909f-625192f4d45d",
+        "target": "b48e2933-4f5f-4b08-82dc-03a80680662d",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true,
+    "secretNames": [
+      "meryem"
+    ]
+  }
+]
