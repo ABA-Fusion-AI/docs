@@ -1,0 +1,137 @@
+[
+  {
+    "name": "test ElevenLabs",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 347,
+          "y": 101
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": true,
+        "id": "qyp8upylmg06f0xzr9jj5a8m",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 731,
+          "y": 115.5
+        },
+        "dragHandle": ".drag-handle__custom",
+        "measured": {
+          "width": 352,
+          "height": 87
+        },
+        "id": "cft58bp5iwq3meydw6r13d4l",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 561,
+          "y": 80.5
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "id": "lzrdq5r5dgud6dhpqhfza9dr",
+        "type": "action",
+        "data": {
+          "description": "Convert speech/audio to text using Eleven Labs API.",
+          "showRunningStatus": true,
+          "name": "eleven-labs-speech-to-text",
+          "label": "Eleven Labs: Speech to Text",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__qyp8upylmg06f0xzr9jj5a8msuccess-lzrdq5r5dgud6dhpqhfza9drinput",
+        "source": "qyp8upylmg06f0xzr9jj5a8m",
+        "target": "lzrdq5r5dgud6dhpqhfza9dr",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__lzrdq5r5dgud6dhpqhfza9drsuccess-cft58bp5iwq3meydw6r13d4linput",
+        "source": "lzrdq5r5dgud6dhpqhfza9dr",
+        "target": "cft58bp5iwq3meydw6r13d4l",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true
+  }
+]
