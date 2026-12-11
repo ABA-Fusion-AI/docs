@@ -1,91 +1,156 @@
-{
-  "name": "Use Twake",
-  "nodes": [
-    {
-      "id": "trigger",
-      "type": "trigger",
-      "position": {
-        "x": 80,
-        "y": 160
-      },
-      "data": {
-        "name": "manual-trigger",
-        "label": "Run",
-        "inputs": {},
-        "outputs": {
-          "success": {
-            "label": "Success"
-          },
-          "error": {
-            "label": "Error"
-          }
-        }
-      }
-    },
-    {
-      "id": "integration",
-      "type": "action",
-      "position": {
-        "x": 300,
-        "y": 160
-      },
-      "data": {
-        "name": "twake",
-        "label": "Twake",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
+[
+  {
+    "name": "test-twake",
+    "variables": {},
+    "nodes": [
+      {
+        "position": {
+          "x": 292,
+          "y": 124
         },
-        "outputs": {
-          "success": {
-            "label": "Success"
-          },
-          "error": {
-            "label": "Error"
-          }
-        }
-      }
-    },
-    {
-      "id": "output",
-      "type": "display",
-      "position": {
-        "x": 520,
-        "y": 160
-      },
-      "data": {
-        "name": "log",
-        "label": "Result",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
+        "width": 72,
+        "height": 72,
+        "draggable": true,
+        "selected": false,
+        "measured": {
+          "width": 72,
+          "height": 72
         },
-        "outputs": {
-          "success": {
-            "label": "Success"
-          }
-        }
+        "id": "55cfbad2-fee9-47ed-ba1a-ed8eeb48bb62",
+        "type": "action",
+        "data": {
+          "description": "Twake collaboration platform API. Manage workspaces, channels, and messages.",
+          "showRunningStatus": true,
+          "name": "twake",
+          "label": "Twake",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "operation": "getChannels",
+            "accessToken": "",
+            "workspaceId": "",
+            "companyId": "",
+            "baseUrl": ""
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 0,
+          "y": 124
+        },
+        "width": 72,
+        "height": 72,
+        "draggable": true,
+        "selected": false,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "id": "cd5a4250-d969-4dd8-bc53-32ffa3355034",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 584,
+          "y": 0
+        },
+        "dragHandle": ".drag-handle__custom",
+        "selected": false,
+        "draggable": true,
+        "measured": {
+          "width": 352,
+          "height": 87
+        },
+        "id": "d3d936e8-618c-40d7-ad5e-fcd40db04068",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
       }
-    }
-  ],
-  "connections": [
-    {
-      "id": "trigger-integration",
-      "type": "directed",
-      "source": "trigger",
-      "target": "integration",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "id": "integration-output",
-      "type": "directed",
-      "source": "integration",
-      "target": "output",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    }
-  ]
-}
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__yq6rh9qaov891z7irh9ctwcnsuccess-fo77jcyx6xvory230p977kakinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "cd5a4250-d969-4dd8-bc53-32ffa3355034",
+        "target": "55cfbad2-fee9-47ed-ba1a-ed8eeb48bb62",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__fo77jcyx6xvory230p977kaksuccess-xvb4vh16nmcyj24lp77xxeflinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "55cfbad2-fee9-47ed-ba1a-ed8eeb48bb62",
+        "target": "d3d936e8-618c-40d7-ad5e-fcd40db04068",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true,
+    "secretNames": [
+      ""
+    ]
+  }
+]
