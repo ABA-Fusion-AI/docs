@@ -1,115 +1,136 @@
-{
-  "name": "ch-embl",
-  "nodes": [
-    {
-      "id": "fzt7h0rcf5pq3v1xv0wdhiuv",
-      "type": "trigger",
-      "position": {
-        "x": 582.0741729736328,
-        "y": 54.25926208496094
-      },
-      "width": 72,
-      "height": 72,
-      "data": {
-        "name": "manual-trigger",
-        "label": "Manual Trigger",
-        "description": "Triggers the workflow manually.",
-        "showRunningStatus": false,
-        "inputs": {},
-        "outputs": {
-          "success": {
-            "label": "Success"
+[
+  {
+    "name": "test ChEMBL",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 705,
+          "y": 171
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "id": "kpvcd6m38prhoqzuhs2j857w",
+        "type": "action",
+        "data": {
+          "description": "Search bioactive molecules and drug-like compounds from the ChEMBL database by name, ChEMBL ID, biological target, or molecular weight.",
+          "showRunningStatus": true,
+          "name": "ch-embl",
+          "label": "ChEMBL",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
           },
-          "error": {
-            "label": "Error"
-          }
-        }
-      }
-    },
-    {
-      "id": "v1oczq4bngxytcy7jhslpvt1",
-      "type": "action",
-      "position": {
-        "x": 792.5186004638672,
-        "y": 67.3784875869751
-      },
-      "width": 72,
-      "height": 72,
-      "data": {
-        "name": "ch-embl",
-        "label": "ChEMBL",
-        "description": "Search bioactive molecules and drug-like compounds from the ChEMBL database.",
-        "showRunningStatus": true,
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
-        },
-        "outputs": {
-          "success": {
-            "label": "Success"
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
           },
-          "error": {
-            "label": "Error"
-          }
+          "parameters": {},
+          "defaultOutput": null
         },
-        "parameters": {
-          "operation": "searchMolecules",
-          "format": "json",
-          "limit": 3,
-          "molecule_properties__mw__gt": 150,
-          "molecule_properties__mw__lt": 200
-        }
-      }
-    },
-    {
-      "id": "e3j2m4ckvz9vfsy26oc15hx6",
-      "type": "display",
-      "position": {
-        "x": 1025.444564819336,
-        "y": 103.3333740234375
+        "inputs": null,
+        "outputs": null
       },
-      "data": {
-        "name": "log",
-        "label": "Log",
-        "description": "Logs the input data to the console.",
-        "showRunningStatus": false,
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
+      {
+        "position": {
+          "x": 408,
+          "y": 175.5
         },
-        "outputs": {
-          "success": {
-            "label": "Success",
-            "isConnectable": false
-          }
-        }
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "id": "pz36c86kx07upuu0es96u12x",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 862,
+          "y": 154.5
+        },
+        "dragHandle": ".drag-handle__custom",
+        "measured": {
+          "width": 352,
+          "height": 87
+        },
+        "id": "rqg64p0z7n73q9pe0qyxk76v",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
       }
-    }
-  ],
-  "connections": [
-    {
-      "id": "xy-edge__fzt7h0rcf5pq3v1xv0wdhiuvsuccess-v1oczq4bngxytcy7jhslpvt1input",
-      "type": "directed",
-      "source": "fzt7h0rcf5pq3v1xv0wdhiuv",
-      "target": "v1oczq4bngxytcy7jhslpvt1",
-      "sourceHandle": "success",
-      "targetHandle": "input",
-      "data": {
-        "isAnimated": false
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__pz36c86kx07upuu0es96u12xsuccess-kpvcd6m38prhoqzuhs2j857winput",
+        "source": "pz36c86kx07upuu0es96u12x",
+        "target": "kpvcd6m38prhoqzuhs2j857w",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__kpvcd6m38prhoqzuhs2j857wsuccess-rqg64p0z7n73q9pe0qyxk76vinput",
+        "source": "kpvcd6m38prhoqzuhs2j857w",
+        "target": "rqg64p0z7n73q9pe0qyxk76v",
+        "sourceHandle": "success",
+        "targetHandle": "input"
       }
-    },
-    {
-      "id": "xy-edge__v1oczq4bngxytcy7jhslpvt1success-e3j2m4ckvz9vfsy26oc15hx6input",
-      "type": "directed",
-      "source": "v1oczq4bngxytcy7jhslpvt1",
-      "target": "e3j2m4ckvz9vfsy26oc15hx6",
-      "sourceHandle": "success",
-      "targetHandle": "input",
-      "data": {
-        "isAnimated": false
-      }
-    }
-  ]
-}
+    ],
+    "tracingEnabled": true
+  }
+]

@@ -1,12 +1,12 @@
 ---
 node_id: "ch-embl"
 title: "ChEMBL"
-description: "Search bioactive molecules and drug-like compounds from the ChEMBL database by name, ChEMBL ID, biological target, or molecular weight."
+description: "List bioactive molecules from the EBI ChEMBL database, optionally filtered by molecular weight, with pagination."
 category: "Healthcare & Life Sciences"
 subcategory: "Chemistry"
-version: "1.0.0"
+version: "2.0.0"
 language: "en"
-last_updated: "2026-12-01"
+last_updated: "2026-12-11"
 author: "Fusion Team"
 tags:
   - chembl
@@ -20,9 +20,9 @@ tags:
 related_nodes:
   - ch-ebi
   - cactus
-  - clinical-trials-search
-  - bio-api
   - uni-prot-kb
+  - nvidia-bionemo-filter-molecules
+  - function
   - manual-trigger
 ---
 
@@ -31,7 +31,7 @@ related_nodes:
 
 > **Category:** Healthcare & Life Sciences&nbsp;&nbsp;|&nbsp;&nbsp;**Subcategory:** Chemistry&nbsp;&nbsp;|&nbsp;&nbsp;**Type:** Action Node
 
-Search bioactive molecules and drug-like compounds from the EBI ChEMBL database by molecule name, ChEMBL ID, biological target, or molecular weight range.
+List molecules from the EBI [ChEMBL](https://www.ebi.ac.uk/chembl/) database, optionally narrowed to a molecular weight range. Each record comes back flattened, with its physicochemical properties, structures, clinical phase and approval data.
 
 <!-- /SECTION: header -->
 
@@ -40,25 +40,40 @@ Search bioactive molecules and drug-like compounds from the EBI ChEMBL database 
 <!-- SECTION: overview -->
 ## Overview
 
-The **ChEMBL** node connects Fusion workflows directly to the public [EBI ChEMBL REST API](https://www.ebi.ac.uk/chembl/api/data) (`https://www.ebi.ac.uk/chembl/api/data`) with no API key or authentication required.
+The **ChEMBL** node calls one public EBI endpoint:
 
-It provides normalized molecular records including physicochemical properties (`alogp`, `full_mwt`, `psa`, `qed_weighted`, `num_ro5_violations`), chemical structures (`canonical_smiles`, `molfile`, `standard_inchi`, `standard_inchi_key`), synonyms, clinical phase, and cross-references, as well as raw `xml` and `sdf` exports for cheminformatics pipelines.
+```text
+GET https://www.ebi.ac.uk/chembl/api/data/molecule
+```
+
+No API key or account is needed. The node asks for a page of molecules, optionally filtered by **full molecular weight**, then flattens each record into a flat object with around 55 fields, filling in sensible defaults so a missing value never breaks a downstream node.
 
 ### Key Features
 
-- **Three Core Operations:** Search molecules by keyword and/or molecular weight (`searchMolecules`), retrieve a single compound (`getById`), or find compounds acting on a biological target (`searchByTarget`).
-- **Target Resolution & Bioactivity Fallback:** Accepts either a target ChEMBL ID (e.g., `CHEMBL203`) or a gene/protein name (e.g., `EGFR`, prioritizing human `SINGLE PROTEIN` targets). Queries curated drug mechanisms first and automatically falls back to bioactivity records if no mechanisms exist.
-- **Physicochemical Weight Filtering:** Filter molecule results by minimum (`molecule_properties__mw__gt`) and maximum (`molecule_properties__mw__lt`) full molecular weight in Daltons.
-- **Multiple Output Formats:** Return normalized structured JSON (`json`) or raw ChEMBL structure/record formats (`xml`, `sdf`).
-- **Dynamic Payload Overrides:** Incoming workflow payloads can supply or override parameters such as `operation`, `query`, `chemblId`, `target`, molecular weight bounds, `limit`, `offset`, and `format`.
-- **Zero Authentication Required:** Uses the public EBI ChEMBL REST endpoints directly with a 30-second request timeout.
+- **No authentication:** The EBI ChEMBL API is public and open
+- **Molecular weight filter:** Set a lower bound, an upper bound, or both
+- **Pagination:** `limit` and `offset` walk through the database
+- **Flattened records:** Properties nested under `molecule_properties` are also lifted to the top level
+- **Safe defaults:** Missing fields come back as `null`, `false`, `0` or `-1` rather than undefined
+- **Built-in limits:** `limit` is capped at 1000 and every request times out after 30 seconds
+
+### What This Node Does Not Do
+
+It's worth being clear about the scope, which is narrower than the ChEMBL API as a whole:
+
+- **No search by name, synonym or keyword.** There is no `query` parameter — you cannot look up "aspirin" by name.
+- **No lookup by ChEMBL ID.** There is no way to fetch a single known compound.
+- **No search by biological target.** Targets, mechanisms and bioactivity records aren't covered.
+- **No XML or SDF output.** JSON is always requested, whatever `format` says.
+
+For any of those, use an **HTTP Request** node against the [ChEMBL REST API](https://www.ebi.ac.uk/chembl/api/data/docs) directly.
 
 ### Use Cases
 
-- **Lead & Candidate Compound Lookup:** Retrieve standardized SMILES, InChIKey, and Lipinski Rule of Five metrics from compound names or ChEMBL identifiers.
-- **Fragment & Drug-Likeness Screening:** Query ChEMBL molecules within specific molecular weight ranges (e.g., 150–200 Da for fragments or > 250 Da for lead-like compounds).
-- **Target-Centric Drug Discovery:** Identify approved drugs or bioactive ligands associated with a protein target such as `EGFR` (`CHEMBL203`).
-- **Structure File Export:** Download MDL SDF (`sdf`) or ChEMBL XML (`xml`) records for downstream modeling or archival.
+- Pull a weight-bounded slice of ChEMBL for screening or analysis
+- Collect fragment-sized compounds (roughly 150–300 Da) for a fragment library
+- Page through molecules to build a local dataset
+- Feed compounds into a filtering or property-analysis step
 
 <!-- /SECTION: overview -->
 
@@ -67,35 +82,43 @@ It provides normalized molecular records including physicochemical properties (`
 <!-- SECTION: configuration -->
 ## Configuration
 
-### Operations
-
-The `operation` parameter defaults to `searchMolecules`.
-
-| Operation | Purpose | Relevant Parameters |
-|-----------|---------|---------------------|
-| `searchMolecules` | Search compounds by name/synonym/keyword and/or filter by molecular weight | `query`, `molecule_properties__mw__gt`, `molecule_properties__mw__lt`, `limit`, `offset`, `format` |
-| `getById` | Retrieve detailed data for a single compound by its ChEMBL ID | `chemblId`, `format` |
-| `searchByTarget` | Find molecules acting on a biological target (by target ChEMBL ID or name/gene symbol) | `target`, `molecule_properties__mw__gt`, `molecule_properties__mw__lt`, `limit`, `offset`, `format` |
-
 ### Parameters
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `operation` | `enum` | ❌ No | `searchMolecules` | Operation to execute: `searchMolecules`, `getById`, or `searchByTarget`. |
-| `query` | `string` | ❌ No | — | Molecule name, synonym, or keyword (e.g., `aspirin`, `imatinib`). Used by `searchMolecules`. If omitted, molecules are listed and optionally filtered by molecular weight. |
-| `chemblId` | `string` | Conditional | — | ChEMBL molecule identifier (e.g., `CHEMBL25`). Required when `operation` is `getById`. Case-insensitive; trimmed and uppercased automatically. |
-| `target` | `string` | Conditional | — | Target ChEMBL ID (e.g., `CHEMBL203`) or target name/gene symbol (e.g., `EGFR`). Required when `operation` is `searchByTarget`. |
-| `molecule_properties__mw__gt` | `number` | ❌ No | — | Minimum full molecular weight (`full_mwt` in Da, must be `>= 0`). Available for `searchMolecules` and `searchByTarget`. Values `<= 0` apply no lower bound. |
-| `molecule_properties__mw__lt` | `number` | ❌ No | — | Maximum full molecular weight (`full_mwt` in Da, must be `> 0` and greater than `molecule_properties__mw__gt`). Available for `searchMolecules` and `searchByTarget`. |
-| `limit` | `number` | ❌ No | `10` | Maximum number of molecules to return (integer from `1` to `100`). Available for `searchMolecules` and `searchByTarget`. |
-| `offset` | `number` | ❌ No | `0` | Pagination offset (non-negative integer `>= 0`). Available for `searchMolecules` and `searchByTarget`. |
-| `format` | `enum` | ❌ No | `json` | Response format: `json` (normalized objects), `xml` (raw ChEMBL XML), or `sdf` (MDL Structure-Data File). |
+| `molecule_properties__mw__gt` | `number` | ❌ No | `0` | Lower bound on full molecular weight in Daltons. Applied only when greater than `0` |
+| `molecule_properties__mw__lt` | `number` | ❌ No | `0` | Upper bound on full molecular weight in Daltons. Applied only when greater than `0` |
+| `limit` | `number` | ❌ No | `10` | Molecules per page. Clamped to 1–1000 |
+| `offset` | `number` | ❌ No | `0` | How many molecules to skip. Negative values become `0` |
+| `format` | `string` | ❌ No | `json` | **Accepted but ignored** — see the note below |
 
-### Behavior Notes
+### Molecular Weight Filtering
 
-- **Target Resolution (`searchByTarget`):** If `target` matches `CHEMBL\d+`, the node queries mechanisms directly for that ID. Otherwise, it queries `/target/search.json` and selects the first `SINGLE PROTEIN` target for `Homo sapiens` (falling back to any `SINGLE PROTEIN`, then the first candidate).
-- **Target Molecular Weight Filtering:** In `searchByTarget`, the node first collects up to `limit` unique molecule IDs from mechanisms (or up to `Math.min(limit * 3, 100)` bioactivity records capped to `limit` if no mechanisms exist) and then filters those IDs by molecular weight. Increase `limit` if strict weight filters return an empty list.
-- **Weight Range Validation:** Negative lower bounds, non-positive upper bounds, or ranges where `molecule_properties__mw__gt >= molecule_properties__mw__lt` raise a `Validation Error` before sending a network request.
+Both bounds are applied only when **greater than zero**, so the default of `0` means "no bound". A negative value is ignored in the same way.
+
+The bounds are sent to ChEMBL as `molecule_properties__full_mwt__gt` and `molecule_properties__full_mwt__lt`, which filter on the **full molecular weight** (`full_mwt`), the parent plus any salt — not the freebase weight.
+
+> The two bounds aren't checked against each other. Setting a lower bound above the upper bound is accepted and simply returns no molecules.
+
+### Pagination
+
+| Value | Behaviour |
+|-------|-----------|
+| `limit` below 1 | Raised to `1` |
+| `limit` above 1000 | Lowered to `1000` |
+| `limit` not a number | Falls back to `10` |
+| Fractional `limit` or `offset` | Rounded down |
+| `offset` below 0 | Raised to `0` |
+
+### The `format` Parameter Has No Effect
+
+`format` exists in the node's settings but is **never used**. The request always asks for `format=json`, and the response is always the flattened JSON described below. Setting it to `xml` or `sdf` changes nothing.
+
+> Treat this field as inactive. To get XML or SDF from ChEMBL, call the API with an **HTTP Request** node.
+
+### Timeout
+
+Every request is given **30 seconds**. This is not configurable.
 
 <!-- /SECTION: configuration -->
 
@@ -108,34 +131,73 @@ The `operation` parameter defaults to `searchMolecules`.
 
 | Input | Type | Description |
 |-------|------|-------------|
-| `input` | `object \| unknown` | Optional incoming workflow payload. Matching properties dynamically override configured node parameters. |
+| `input` | `object` | Optional. An object from the previous node can override the parameters below |
 
-#### Dynamic Input Mapping
+#### Values Taken from the Input
 
-When an object is passed into `input`, the node checks the following fields (taking precedence over static configuration):
+When the incoming data is an **object**, these keys override the node's own settings. Each row lists the accepted names in priority order:
 
-| Parameter | Incoming `input` Fields (in priority order) |
-|-----------|---------------------------------------------|
-| `operation` | `input.operation` |
-| `format` | `input.format` |
-| `query` | `input.query`, `input.name` |
-| `chemblId` | `input.chemblId`, `input.molecule_chembl_id` |
-| `target` | `input.target`, `input.target_chembl_id` |
-| `molecule_properties__mw__gt` | `input.molecule_properties__mw__gt`, `input.full_mwt__gt`, `input.mw__gt`, `input.mw_gt` |
-| `molecule_properties__mw__lt` | `input.molecule_properties__mw__lt`, `input.full_mwt__lt`, `input.mw__lt`, `input.mw_lt` |
-| `limit` | `input.limit` |
-| `offset` | `input.offset` |
+| Parameter | Accepted keys |
+|-----------|---------------|
+| `molecule_properties__mw__gt` | `molecule_properties__mw__gt`, `mw__gt`, `mw_gt` |
+| `molecule_properties__mw__lt` | `molecule_properties__mw__lt`, `mw__lt`, `mw_lt` |
+| `limit` | `limit` |
+| `offset` | `offset` |
+| `format` | `format` (still ignored) |
+
+Values are converted to numbers. A value that isn't a number falls back: the weight bounds reset to `0` (no filter), while `limit` and `offset` keep whatever the node was configured with.
+
+> Only an **object** input is read. A plain string or number is ignored, and the node's own settings are used.
 
 ### Outputs
 
 | Output | Type | Description |
 |--------|------|-------------|
-| `success` | `object` | Emitted when the request succeeds. Structure depends on `operation` and `format`. |
-| `error` | Runtime error | Emitted on parameter validation failure, network timeout, or non-2xx ChEMBL API responses. |
+| `success` | `object` | The result object described below |
+| `error` | `Error` | A network, timeout or API failure |
 
-### Output Schemas (`success`)
+### Output Structure
 
-#### 1. `searchMolecules` (`format: "json"`)
+| Field | Type | Description |
+|-------|------|-------------|
+| `success` | `boolean` | Always `true` when the node succeeds |
+| `molecules` | `array` | The molecules on this page |
+| `page_meta` | `object` | ChEMBL's paging metadata, including the real `total_count` |
+| `total_molecules` | `number` | How many molecules are **on this page** |
+
+> `total_molecules` counts the records returned in this page, **not** the total number of matches. For the true total, read `page_meta.total_count`.
+
+### Molecule Fields
+
+Each entry in `molecules` is flattened, with properties lifted out of `molecule_properties` to the top level as well. Notable fields:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `molecule_chembl_id` | `string` | The ChEMBL identifier, e.g. `CHEMBL25` |
+| `pref_name` | `string` | Preferred name, `null` if unnamed |
+| `molecule_type` | `string` | e.g. `Small molecule`, `Protein` |
+| `structure` | `object` | Structures: SMILES, InChI, InChIKey, molfile |
+| `molecule_properties` | `object` | The full original property block |
+| `max_phase` | `number` | Highest clinical phase reached, `4` meaning approved |
+| `first_approval` | `number` | Year of first approval |
+| `therapeutic_flag` | `boolean` | Whether it's a therapeutic agent |
+| `withdrawn_flag` | `boolean` | Whether it was withdrawn |
+| `atc_classifications` | `array` | ATC codes |
+| `full_mwt` | `number` | Full molecular weight |
+| `alogp` | `number` | Calculated logP |
+| `psa` | `number` | Polar surface area |
+| `hba` / `hbd` | `number` | Hydrogen bond acceptors / donors |
+| `num_ro5_violations` | `number` | Lipinski rule-of-five violations |
+| `qed_weighted` | `number` | Drug-likeness score (QED) |
+| `rotatable_bonds` | `number` | Rotatable bond count |
+| `aromatic_rings` | `number` | Aromatic ring count |
+| `cx_logp` / `cx_logd` | `number` | ChemAxon logP / logD |
+
+Around 55 fields are mapped in all. Missing values are filled with defaults: `null` for text and numbers, `false` for the route-of-administration flags, `0` for `black_box_warning` and `natural_product`, and `-1` for `first_in_class`, `chirality`, `prodrug`, `inorganic_flag` and `availability_type`.
+
+> A `-1` means "not recorded in ChEMBL", not a real value. Check for it before using those fields in a comparison.
+
+### Sample Output
 
 ```json
 {
@@ -145,147 +207,137 @@ When an object is passed into `input`, the node checks the following fields (tak
       "molecule_chembl_id": "CHEMBL25",
       "pref_name": "ASPIRIN",
       "molecule_type": "Small molecule",
-      "molecule_properties": {
-        "alogp": "1.31",
-        "aromatic_rings": 1,
-        "full_molformula": "C9H8O4",
-        "full_mwt": "180.16",
-        "hba": 3,
-        "hbd": 1,
-        "heavy_atoms": 13,
-        "mw_freebase": "180.16",
-        "num_ro5_violations": 0,
-        "psa": "63.60",
-        "qed_weighted": "0.55",
-        "ro3_pass": "N",
-        "rtb": 2
-      },
-      "structure_type": "MOL",
+      "max_phase": 4,
+      "first_approval": 1950,
+      "therapeutic_flag": true,
+      "withdrawn_flag": false,
+      "full_mwt": 180.16,
+      "alogp": 1.31,
+      "psa": 63.6,
+      "hba": 3,
+      "hbd": 1,
+      "num_ro5_violations": 0,
+      "qed_weighted": 0.55,
+      "molecule_properties": { "full_mwt": "180.16", "alogp": "1.31" },
       "structure": {
         "canonical_smiles": "CC(=O)Oc1ccccc1C(=O)O",
-        "molfile": "...",
-        "standard_inchi": "InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)",
         "standard_inchi_key": "BSYNRYMUTXBXSQ-UHFFFAOYSA-N"
-      },
-      "synonyms": [],
-      "cross_references": [],
-      "first_approval": 1950,
-      "max_phase": "4.0",
-      "full_mwt": "180.16"
+      }
     }
   ],
   "page_meta": {
-    "limit": 3,
-    "next": "/chembl/api/data/molecule/search.json?limit=3&offset=3&q=aspirin",
+    "limit": 10,
     "offset": 0,
-    "previous": null,
-    "total_count": 100
+    "total_count": 2496335
   },
-  "total_molecules": 3
+  "total_molecules": 10
 }
 ```
 
-#### 2. `getById` (`format: "json"`)
-
-Returns a single normalized `molecule` object instead of `molecules`:
-
-```json
-{
-  "success": true,
-  "molecule": {
-    "molecule_chembl_id": "CHEMBL25",
-    "pref_name": "ASPIRIN",
-    "molecule_type": "Small molecule",
-    "molecule_properties": {
-      "full_molformula": "C9H8O4",
-      "full_mwt": "180.16",
-      "alogp": "1.31",
-      "num_ro5_violations": 0
-    },
-    "structure_type": "MOL",
-    "structure": {
-      "canonical_smiles": "CC(=O)Oc1ccccc1C(=O)O",
-      "standard_inchi_key": "BSYNRYMUTXBXSQ-UHFFFAOYSA-N"
-    }
-  }
-}
-```
-
-#### 3. `searchByTarget` (`format: "json"`)
-
-Includes resolved `target` metadata alongside `molecules`, `page_meta`, and `total_molecules`:
-
-```json
-{
-  "success": true,
-  "target": {
-    "target_chembl_id": "CHEMBL203",
-    "pref_name": "Epidermal growth factor receptor",
-    "organism": "Homo sapiens",
-    "target_type": "SINGLE PROTEIN"
-  },
-  "molecules": [
-    {
-      "molecule_chembl_id": "CHEMBL1079742",
-      "pref_name": "ERLOTINIB HYDROCHLORIDE",
-      "molecule_type": "Small molecule",
-      "full_mwt": "429.90"
-    }
-  ],
-  "page_meta": {
-    "limit": 3,
-    "next": null,
-    "offset": 0,
-    "previous": null,
-    "total_count": 3
-  },
-  "total_molecules": 3
-}
-```
-
-> **Note:** When no matching target or compounds are found, the node returns `{ "success": true, "target": null, "molecules": [], "total_molecules": 0 }` (or `{ "target": { "target_chembl_id": "..." }, "molecules": [], "total_molecules": 0 }`) rather than throwing an error. Biologics such as antibodies return `"structure_type": "SEQ"` and `"structure": null`.
-
-#### 4. Non-JSON Formats (`format: "xml"` or `"sdf"`)
-
-```json
-{
-  "success": true,
-  "format": "sdf",
-  "content": "\n     RDKit          2D\n..."
-}
-```
+> Values above are illustrative. Note that ChEMBL returns several numeric properties as **strings** inside `molecule_properties`; convert them before doing arithmetic.
 
 <!-- /SECTION: inputs-outputs -->
+
+---
+
+<!-- SECTION: examples -->
+## Examples
+
+### Example: First Page, Default Settings
+
+With nothing configured, the node returns the first 10 molecules with no weight filter.
+
+```json
+{}
+```
+
+---
+
+### Example: Fragment-Sized Compounds
+
+Molecules between 150 and 300 Da.
+
+```json
+{
+  "molecule_properties__mw__gt": 150,
+  "molecule_properties__mw__lt": 300,
+  "limit": 50
+}
+```
+
+---
+
+### Example: Lower Bound Only
+
+Leave the upper bound at `0` to apply no maximum.
+
+```json
+{
+  "molecule_properties__mw__gt": 500,
+  "limit": 25
+}
+```
+
+---
+
+### Example: Page Through Results
+
+The third page of 100.
+
+```json
+{
+  "limit": 100,
+  "offset": 200
+}
+```
+
+---
+
+### Example: Bounds from the Previous Node
+
+Leave the node's own fields empty and send an object. The short key names work too.
+
+**Input:**
+```json
+{ "mw_gt": 200, "mw_lt": 400, "limit": 20 }
+```
+
+---
+
+### Example: Keep Only Approved Drugs
+
+Add a **Function** node after this one:
+
+```javascript
+input.molecules
+  .filter(m => m.max_phase === 4 && !m.withdrawn_flag)
+  .map(m => ({ id: m.molecule_chembl_id, name: m.pref_name }))
+```
+
+<!-- /SECTION: examples -->
 
 ---
 
 <!-- SECTION: workflow-example -->
 ## Workflow Integration
 
-### Example Workflow
+### Sample Workflow
 
-The example workflow connects **Manual Trigger → ChEMBL → Log**. It queries molecules with a molecular weight between `150` and `200` Da (`limit: 3`) in `json` format and sends the results to **Log**.
+A Manual Trigger runs the node with its default settings, and the result goes to a Log node.
 
 ```fusion-workflow
 src: example.workflow.json
-title: Search ChEMBL molecules by molecular weight
+title: List molecules from ChEMBL
 ```
 
-### Common Implementation Patterns
+### Common Patterns
 
-#### Pattern 1: Target-to-Drug Discovery Pipeline
-1. Trigger a workflow with a gene symbol such as `EGFR` or target ID `CHEMBL203`.
-2. Run **ChEMBL** with `operation: "searchByTarget"`, `target: "{{input.target}}"`, and `limit: 10`.
-3. Iterate over `molecules` using a loop node or filter by `max_phase` and `num_ro5_violations`.
+- **Fragment library:** Manual Trigger → ChEMBL (150–300 Da) → Function (keep the SMILES) → Database
+- **Property screen:** ChEMBL → BioNeMo: Filter Molecules (Lipinski, PAINS) → Report
+- **Paged collection:** Loop over offsets → ChEMBL → Database
+- **Approved-drug list:** ChEMBL → Function (filter on `max_phase: 4`) → CSV / Email
 
-#### Pattern 2: Compound Structure & Property Enrichment
-1. Supply compound identifiers (`CHEMBL25`, etc.) or names from upstream data.
-2. Run **ChEMBL** with `operation: "getById"` or `operation: "searchMolecules"`.
-3. Pass `molecule.structure.canonical_smiles` to downstream cheminformatics nodes such as **Cactus NCI** for additional descriptor resolution.
-
-#### Pattern 3: SDF Structure Export
-1. Set `operation: "getById"`, `chemblId: "CHEMBL25"`, and `format: "sdf"`.
-2. Write or forward the returned `content` string as a `.sdf` molecule structure file.
+> Page sizes above a few hundred make for large payloads. Keep `limit` moderate and page with `offset` instead.
 
 <!-- /SECTION: workflow-example -->
 
@@ -294,34 +346,61 @@ title: Search ChEMBL molecules by molecular weight
 <!-- SECTION: troubleshooting -->
 ## Troubleshooting
 
+Every failure is reported as `ChEMBL search failed: <reason>`.
+
 ### Common Issues
 
-#### `Validation Error: 'chemblId' is required for 'getById'.`
-- **Cause:** `operation` is set to `getById`, but `chemblId` was left empty and no `chemblId` or `molecule_chembl_id` field was supplied in `input`.
-- **Solution:** Provide a valid ChEMBL ID such as `CHEMBL25`.
+#### `ChEMBL API request timed out after 30000ms. The EBI service may be slow or temporarily unavailable.`
 
-#### `Validation Error: Impossible molecular weight range (min X must be less than max Y).`
-- **Cause:** `molecule_properties__mw__gt` is greater than or equal to `molecule_properties__mw__lt`.
-- **Solution:** Ensure the minimum molecular weight (`mw__gt`) is strictly less than the maximum (`mw__lt`).
+**Cause:** EBI didn't answer within 30 seconds. A large `limit` makes this more likely.
 
-#### `ChEMBL search failed: ChEMBL API error (404)`
-- **Cause:** The supplied `chemblId` (e.g., `CHEMBL999999999`) or target ID does not exist in ChEMBL.
-- **Solution:** Verify the identifier spelling or search by compound/target name first using `searchMolecules` or `searchByTarget`.
+**Solution:** Lower `limit` and page with `offset`. Check the [EBI service status](https://www.ebi.ac.uk/) and retry. The timeout isn't configurable.
 
-#### `searchByTarget` returns an empty `molecules` array when using a molecular weight filter
-- **Cause:** `searchByTarget` retrieves the first `limit` molecule IDs from ChEMBL mechanisms/activities and then applies the molecular weight filter to that subset.
-- **Solution:** Increase `limit` (up to `100`) or remove the weight bounds to inspect all candidate ligands first.
+#### `Failed to connect to ChEMBL API: <reason>`
+
+**Cause:** The request never reached EBI — DNS, firewall, proxy or TLS.
+
+**Solution:** Check that the Fusion server can reach `www.ebi.ac.uk` over HTTPS.
+
+#### `ChEMBL API error (<status>): <detail>`
+
+**Cause:** EBI rejected the request. A `400` usually means a malformed filter value; a `503` means the service is temporarily down.
+
+**Solution:** Read the detail in the message, which is truncated to 300 characters. Check your weight values are plain numbers.
+
+#### `Invalid response received from ChEMBL API: expected a valid JSON object`
+
+**Cause:** The response wasn't JSON — often an EBI maintenance page.
+
+**Solution:** Retry later and check the EBI service status.
+
+#### An empty `molecules` array
+
+**Cause:** Either nothing matched the weight range, or `offset` is past the end of the result set. Note that a lower bound above the upper bound always matches nothing, and the node won't warn you.
+
+**Solution:** Widen the range, check the bounds are the right way round, and compare `offset` against `page_meta.total_count`.
+
+#### `total_molecules` looks far too small
+
+**Cause:** It counts the molecules on the current page, not the total matches — so it never exceeds `limit`.
+
+**Solution:** Use `page_meta.total_count` for the true number.
+
+#### I can't search by name or ChEMBL ID
+
+**Cause:** The node offers no keyword, identifier or target search — only weight filtering and pagination.
+
+**Solution:** Use an **HTTP Request** node against the [ChEMBL REST API](https://www.ebi.ac.uk/chembl/api/data/docs), which supports those lookups.
 
 ### Error Reference
 
-| Error Message | Cause | Resolution |
-|---------------|-------|------------|
-| `Validation Error: 'chemblId' is required for 'getById'.` | Missing `chemblId` for `getById` | Supply a valid ChEMBL molecule ID (e.g., `CHEMBL25`). |
-| `Validation Error: 'target' is required for 'searchByTarget'.` | Missing `target` for `searchByTarget` | Supply a target ChEMBL ID or gene symbol (e.g., `EGFR`). |
-| `Validation Error: 'limit' cannot exceed 100 to prevent oversized payloads` | `limit` > 100 | Set `limit` to an integer between `1` and `100`. |
-| `Validation Error: Impossible molecular weight range` | `mw__gt >= mw__lt` | Set `molecule_properties__mw__gt` lower than `molecule_properties__mw__lt`. |
-| `ChEMBL search failed: ChEMBL API error (404)` | Unknown ChEMBL molecule/resource ID | Confirm the ChEMBL ID exists in the ChEMBL database. |
-| `ChEMBL search failed: ChEMBL API request timed out after 30000ms` | EBI ChEMBL API slow or unavailable | Retry the execution or reduce `limit`. |
+| Message | Cause | Solution |
+|---------|-------|----------|
+| `ChEMBL API request timed out after 30000ms` | Slow response | Lower `limit`, retry |
+| `Failed to connect to ChEMBL API` | Network problem | Check connectivity to `www.ebi.ac.uk` |
+| `Failed to read ChEMBL API response` | The response body was unreadable | Retry |
+| `ChEMBL API error (<status>)` | EBI rejected the request | Read the detail |
+| `Invalid response received from ChEMBL API` | Not a JSON object | Retry later |
 
 <!-- /SECTION: troubleshooting -->
 
@@ -330,11 +409,11 @@ title: Search ChEMBL molecules by molecular weight
 <!-- SECTION: related -->
 ## Related
 
-- [ChEBI](/docs/ch-ebi) – Query Chemical Entities of Biological Interest, ontologies, and structure calculations
-- [Cactus NCI](/docs/cactus) – Convert chemical names, SMILES, InChI, CAS numbers, and molecular properties
-- [Clinical Trials Search](/docs/clinical-trials-search) – Search ClinicalTrials.gov studies for drugs and conditions
-- [BioAPI](/docs/bio-api) – Query biological databases and gene/protein identifiers
-- [UniProtKB](/docs/uni-prot-kb) – Retrieve protein sequences and functional annotations
+- [ChEBI](/docs/ch-ebi) - Chemical entities of biological interest
+- [BioNeMo: Filter Molecules](../nvidia-bionemo-filter-molecules/en.md) - Screen the returned molecules on Lipinski, PAINS and property ranges
+- [Function](/docs/function) - Filter or reshape the molecule list
+- [HTTP Request](/docs/http-request) - Reach ChEMBL endpoints this node doesn't cover
+- [ChEMBL API documentation](https://www.ebi.ac.uk/chembl/api/data/docs) - Full endpoint reference
 
 <!-- /SECTION: related -->
 
@@ -345,6 +424,7 @@ title: Search ChEMBL molecules by molecular weight
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.0 | 2026-12-01 | Initial documentation for ChEMBL (`ch-embl`) covering `searchMolecules`, `getById`, `searchByTarget`, molecular weight filtering, `json`/`xml`/`sdf` formats, dynamic input overrides, and example workflow. |
+| 2.0.0 | 2026-12-11 | Rewritten to match the implementation: molecular weight filtering and pagination only. Removed the previously documented `operation`, `query`, `chemblId` and `target` parameters, and the `xml`/`sdf` formats, none of which exist in the node |
+| 1.0.0 | 2026-12-01 | Initial documentation |
 
 <!-- /SECTION: changelog -->
