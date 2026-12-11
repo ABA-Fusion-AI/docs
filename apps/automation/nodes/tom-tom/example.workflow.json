@@ -1,0 +1,137 @@
+[
+  {
+    "name": "Test tomtom",
+    "variables": {},
+    "secretNames": [],
+    "nodes": [
+      {
+        "position": {
+          "x": 743,
+          "y": 182
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "selected": true,
+        "id": "u1qv95zezm1exluyk1sm555y",
+        "type": "action",
+        "data": {
+          "description": "TomTom API - Maps, routing, geocoding, and location services. Get maps, routes, and location data.",
+          "showRunningStatus": true,
+          "name": "tom-tom",
+          "label": "TomTom",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 439,
+          "y": 157.5
+        },
+        "width": 72,
+        "height": 72,
+        "measured": {
+          "width": 72,
+          "height": 72
+        },
+        "id": "j8kctlui3nmaa3011vrd0vr4",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 930,
+          "y": 140.5
+        },
+        "dragHandle": ".drag-handle__custom",
+        "measured": {
+          "width": 352,
+          "height": 87
+        },
+        "id": "rafe6rm70v99a9b9p5qahrgv",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__j8kctlui3nmaa3011vrd0vr4success-u1qv95zezm1exluyk1sm555yinput",
+        "source": "j8kctlui3nmaa3011vrd0vr4",
+        "target": "u1qv95zezm1exluyk1sm555y",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__u1qv95zezm1exluyk1sm555ysuccess-rafe6rm70v99a9b9p5qahrgvinput",
+        "source": "u1qv95zezm1exluyk1sm555y",
+        "target": "rafe6rm70v99a9b9p5qahrgv",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true
+  }
+]
