@@ -40,8 +40,8 @@
           },
           "parameters": {
             "operation": "listAnalyzers",
-            "apiKey": "ATerw9eKITh9+pZ5Q4ozD40v2Tmngzm4",
-            "host": "https://translate-giveaway-anymore.ngrok-free.dev",
+            "apiKey": "",
+            "host": "",
             "analyzerId": "f0b86a090abf73d9c1217f470555e2f2",
             "dataType": "domain",
             "data": "fusion-ai.com",
