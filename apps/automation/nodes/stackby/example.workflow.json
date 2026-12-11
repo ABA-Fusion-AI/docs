@@ -1,91 +1,155 @@
-{
-  "name": "Use Stackby",
-  "nodes": [
-    {
-      "id": "trigger",
-      "type": "trigger",
-      "position": {
-        "x": 80,
-        "y": 160
-      },
-      "data": {
-        "name": "manual-trigger",
-        "label": "Run",
-        "inputs": {},
-        "outputs": {
-          "success": {
-            "label": "Success"
-          },
-          "error": {
-            "label": "Error"
-          }
-        }
-      }
-    },
-    {
-      "id": "integration",
-      "type": "action",
-      "position": {
-        "x": 300,
-        "y": 160
-      },
-      "data": {
-        "name": "stackby",
-        "label": "Stackby",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
+[
+  {
+    "name": "testStackBy",
+    "variables": {},
+    "nodes": [
+      {
+        "position": {
+          "x": 0,
+          "y": 18
         },
-        "outputs": {
-          "success": {
-            "label": "Success"
-          },
-          "error": {
-            "label": "Error"
-          }
-        }
-      }
-    },
-    {
-      "id": "output",
-      "type": "display",
-      "position": {
-        "x": 520,
-        "y": 160
-      },
-      "data": {
-        "name": "log",
-        "label": "Result",
-        "inputs": {
-          "input": {
-            "label": "Input"
-          }
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "draggable": true,
+        "measured": {
+          "width": 64,
+          "height": 64
         },
-        "outputs": {
-          "success": {
-            "label": "Success"
-          }
-        }
+        "id": "33cc85c7-3462-4cfa-809c-0ab55161fe45",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers the workflow manually.",
+          "showRunningStatus": false,
+          "name": "manual-trigger",
+          "label": "Manual Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 284,
+          "y": 18
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "draggable": true,
+        "measured": {
+          "width": 64,
+          "height": 64
+        },
+        "id": "ced1b131-7bf1-4c93-b1d5-1902c4fd8a0e",
+        "type": "action",
+        "data": {
+          "description": "Stackby spreadsheet database API. Manage tables, rows, and data.",
+          "showRunningStatus": true,
+          "name": "stackby",
+          "label": "Stackby",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "operation": "getRows",
+            "apiKey": "",
+            "stackId": "",
+            "tableId": ""
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 568,
+          "y": 0
+        },
+        "dragHandle": ".drag-handle__custom",
+        "draggable": true,
+        "selected": false,
+        "measured": {
+          "width": 352,
+          "height": 87
+        },
+        "id": "e1c0eaf6-ab7b-4f10-bd48-647af2074477",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "name": "log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
       }
-    }
-  ],
-  "connections": [
-    {
-      "id": "trigger-integration",
-      "type": "directed",
-      "source": "trigger",
-      "target": "integration",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    },
-    {
-      "id": "integration-output",
-      "type": "directed",
-      "source": "integration",
-      "target": "output",
-      "sourceHandle": "success",
-      "targetHandle": "input"
-    }
-  ]
-}
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__u7ero1m05ckrvd3uqf386m6hsuccess-ruhns78op2vwnd9m8lgsdos6input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "33cc85c7-3462-4cfa-809c-0ab55161fe45",
+        "target": "ced1b131-7bf1-4c93-b1d5-1902c4fd8a0e",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__ruhns78op2vwnd9m8lgsdos6success-yadr38vcxnadjqhtg6fdrnc8input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "ced1b131-7bf1-4c93-b1d5-1902c4fd8a0e",
+        "target": "e1c0eaf6-ab7b-4f10-bd48-647af2074477",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "tracingEnabled": true,
+    "secretNames": [
+      "meryem"
+    ]
+  }
+]
